@@ -1,13 +1,13 @@
 {
-  "name": "Tapisserie crochet",
-  "short_name": "Tapisserie",
+  "name": "MyStitches",
+  "short_name": "MyStitches",
   "description": "Suivi de tapisserie au crochet, rang par rang, hors ligne",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#EDF0E8",
+  "background_color": "#2E472A",
   "theme_color": "#2F4B2B",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
