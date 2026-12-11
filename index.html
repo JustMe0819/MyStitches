@@ -46,13 +46,21 @@ p{margin:0}
 .alert{background:var(--amber-soft);border:1px solid var(--amber);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px;margin-top:8px}
 .tools{display:flex;gap:8px;padding:2px 12px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .tools .btn{flex:none}
-#gwrap{flex:1;min-height:120px;overflow:auto;margin:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);touch-action:pan-x pan-y}
+.gbox{position:relative;flex:1;min-height:120px;margin:6px 12px;display:flex}
+#gwrap{flex:1;min-width:0;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);touch-action:pan-x pan-y}
+.fab{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}
+.fab .btn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:rgba(251,252,249,.95);box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.fab svg{width:22px;height:22px}
+.modes{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:6px;padding:2px 12px}
+.modes .btn{min-height:40px;padding:0 6px;font-size:14px}
 #gwrap.pencil{touch-action:none}
 #gwrap canvas{display:block}
 .bar{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .bar .btn{min-height:54px;padding:0 6px;font-size:14px;line-height:1.15}
 .list{flex:1;overflow:auto;padding:6px 12px 12px;display:grid;gap:10px;align-content:start}
-.pcard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
+.pcard{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
+.popen{display:flex;gap:12px;align-items:center;text-align:left;flex:1;min-width:0;border-radius:10px}
+.popen:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pcard canvas{width:72px;height:auto;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
 .pcard .pname{font-weight:650;font-size:17px}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 4px}
@@ -113,7 +121,7 @@ function fmtTime(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.flo
 function fmtHM(ms){const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0')+' min':m+' min'}
 
 let db=null, canSave=true, saveOK=true, saveT=null;
-let cur=null, view='home', zoom=16, pencil=false, imp=null, ed=null, wl=null, toastT=null, rafT=0;
+let cur=null, view='home', zoom=16, pencil=false, mode='view', hinted=false, imp=null, ed=null, wl=null, toastT=null, rafT=0;
 
 /* ---------- stockage ---------- */
 const Store={
@@ -268,12 +276,15 @@ function drawGrid(cv,p,o){
   if(o.mode==='work'){
     const dark=new Path2D(),light=new Path2D(),cl=pal.map(c=>inkOf(c.hex)==='#FFFFFF'),w=Math.max(1,s/8);
     const a=s*.26,b=s*.74;
+    if(s<9)g.fillStyle='rgba(233,164,0,.6)';
     for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++){
       const i=r*p.cols+c;if(!p._d[i])continue;
-      const P=cl[p._g[i]]?light:dark,x=mL+c*s,y=mT+r*s;
+      const x=mL+c*s,y=mT+r*s;
+      if(s<9){g.fillRect(x,y,s,s);continue}
+      const P=cl[p._g[i]]?light:dark;
       P.moveTo(x+a,y+a);P.lineTo(x+b,y+b);P.moveTo(x+b,y+a);P.lineTo(x+a,y+b);
     }
-    g.lineWidth=w;g.lineCap='round';g.strokeStyle='#1B2818';g.stroke(dark);g.strokeStyle='#FFFFFF';g.stroke(light);
+    if(s>=9){g.lineWidth=w;g.lineCap='round';g.strokeStyle='#1B2818';g.stroke(dark);g.strokeStyle='#FFFFFF';g.stroke(light)}
     if(o.k){
       const y=mT+(p.rows-o.k)*s;
       g.fillStyle='rgba(233,164,0,.2)';g.fillRect(mL,y,p.cols*s,s);
@@ -296,25 +307,36 @@ function cellFromEvent(cv,p,e){
   const r=cv.getBoundingClientRect(),c=Math.floor((e.clientX-r.left-ML)/zoom),rr=Math.floor((e.clientY-r.top-MT)/zoom);
   return(c>=0&&c<p.cols&&rr>=0&&rr<p.rows)?rr*p.cols+c:-1;
 }
-function bindCanvas(getP,h){
-  const cv=$('#cv');let st=null;
+function bindCanvas(getP,getMode,h){
+  const cv=$('#cv'),wrap=$('#gwrap');let st=null;
   cv.addEventListener('pointerdown',e=>{
-    const i=cellFromEvent(cv,getP(),e);
-    if(pencil){if(i<0)return;cv.setPointerCapture(e.pointerId);st={pen:true};h.penStart(i)}
-    else st={x:e.clientX,y:e.clientY,t:Date.now(),i,moved:false};
+    const m=getMode(),i=cellFromEvent(cv,getP(),e);
+    if(m==='pen'){if(i<0)return;cv.setPointerCapture(e.pointerId);st={pen:true};h.penStart(i)}
+    else st={x:e.clientX,y:e.clientY,t:Date.now(),i,moved:false,sl:wrap.scrollLeft,stp:wrap.scrollTop,m};
   });
   cv.addEventListener('pointermove',e=>{
     if(!st)return;
     if(st.pen){const i=cellFromEvent(cv,getP(),e);if(i>=0)h.penMove(i)}
-    else if(Math.hypot(e.clientX-st.x,e.clientY-st.y)>8)st.moved=true;
+    else if(Math.hypot(e.clientX-st.x,e.clientY-st.y)>6)st.moved=true;
   });
   const end=e=>{
     if(!st)return;const s=st;st=null;
-    if(s.pen)h.penEnd();
-    else if(e.type==='pointerup'&&!s.moved&&Date.now()-s.t<700&&s.i>=0)h.tap(s.i);
+    if(s.pen){h.penEnd();return}
+    if(e.type==='pointerup'&&!s.moved&&Date.now()-s.t<500&&s.i>=0&&Math.abs(wrap.scrollLeft-s.sl)<3&&Math.abs(wrap.scrollTop-s.stp)<3){
+      if(s.m==='view'){if(h.viewTap)h.viewTap()}else h.tap(s.i);
+    }
   };
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 }
+const IC={
+  fit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  center:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'
+};
+function fabHTML(withCenter){
+  return `<div class="fab"><button class="btn" data-act="zin" aria-label="Agrandir la grille">+</button><button class="btn" data-act="zout" aria-label="Réduire la grille">−</button><button class="btn" data-act="fit" aria-label="Tout voir">${IC.fit}</button>${withCenter?`<button class="btn" data-act="center" aria-label="Revenir à ma maille">${IC.center}</button>`:''}</div>`;
+}
+function exportCopy(p){return Object.assign({},p,{hist:[],time:Object.assign({},p.time,{startedAt:null})})}
+const validProject=p=>p&&typeof p.grid==='string'&&typeof p.done==='string'&&p.cols>0&&p.rows>0&&Array.isArray(p.palette)&&p.grid.length===p.cols*p.rows&&p.done.length===p.grid.length;
 
 /* ---------- accueil ---------- */
 function leaveProject(){if(cur&&cur.time.startedAt){timerStop(cur);toast('Chrono mis en pause')}flush()}
@@ -325,9 +347,36 @@ function mountHome(){
   <div class="warn" id="noSave" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
   <div class="list">${db.projects.map(p=>{
     const s=stats(p),k=currentRow(p),pc=Math.round(s.d/s.n*100);
-    return `<button class="pcard" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button>`}).join('')||'<p class="lbl" style="padding:16px">Aucun projet. Ajoute une image de schéma pour commencer.</p>'}</div>
+    return `<div class="pcard"><button class="popen" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button><button class="btn icon" data-act="pmenu" data-id="${p.id}" aria-label="Actions pour ${esc(p.name)}">⋯</button></div>`}).join('')||'<p class="lbl" style="padding:16px">Aucun projet. Ajoute une image de schéma pour commencer.</p>'}</div>
   <div class="bar" style="grid-template-columns:1fr"><button class="btn primary" data-act="new">Nouveau projet</button></div>`;
   db.projects.forEach(p=>{const cv=$(`canvas[data-th="${p.id}"]`);if(cv)drawGrid(cv,p,{s:2,bare:true,dpr:1,mode:'work'})});
+}
+function openProjectMenuHome(p){
+  openSheet(`<h2>${esc(p.name)}</h2><div class="stack">
+    <button class="btn" data-pm="bk">Sauvegarder ce projet (texte)</button>
+    <button class="btn danger" data-pm="del">Supprimer ce projet</button>
+    <button class="btn primary" data-pm="close">Fermer</button></div>`,root=>{
+    root.querySelector('[data-pm=close]').onclick=closeSheet;
+    root.querySelector('[data-pm=bk]').onclick=()=>openProjectBackup(p);
+    root.querySelector('[data-pm=del]').onclick=async()=>{
+      if(await confirmBox(`Supprimer « ${p.name} » ? Cette action est définitive.`,'Supprimer',true)){
+        db.projects=db.projects.filter(x=>x!==p);scheduleSave();mountHome();toast('Projet supprimé');
+      }
+    };
+  });
+}
+function copyFrom(root,sel){
+  return async()=>{const ta=root.querySelector(sel);try{await navigator.clipboard.writeText(ta.value);toast('Texte copié')}catch(e){ta.select();toast('Sélectionné : copie-le à la main')}};
+}
+function openProjectBackup(p){
+  const txt=serialize({v:1,projects:[exportCopy(p)]});
+  openSheet(`<h2>Sauvegarder « ${esc(p.name)} »</h2>
+   <span class="lbl">Ce texte ne contient que ce projet. Pour le restaurer : Sauvegarde, colle le texte, puis coche ce projet.</span>
+   <textarea id="bkOne" readonly>${esc(txt)}</textarea>
+   <div class="stack"><button class="btn primary" data-b="copy">Copier le texte</button><button class="btn" data-b="close">Fermer</button></div>`,root=>{
+    root.querySelector('[data-b=copy]').onclick=copyFrom(root,'#bkOne');
+    root.querySelector('[data-b=close]').onclick=closeSheet;
+  });
 }
 
 /* ---------- écran de travail ---------- */
@@ -341,13 +390,12 @@ function mountWork(){
     <button class="btn icon" data-act="menu" aria-label="Réglages du projet">⋯</button>
   </div>
   <div class="card" id="wCard"></div>
-  <div class="tools">
-    <button class="btn sm" data-act="zout" aria-label="Réduire la grille">−</button>
-    <button class="btn sm" data-act="zin" aria-label="Agrandir la grille">+</button>
-    <button class="btn sm" data-act="center">Recentrer</button>
-    <button class="btn sm" id="wPen" data-act="pen">Glisser pour cocher</button>
+  <div class="modes" role="group" aria-label="Ce que fait le doigt sur la grille">
+    <button class="btn sm" data-act="mode" data-m="view">Voir</button>
+    <button class="btn sm" data-act="mode" data-m="tap">✕ toucher</button>
+    <button class="btn sm" data-act="mode" data-m="pen">✕ glisser</button>
   </div>
-  <div id="gwrap"><canvas id="cv"></canvas></div>
+  <div class="gbox"><div id="gwrap"><canvas id="cv"></canvas></div>${fabHTML(true)}</div>
   <div class="bar">
     <button class="btn" data-act="undo">Annuler</button>
     <button class="btn" data-act="one">+1 maille</button>
@@ -355,8 +403,9 @@ function mountWork(){
     <button class="btn" data-act="row">Rang fait</button>
   </div>`;
   let pen=null;
-  bindCanvas(()=>cur,{
+  bindCanvas(()=>cur,()=>mode,{
     tap:i=>act(()=>applyCells(cur,[i],cur._d[i]?0:1)),
+    viewTap:()=>{if(!hinted){hinted=true;toast('Mode Voir : rien ne se coche. Choisis « ✕ toucher » pour cocher une maille.')}},
     penStart:i=>{pen={v:cur._d[i]?0:1,list:[],before:currentRow(cur)};penPaint(pen,i)},
     penMove:i=>penPaint(pen,i),
     penEnd:()=>{
@@ -402,7 +451,8 @@ function updateWork(center){
   const ch=$('#wChips'),now=ch&&ch.querySelector('.now');
   if(now)ch.scrollLeft=now.offsetLeft-(ch.clientWidth-now.offsetWidth)/2;
   drawGrid($('#cv'),p,{mode:'work',k,col});
-  $('#wPen').classList.toggle('on',pencil);$('#gwrap').classList.toggle('pencil',pencil);
+  document.querySelectorAll('.modes [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  $('#gwrap').classList.toggle('pencil',mode==='pen');
   if(center)ensureVisible(true);
 }
 function ensureVisible(force){
@@ -417,7 +467,7 @@ function ensureVisible(force){
   if(nt!==T||nl!==L)w.scrollTo({top:nt,left:nl,behavior:force?'auto':'smooth'});
 }
 function setZoom(z){
-  zoom=clamp(z,6,40);
+  zoom=clamp(z,3,40);
   if(view==='work'){updateWork();ensureVisible(true)}else if(view==='editor')redrawEditor();
 }
 
@@ -441,6 +491,7 @@ function openProjectMenu(){
     ${p.palette.map((c,i)=>`<tr><td>Reste en ${esc(c.label)}${c.name?' · '+esc(c.name):''}</td><td>${s.per[i].tot-s.per[i].done} sur ${s.per[i].tot}</td></tr>`).join('')}
    </table>
    <div class="stack">
+    <button class="btn" data-m="bk">Sauvegarder ce projet (texte)</button>
     <button class="btn" data-m="edit">Corriger les couleurs du schéma</button>
     <button class="btn danger" data-m="reset">Remettre la progression à zéro</button>
     <button class="btn danger" data-m="del">Supprimer le projet</button>
@@ -457,6 +508,7 @@ function openProjectMenu(){
     });
     root.querySelector('#mWake').onchange=e=>{db.settings.wake=e.target.checked;scheduleSave();wake(e.target.checked)};
     root.querySelector('[data-m=close]').onclick=()=>{closeHook=null;closeSheet();updateWork()};
+    root.querySelector('[data-m=bk]').onclick=()=>{closeHook=null;openProjectBackup(p)};
     root.querySelector('[data-m=edit]').onclick=()=>{
       closeHook=null;closeSheet();
       openEditor({title:'Corriger le schéma',cols:p.cols,rows:p.rows,g:Uint8Array.from(p._g),palette:p.palette,saveLabel:'Enregistrer',proj:p,
@@ -478,25 +530,36 @@ function openProjectMenu(){
 
 /* ---------- sauvegarde manuelle ---------- */
 function openBackup(){
-  const txt=serialize({v:1,projects:db.projects,settings:db.settings});
+  const txt=serialize({v:1,projects:db.projects.map(exportCopy),settings:db.settings});
   openSheet(`<h2>Sauvegarde</h2>
-   <span class="lbl">Copie ce texte et garde-le (notes, mail à toi-même) pour retrouver tes projets.</span>
+   <span class="lbl">Tous tes projets : copie ce texte et garde-le (notes, mail à toi-même).</span>
    <textarea id="bkOut" readonly>${esc(txt)}</textarea>
    <button class="btn" style="width:100%;margin-top:8px" data-b="copy">Copier le texte</button>
-   <span class="lbl">Restaurer : colle ici une sauvegarde</span>
+   <span class="lbl">Restaurer : colle ici un texte de sauvegarde (un projet ou tous)</span>
    <textarea id="bkIn" placeholder="Colle ici le texte de sauvegarde"></textarea>
-   <div class="two"><button class="btn" data-b="close">Fermer</button><button class="btn primary" data-b="import">Ajouter les projets</button></div>`,root=>{
+   <div id="bkPick"></div>
+   <div class="two"><button class="btn" data-b="close">Fermer</button><button class="btn primary" data-b="read">Lire le texte</button></div>`,root=>{
     root.querySelector('[data-b=close]').onclick=closeSheet;
-    root.querySelector('[data-b=copy]').onclick=async()=>{
-      const ta=root.querySelector('#bkOut');
-      try{await navigator.clipboard.writeText(ta.value);toast('Texte copié')}catch(e){ta.select();toast('Sélectionné : copie-le à la main')}
-    };
-    root.querySelector('[data-b=import]').onclick=()=>{
-      try{
-        const o=JSON.parse(root.querySelector('#bkIn').value),list=Array.isArray(o.projects)?o.projects:(o.grid?[o]:[]);
-        if(!list.length)throw 0;
-        list.forEach(p=>{p.id=uid();db.projects.push(hydrate(p))});scheduleSave();closeSheet();mountHome();toast(list.length+' projet(s) ajouté(s)');
-      }catch(e){toast('Texte de sauvegarde illisible')}
+    root.querySelector('[data-b=copy]').onclick=copyFrom(root,'#bkOut');
+    root.querySelector('[data-b=read]').onclick=()=>{
+      let list=[];
+      try{const o=JSON.parse(root.querySelector('#bkIn').value);list=(Array.isArray(o.projects)?o.projects:[o]).filter(validProject)}catch(e){}
+      if(!list.length){toast('Texte de sauvegarde illisible');return}
+      const box=root.querySelector('#bkPick');
+      box.innerHTML=`<span class="lbl">Choisis les projets à ajouter</span>`+list.map((p,i)=>{
+        const ex=db.projects.find(x=>x.id===p.id);
+        return `<label class="check" style="margin-top:8px"><input type="checkbox" data-k="${i}" ${ex?'':'checked'}><span>${esc(p.name||'Sans nom')}<br><span class="lbl" style="display:inline;margin:0">${ex?'déjà présent : sera remplacé par cette version':'nouveau projet'}</span></span></label>`;
+      }).join('')+`<button class="btn primary" style="width:100%;margin-top:12px" data-b="add">Ajouter la sélection</button>`;
+      box.querySelector('[data-b=add]').onclick=()=>{
+        const sel=[...box.querySelectorAll('input[data-k]')].filter(c=>c.checked).map(c=>list[+c.dataset.k]);
+        if(!sel.length){toast('Aucun projet coché');return}
+        sel.forEach(p=>{
+          p.id=p.id||uid();const idx=db.projects.findIndex(x=>x.id===p.id);
+          if(idx>=0)db.projects[idx]=hydrate(p);else db.projects.push(hydrate(p));
+        });
+        scheduleSave();closeSheet();mountHome();toast(sel.length>1?sel.length+' projets ajoutés':'Projet ajouté');
+      };
+      box.scrollIntoView({block:'nearest'});
     };
   });
 }
@@ -647,15 +710,13 @@ function mountEditor(){
     <div class="chips" id="edPal"></div>
     ${ed.askName?'<input id="edName" class="input" placeholder="Nom du projet" style="margin-top:6px">':''}</div>
   <div class="tools">
-    <button class="btn sm" data-act="zout" aria-label="Réduire la grille">−</button>
-    <button class="btn sm" data-act="zin" aria-label="Agrandir la grille">+</button>
     <button class="btn sm" data-act="edUndo">Annuler</button>
     <button class="btn sm" id="wPen" data-act="pen">Glisser pour peindre</button>
   </div>
-  <div id="gwrap"><canvas id="cv"></canvas></div>
+  <div class="gbox"><div id="gwrap"><canvas id="cv"></canvas></div>${fabHTML(false)}</div>
   <div class="bar" style="grid-template-columns:1fr 2fr"><button class="btn" data-act="edBack">Quitter</button><button class="btn primary" data-act="edSave">${esc(ed.saveLabel)}</button></div>`;
   const paint=i=>{if(ed.g[i]!==ed.brush){ed.hist.push([i,ed.g[i]]);ed.g[i]=ed.brush;if(!rafT)rafT=requestAnimationFrame(()=>{rafT=0;redrawEditor()})}};
-  bindCanvas(()=>ed,{tap:i=>paint(i),penStart:i=>paint(i),penMove:i=>paint(i),penEnd:()=>{}});
+  bindCanvas(()=>ed,()=>pencil?'pen':'tap',{tap:i=>paint(i),penStart:i=>paint(i),penMove:i=>paint(i),penEnd:()=>{}});
   redrawEditor();
 }
 function edObj(){return{cols:ed.cols,rows:ed.rows,palette:ed.palette,_g:ed.g,_d:new Uint8Array(ed.cols*ed.rows)}}
@@ -675,7 +736,17 @@ const A={
   timer(){const t=cur.time;if(t.startedAt)timerStop(cur);else timerStart(cur);updateTimerUI()},
   zin(){setZoom(zoom+2)},zout(){setZoom(zoom-2)},
   center(){ensureVisible(true)},
-  pen(){pencil=!pencil;view==='editor'?redrawEditor():updateWork()},
+  pen(){pencil=!pencil;redrawEditor()},
+  mode(t){
+    mode=t.dataset.m;hinted=true;db.settings.mode=mode;scheduleSave();updateWork();
+    toast({view:'Voir : rien ne se coche, tu peux faire glisser la grille.',tap:'Toucher une case pour la cocher ou la décocher.',pen:'Glisse le doigt pour cocher plusieurs cases (la grille ne défile plus).'}[mode]);
+  },
+  fit(){
+    const w=$('#gwrap'),p=view==='editor'?ed:cur;if(!w||!p)return;
+    zoom=clamp(Math.floor((w.clientWidth-ML-6)/p.cols),3,40);
+    if(view==='work'){updateWork();w.scrollTo({left:0,top:0})}else redrawEditor();
+  },
+  pmenu(t){const p=db.projects.find(x=>x.id===t.dataset.id);if(p)openProjectMenuHome(p)},
   undo(){if(!cur.hist.length){toast('Rien à annuler');return}undoLast(cur);updateWork();ensureVisible(false)},
   one(){act(()=>{const k=currentRow(cur);if(k===null)return false;const idx=rowCells(cur,k);return applyCells(cur,[idx[posInRow(cur,k)]],1)})},
   series(){act(()=>{
@@ -703,7 +774,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 (async function init(){
   db=await Store.read();let fresh=false;
   if(!db||!Array.isArray(db.projects)){db={v:1,projects:[seedProject()],settings:{wake:true}};fresh=true}
-  db.settings=db.settings||{wake:true};
+  db.settings=db.settings||{wake:true};mode=db.settings.mode||'view';
   db.projects.forEach(hydrate);
   db.projects.forEach(p=>{const t=p.time;if(t.startedAt)timerStop(p,t.last||t.startedAt)});
   await flush();
