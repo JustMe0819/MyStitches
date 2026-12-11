@@ -1,6 +1,6 @@
 // Change le numéro de version à chaque mise à jour de index.html
-const V = 'tapisserie-v6';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.webp'];
+const V = 'tapisserie-v7';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.webp', './logo-icon.webp'];
 self.addEventListener('install', e => {
   // cache: 'reload' évite de récupérer une ancienne copie gardée par le navigateur
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
