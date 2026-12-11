@@ -1,5 +1,5 @@
 // Change le numéro de version à chaque mise à jour de index.html
-const V = 'tapisserie-v2';
+const V = 'tapisserie-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   // cache: 'reload' évite de récupérer une ancienne copie gardée par le navigateur

@@ -57,6 +57,7 @@ p{margin:0}
 #gwrap canvas{display:block}
 .bar{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .bar .btn{min-height:54px;padding:0 6px;font-size:14px;line-height:1.15}
+.search{padding:2px 12px 6px}
 .list{flex:1;overflow:auto;padding:6px 12px 12px;display:grid;gap:10px;align-content:start}
 .pcard{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
 .popen{display:flex;gap:12px;align-items:center;text-align:left;flex:1;min-width:0;border-radius:10px}
@@ -340,16 +341,26 @@ const validProject=p=>p&&typeof p.grid==='string'&&typeof p.done==='string'&&p.c
 
 /* ---------- accueil ---------- */
 function leaveProject(){if(cur&&cur.time.startedAt){timerStop(cur);toast('Chrono mis en pause')}flush()}
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function renderProjectList(q){
+  const box=$('#plist');if(!box)return;
+  const nq=norm(q||''),list=nq?db.projects.filter(p=>norm(p.name).includes(nq)):db.projects;
+  box.innerHTML=list.map(p=>{
+    const s=stats(p),k=currentRow(p),pc=Math.round(s.d/s.n*100);
+    return `<div class="pcard"><button class="popen" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button><button class="btn icon" data-act="pmenu" data-id="${p.id}" aria-label="Actions pour ${esc(p.name)}">⋯</button></div>`;
+  }).join('')||(nq?`<p class="lbl" style="padding:16px">Aucun projet ne correspond à « ${esc(q.trim())} ».</p>`:'<p class="lbl" style="padding:16px">Aucun projet. Ajoute une image de schéma pour commencer.</p>');
+  list.forEach(p=>{const cv=box.querySelector(`canvas[data-th="${p.id}"]`);if(cv)drawGrid(cv,p,{s:2,bare:true,dpr:1,mode:'work'})});
+}
 function mountHome(){
   view='home';cur=null;wake(false);
   app.innerHTML=`
   <div class="top"><h1>Mes projets</h1><button class="btn" data-act="backup">Sauvegarde</button></div>
   <div class="warn" id="noSave" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
-  <div class="list">${db.projects.map(p=>{
-    const s=stats(p),k=currentRow(p),pc=Math.round(s.d/s.n*100);
-    return `<div class="pcard"><button class="popen" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button><button class="btn icon" data-act="pmenu" data-id="${p.id}" aria-label="Actions pour ${esc(p.name)}">⋯</button></div>`}).join('')||'<p class="lbl" style="padding:16px">Aucun projet. Ajoute une image de schéma pour commencer.</p>'}</div>
+  <div class="search"><input id="pq" class="input" type="search" placeholder="Rechercher un projet" aria-label="Rechercher un projet" autocomplete="off" enterkeyhint="search"></div>
+  <div class="list" id="plist"></div>
   <div class="bar" style="grid-template-columns:1fr"><button class="btn primary" data-act="new">Nouveau projet</button></div>`;
-  db.projects.forEach(p=>{const cv=$(`canvas[data-th="${p.id}"]`);if(cv)drawGrid(cv,p,{s:2,bare:true,dpr:1,mode:'work'})});
+  $('#pq').addEventListener('input',e=>renderProjectList(e.target.value));
+  renderProjectList('');
 }
 function openProjectMenuHome(p){
   openSheet(`<h2>${esc(p.name)}</h2><div class="stack">
