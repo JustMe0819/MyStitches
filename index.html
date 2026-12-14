@@ -115,6 +115,10 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .hbody{position:relative;margin-top:-40px;padding:0 12px 8px;display:grid;gap:14px}
 .hhero .hstats,.hhero .hwelcome{margin-top:16px}
 .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hstats{width:100%;color:inherit}
+.hstats:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:14px}
+.hmore{display:block;margin:2px auto 0;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;color:rgba(242,246,238,.9);text-decoration:underline;text-underline-offset:3px;border-radius:8px}
+.hmore:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .hstats div{background:rgba(242,246,238,.09);border:1px solid rgba(242,246,238,.16);border-radius:14px;padding:10px 8px;text-align:center}
 .hstats b{display:block;font-size:17px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:#FBF8EA}
 .hstats span{display:block;font-size:12px;color:rgba(242,246,238,.75);margin-top:2px;line-height:1.2}
@@ -135,6 +139,23 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .ccard .ct{display:block;font-size:19px;font-weight:700}
 .ccard .cd{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:3px}
 .ccard .cn{display:inline-block;font-size:13px;font-weight:650;color:var(--forest);background:#E8ECDD;border-radius:999px;padding:3px 10px;margin-top:10px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 12px}
+.sgrid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.sgrid b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sgrid span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.sgrid .big2{grid-column:1/-1;background:var(--forest);border-color:var(--forest);color:#F2F6EE}
+.sgrid .big2 b{font-size:30px}.sgrid .big2 span{color:rgba(242,246,238,.8)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:10px}
+.wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.wk i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--forest);min-height:3px}
+.wk div.today i{background:var(--amber)}
+.wk em{font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk span{font-size:12px;font-weight:650;color:var(--ink)}
+.srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow .nm{flex:1;min-width:0}
+.srow .nm b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .tm{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hfoot{text-align:center;font-size:13px;color:var(--muted);padding:4px 16px 0}
 /* tutos vidéo */
 .tthumb{width:72px;height:54px;border-radius:8px;background:var(--forest);color:var(--forest-ink);flex:none;overflow:hidden;display:grid;place-items:center;position:relative;font-size:18px}
@@ -183,6 +204,7 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .spin{width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--forest);border-radius:50%;animation:spin 1s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 /* écran de chargement */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#2E472A;transition:transform .6s cubic-bezier(.7,0,.3,1)}
 #splash .logo{position:relative;width:min(72vw,72vh,340px);aspect-ratio:1;animation:splashGrow .75s cubic-bezier(.25,.8,.25,1) .2s both}
@@ -245,7 +267,7 @@ const EN={
 "Comment écrire les étapes des nouveaux tutos. Gemini les écrit directement ainsi : c'est le plus rapide. Tu peux toujours changer ensuite sur un tuto.":"How to write the steps of new tutorials. Gemini writes them this way right away, which is fastest. You can still switch later on a tutorial.",
 "Copie la clé et colle-la ici":"Copy the key and paste it here","Copier le texte":"Copy the text","Copier les étapes (texte à lire)":"Copy the steps (readable text)",
 "Corriger le schéma":"Fix the chart","Corriger le titre et les étapes":"Fix the title and steps","Corriger le tuto":"Fix the tutorial","Corriger les couleurs du schéma":"Fix the chart colours",
-"Couleurs":"Colours","Créer le projet":"Create the project","Dernière étape faite !":"Last step done!","Dernier rang terminé !":"Last row done!",
+"Couleurs":"Colours","Créer le projet":"Create the project","Dernière étape faite !":"Last step done!","Projet terminé, bravo !":"Project finished, well done!","Tuto terminé, bravo !":"Tutorial finished, well done!","Dernier rang terminé !":"Last row done!",
 "Dernière maille du rang : tourne l'ouvrage.":"Last stitch of the row: turn your work.","Fin du rang : tourne l'ouvrage.":"End of row: turn your work.",
 "Décocher toutes les étapes ? Tu pourras annuler.":"Untick all the steps? You can undo it.","Détail technique":"Technical details",
 "Elle reste sur cet appareil et sert seulement à parler à Gemini. Elle n'est jamais mise dans la sauvegarde.":"It stays on this device and is only used to talk to Gemini. It is never put in the backup.",
@@ -304,7 +326,11 @@ const EN={
 "Ce que fait le doigt sur la grille":"What your finger does on the grid","Colle ta clé ici":"Paste your key here","Démarrer le chrono":"Start the timer","Mettre le chrono en pause":"Pause the timer",
 "Façon d'écrire les étapes":"How to write the steps","Langue des étapes":"Steps language","Rechercher un projet":"Search projects","Retour":"Back","Retour aux projets":"Back to projects",
 "Retour aux tutos":"Back to tutorials","Retour à l'accueil":"Back to home","Revenir à ma maille":"Back to my stitch","Réduire la grille":"Zoom out","Réglages du projet":"Project settings",
-"Tout voir":"See all","Un tour de moins":"One round less","Un tour de plus":"One round more","Vidéo du tuto":"Tutorial video","Voir ce moment de la vidéo":"See this moment in the video"
+"Tout voir":"See all","Voir toutes les stats ›":"See all stats ›","Statistiques":"Statistics","Temps de crochet en tout":"Total crochet time","Ces 7 derniers jours":"Last 7 days",
+"Jours de suite":"Days in a row","Jour de suite":"Day in a row","Durée moyenne d'une séance":"Average session","Plus longue séance":"Longest session","Ouvrages finis":"Finished projects",
+"Ouvrages en cours":"Projects in progress","Rangs de tapisserie faits":"Tapestry rows done","Mailles de tapisserie faites":"Tapestry stitches done","Étapes de tutos faites":"Tutorial steps done",
+"Tours comptés":"Rounds counted","Record de jours de suite":"Best streak (days)","Par ouvrage":"By project","Aucun ouvrage pour l'instant.":"No projects yet.",
+"Aucun temps enregistré pour l'instant. Lance le chrono sur un projet ou un tuto pour remplir ce carnet.":"No time recorded yet. Start the timer on a project or a tutorial to fill this notebook.","Un tour de moins":"One round less","Un tour de plus":"One round more","Vidéo du tuto":"Tutorial video","Voir ce moment de la vidéo":"See this moment in the video"
 };
 const pl=(n,a,b)=>n+' '+(+n===1?a:b);
 const EN_RX=[
@@ -331,6 +357,7 @@ const EN_RX=[
 [/^· étape (\d+) sur (\d+)$/,'· step $1 of $2'],
 [/^Étape (\d+) sur (\d+)/,'Step $1 of $2'],
 [/^Terminé\b/,'Done'],
+[/^Tapisserie · (\d+) %$/,'Tapestry · $1 %'],[/^Tuto vidéo · (\d+) %$/,'Video tutorial · $1 %'],
 [/^(mailles?) en (.+)$/,(m,w,x)=>(w==='maille'?'stitch':'stitches')+' in '+x],
 [/^(\d+) s · garde l'appli ouverte$/,'$1 s · keep the app open'],
 [/^Les (\d+) mailles sont faites\.$/,'All $1 stitches are done.'],
@@ -475,6 +502,27 @@ async function wake(on){
 }
 
 /* ---------- interface commune ---------- */
+// confettis quand un ouvrage est fini (rien si le téléphone demande moins d'animations)
+function confetti(){
+  try{if(navigator.vibrate)navigator.vibrate([60,40,60])}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas');cv.className='confetti';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const C=['#2F4B2B','#E9A400','#D9603B','#7BA05B','#F2B8C6','#5B8DB8','#FFF1C9'];
+  const P=Array.from({length:180},(_,i)=>{const L=i%2===0;return {x:L?-10:W+10,y:H*(.55+Math.random()*.25),vx:(L?1:-1)*(4+Math.random()*9),vy:-(9+Math.random()*12),s:6+Math.random()*6,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,c:C[i%C.length],k:i%3}});
+  const t0=performance.now();
+  (function f(t){
+    const e=t-t0;g.clearRect(0,0,W,H);g.globalAlpha=Math.max(0,1-Math.max(0,e-2000)/800);
+    for(const p of P){
+      p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;
+      if(p.k===0)g.fillRect(-p.s/2,-p.s/5,p.s,p.s*.4);else if(p.k===1){g.beginPath();g.arc(0,0,p.s/3,0,6.29);g.fill()}else g.fillRect(-p.s/3,-p.s/3,p.s*.66,p.s*.66);
+      g.restore();
+    }
+    if(e<2800)requestAnimationFrame(f);else cv.remove();
+  })(t0);
+}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
 function openSheet(html,onMount){
   const s=$('#sheet');s.innerHTML=html;$('#overlay').classList.add('show');s.scrollTop=0;
@@ -670,7 +718,7 @@ function penPaint(s,i){if(cur._d[i]!==s.v){cur._d[i]=s.v;s.list.push(i);if(!rafT
 function rowToast(before){
   const after=currentRow(cur);
   if(before!==null&&(after===null||after>before)){
-    toast(after===null?'Dernier rang terminé !':`Rang ${before} terminé. Tourne l'ouvrage : rang ${after}.`);
+    toast(after===null?'Projet terminé, bravo !':`Rang ${before} terminé. Tourne l'ouvrage : rang ${after}.`);if(after===null)confetti();
     if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
   }
 }
@@ -1013,7 +1061,7 @@ function mountChoice(){
   const all=db.projects.concat(db.tutos),tot=all.reduce((a,x)=>a+timeTotal(x),0);
   const nDone=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0)+db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0);
   const nFin=db.projects.filter(p=>currentRow(p)===null).length+db.tutos.filter(t=>tNow(t)===null).length;
-  const hs=(tot>=60000||nDone)?`<div class="hstats"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></div>`:'<p class="hwelcome">Bienvenue ! Choisis par où commencer.</p>';
+  const hs=`<button class="hstats" data-act="stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></button><button class="hmore" data-act="stats">Voir toutes les stats ›</button>`;
   app.innerHTML=`
   <div class="home"><div class="hwrap">
     <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>Ton carnet de crochet</p>${hs}<button class="btn sm" data-act="backup">Sauvegarde</button></header>
@@ -1029,6 +1077,56 @@ function mountChoice(){
   </div></div>`;
   if(r&&r.k==='p'){const cv=$('#rcv');if(cv)drawGrid(cv,r.o,{s:2,bare:true,dpr:1,mode:'work'})}
   loadThumbs(app);
+}
+/* ---------- carnet : statistiques de toute l'appli ---------- */
+function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function mountStats(){
+  view='stats';cur=null;curT=null;wake(false);
+  const items=db.projects.map(o=>({k:'p',o})).concat(db.tutos.map(o=>({k:'t',o})));
+  const now=Date.now(),sess=[];
+  items.forEach(({o})=>{(o.time.sessions||[]).forEach(x=>sess.push(x));if(o.time.startedAt)sess.push([o.time.startedAt,now])});
+  const tot=items.reduce((a,{o})=>a+timeTotal(o),0),longest=sess.reduce((a,x)=>Math.max(a,x[1]-x[0]),0);
+  // temps par jour (7 derniers jours) et jours de suite
+  const perDay=t0=>{const t1=t0+864e5;return sess.reduce((a,[b,e])=>a+Math.max(0,Math.min(e,t1)-Math.max(b,t0)),0)};
+  const today=dayStart(now),days=[];
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push({t:d.getTime(),ms:perDay(d.getTime())})}
+  const week=days.reduce((a,d)=>a+d.ms,0),mx=Math.max(...days.map(d=>d.ms),1);
+  let streak=0;{const d=new Date(today);if(perDay(d.getTime())<60000)d.setDate(d.getDate()-1);while(perDay(d.getTime())>=60000&&streak<3650){streak++;d.setDate(d.getDate()-1)}}
+  // record : plus longue suite de jours avec au moins 1 min de crochet
+  const dm=new Map();sess.forEach(([b,e])=>{let t=b;while(t<e){const d0=dayStart(t),d1=new Date(d0);d1.setDate(d1.getDate()+1);const end=Math.min(e,d1.getTime());dm.set(d0,(dm.get(d0)||0)+end-t);t=end}});
+  let best=0,run=0,prev=null;[...dm.keys()].filter(k=>dm.get(k)>=60000).sort((a,b)=>a-b).forEach(k=>{const p=prev&&new Date(prev);if(p)p.setDate(p.getDate()+1);run=p&&p.getTime()===k?run+1:1;best=Math.max(best,run);prev=k});
+  const rows=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0),stitches=db.projects.reduce((a,p)=>a+stats(p).d,0);
+  const steps=db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0),rounds=db.tutos.reduce((a,t)=>a+t.steps.reduce((b,x)=>b+(x.c||0),0),0);
+  const fin=items.filter(({k,o})=>k==='p'?currentRow(o)===null:tNow(o)===null).length;
+  const going=items.filter(({k,o})=>{const pc=k==='p'?stats(o).d:o.steps.filter(x=>x.d).length;return pc>0&&(k==='p'?currentRow(o)!==null:tNow(o)!==null)}).length;
+  const fmtD=t=>new Date(t).toLocaleDateString(uiLang()==='en'?'en-GB':'fr-FR',{weekday:'short'}).replace('.','');
+  const byItem=items.map(({k,o})=>({k,o,ms:timeTotal(o),name:k==='p'?o.name:TV(o).title,pc:k==='p'?Math.round(stats(o).d/stats(o).n*100):tPct(o)})).sort((a,b)=>b.ms-a.ms||b.pc-a.pc);
+  app.innerHTML=`
+  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Statistiques</h1></div>
+  <div class="scroll">
+    <div class="sgrid">
+      <div class="big2"><b>${fmtHM(tot)}</b><span>Temps de crochet en tout</span></div>
+      <div><b>${fmtHM(week)}</b><span>Ces 7 derniers jours</span></div>
+      <div><b>${streak}</b><span>${streak>1?'Jours de suite':'Jour de suite'}</span></div>
+      <div><b>${sess.length}</b><span>Séances</span></div>
+      <div><b>${sess.length?fmtHM(tot/sess.length):'—'}</b><span>Durée moyenne d'une séance</span></div>
+      <div><b>${longest?fmtHM(longest):'—'}</b><span>Plus longue séance</span></div>
+      <div><b>${fin}</b><span>Ouvrages finis</span></div>
+      <div><b>${going}</b><span>Ouvrages en cours</span></div>
+      <div><b>${rows}</b><span>Rangs de tapisserie faits</span></div>
+      <div><b>${stitches.toLocaleString(uiLang()==='en'?'en-GB':'fr-FR')}</b><span>Mailles de tapisserie faites</span></div>
+      <div><b>${steps}</b><span>Étapes de tutos faites</span></div>
+      <div><b>${rounds}</b><span>Tours comptés</span></div>
+      <div><b>${best}</b><span>Record de jours de suite</span></div>
+    </div>
+    <div class="card"><h2 style="margin:0">Ces 7 derniers jours</h2>
+      <div class="wk">${days.map((d,i)=>`<div class="${i===6?'today':''}"><em>${d.ms>=60000?fmtHM(d.ms):''}</em><i style="height:${Math.round(d.ms/mx*100)}%"></i><span class="notr">${fmtD(d.t)}</span></div>`).join('')}</div>
+      ${tot?'':`<p class="lbl" style="margin-top:10px">Aucun temps enregistré pour l'instant. Lance le chrono sur un projet ou un tuto pour remplir ce carnet.</p>`}
+    </div>
+    <div class="card"><h2>Par ouvrage</h2>
+      ${byItem.map(x=>`<div class="srow"><div class="nm"><b class="notr">${esc(x.name)}</b><span class="lbl">${x.k==='p'?'Tapisserie':'Tuto vidéo'} · ${x.pc} %</span></div><span class="tm">${fmtHM(x.ms)}</span></div>`).join('')||`<p class="lbl">Aucun ouvrage pour l'instant.</p>`}
+    </div>
+  </div>`;
 }
 function loadThumbs(root){root.querySelectorAll('img[data-yt]').forEach(im=>{im.addEventListener('error',()=>im.remove());im.src='https://i.ytimg.com/vi/'+im.dataset.yt+'/mqdefault.jpg'})}
 
@@ -1391,6 +1489,7 @@ function rangeOf(txt){
   if(!m)return null;const a=+m[2],b=+m[3];if(b<=a||b-a>199)return null;
   return {a,b,n:b-a+1,row:/^(rang|rg|row)/i.test(m[1])};
 }
+function tFinished(){toast('Tuto terminé, bravo !');confetti()}
 function tMark(t,idx,v){
   const ch=idx.filter(i=>t.steps[i].d!==v);if(!ch.length)return false;
   ch.forEach(i=>{t.steps[i].d=v});t.hist.push([v,...ch]);if(t.hist.length>200)t.hist.shift();scheduleSave();return true;
@@ -1509,6 +1608,7 @@ const A={
   impAll(){if(!imp)return;imp.rect={x:0,y:0,w:imp.work.width,h:imp.work.height};drawCrop()},
   impRead(){impRead()},
   choice(){mountChoice()},
+  stats(){mountStats()},
   uilang(b){db.settings.ui=b.dataset.l;scheduleSave();document.documentElement.lang=b.dataset.l;mountChoice()},
   resume(t){const x=(t.dataset.k==='p'?db.projects:db.tutos).find(y=>y.id===t.dataset.id);if(!x)return;if(t.dataset.k==='p')openProject(x);else openTuto(x)},
   tset(b){const k=nextKey(defVar(),b);db.settings.tVar=k;scheduleSave();$('#tsetbox').innerHTML=varSegs(k,'tset')},
@@ -1524,13 +1624,13 @@ const A={
   tdemo(){const t=demoTuto();db.tutos.unshift(t);scheduleSave();openTuto(t)},
   topen(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTuto(x)},
   tmenu(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTutoMenu(x)},
-  tstep(t){const i=+t.dataset.i;if(tMark(curT,[i],curT.steps[i].d?0:1)){updateTuto(false);if(tNow(curT)===null)toast('Dernière étape faite !')}},
-  tdone(){const k=tNow(curT);if(k===null){toast('Toutes les étapes sont faites');return}tMark(curT,[k],1);updateTuto(true);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}if(tNow(curT)===null)toast('Dernière étape faite !')},
+  tstep(t){const i=+t.dataset.i;if(tMark(curT,[i],curT.steps[i].d?0:1)){updateTuto(false);if(tNow(curT)===null)tFinished()}},
+  tdone(){const k=tNow(curT);if(k===null){toast('Toutes les étapes sont faites');return}tMark(curT,[k],1);updateTuto(true);if(tNow(curT)===null)tFinished();else if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},
   tplayer(){db.settings.tPlayer=!db.settings.tPlayer;scheduleSave();renderPlayer();updateTuto(false);if(db.settings.tPlayer)$('#tscroll').scrollTo({top:0})},
   tseek(a,e){if(db.settings.tPlayer&&$('#yt')){e.preventDefault();seekTo(+a.dataset.s)}},
   tnote(b){openNote(curT,+b.dataset.i)},
   tcp(b){const i=+b.dataset.i,x=curT.steps[i],R=rangeOf(TV(curT).texts[i]);if(!R)return;x.c=Math.min(R.n,(x.c||0)+1);scheduleSave();
-    if(x.c>=R.n&&!x.d){tMark(curT,[i],1);toast((R.row?'Rangs ':'Tours ')+R.a+' à '+R.b+' terminés');updateTuto(true)}else updateTuto(false);
+    if(x.c>=R.n&&!x.d){tMark(curT,[i],1);updateTuto(true);if(tNow(curT)===null)tFinished();else toast((R.row?'Rangs ':'Tours ')+R.a+' à '+R.b+' terminés')}else updateTuto(false);
     if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}},
   tcm(b){const x=curT.steps[+b.dataset.i];if(!x.c)return;x.c--;if(!x.c)delete x.c;scheduleSave();updateTuto(false)},
   tundo(){const h=curT.hist.pop();if(!h){toast('Rien à annuler');return}for(let n=1;n<h.length;n++)curT.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}

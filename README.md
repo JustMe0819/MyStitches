@@ -9,6 +9,8 @@ Une petite appli gratuite, ton carnet de crochet, en deux parties :
 
 L'appli existe en **français et en anglais** (bouton FR / EN sur l'accueil). Ce choix ne change pas la langue des étapes des tutos, qui se règle à part.
 
+Sur l'accueil, un petit bilan (temps de crochet, rangs et étapes faits, ouvrages finis) ouvre une page de **statistiques** : temps des 7 derniers jours, jours de suite, séances, temps par ouvrage…
+
 ## Partie Tapisserie
 
 - Lit une image de grille (JPG ou capture d'écran) et la transforme en schéma, avec un écran pour corriger les cases si besoin.
@@ -70,4 +72,4 @@ Ce schéma n'a pas été créé par l'autrice de l'appli : il a été trouvé su
 
 ## Pour mettre à jour l'appli (mainteneuse)
 
-Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v10`, puis `v11`…) à chaque mise à jour, sinon les téléphones gardent l'ancienne version.
+Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v11`, puis `v12`…) à chaque mise à jour, sinon les téléphones gardent l'ancienne version.
