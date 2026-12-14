@@ -241,7 +241,7 @@ const hx=n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0')
 const uid=()=>Math.random().toString(36).slice(2,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function fmtTime(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(c).padStart(2,'0')}
-function fmtHM(ms){const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0')+' min':m+' min'}
+function fmtHM(ms){if(ms>=1000&&ms<60000)return Math.floor(ms/1000)+' s';const m=Math.floor(ms/60000),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0')+' min':m+' min'}
 
 let db=null, canSave=true, saveOK=true, saveT=null;
 let cur=null, view='home', zoom=16, pencil=false, mode='view', hinted=false, imp=null, ed=null, wl=null, toastT=null, rafT=0;
@@ -1092,10 +1092,10 @@ function mountStats(){
   const today=dayStart(now),days=[];
   for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push({t:d.getTime(),ms:perDay(d.getTime())})}
   const week=days.reduce((a,d)=>a+d.ms,0),mx=Math.max(...days.map(d=>d.ms),1);
-  let streak=0;{const d=new Date(today);if(perDay(d.getTime())<60000)d.setDate(d.getDate()-1);while(perDay(d.getTime())>=60000&&streak<3650){streak++;d.setDate(d.getDate()-1)}}
-  // record : plus longue suite de jours avec au moins 1 min de crochet
+  let streak=0;{const d=new Date(today);if(perDay(d.getTime())<1000)d.setDate(d.getDate()-1);while(perDay(d.getTime())>=1000&&streak<3650){streak++;d.setDate(d.getDate()-1)}}
+  // record : plus longue suite de jours avec du crochet enregistré
   const dm=new Map();sess.forEach(([b,e])=>{let t=b;while(t<e){const d0=dayStart(t),d1=new Date(d0);d1.setDate(d1.getDate()+1);const end=Math.min(e,d1.getTime());dm.set(d0,(dm.get(d0)||0)+end-t);t=end}});
-  let best=0,run=0,prev=null;[...dm.keys()].filter(k=>dm.get(k)>=60000).sort((a,b)=>a-b).forEach(k=>{const p=prev&&new Date(prev);if(p)p.setDate(p.getDate()+1);run=p&&p.getTime()===k?run+1:1;best=Math.max(best,run);prev=k});
+  let best=0,run=0,prev=null;[...dm.keys()].filter(k=>dm.get(k)>=1000).sort((a,b)=>a-b).forEach(k=>{const p=prev&&new Date(prev);if(p)p.setDate(p.getDate()+1);run=p&&p.getTime()===k?run+1:1;best=Math.max(best,run);prev=k});
   const rows=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0),stitches=db.projects.reduce((a,p)=>a+stats(p).d,0);
   const steps=db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0),rounds=db.tutos.reduce((a,t)=>a+t.steps.reduce((b,x)=>b+(x.c||0),0),0);
   const fin=items.filter(({k,o})=>k==='p'?currentRow(o)===null:tNow(o)===null).length;
@@ -1121,7 +1121,7 @@ function mountStats(){
       <div><b>${best}</b><span>Record de jours de suite</span></div>
     </div>
     <div class="card"><h2 style="margin:0">Ces 7 derniers jours</h2>
-      <div class="wk">${days.map((d,i)=>`<div class="${i===6?'today':''}"><em>${d.ms>=60000?fmtHM(d.ms):''}</em><i style="height:${Math.round(d.ms/mx*100)}%"></i><span class="notr">${fmtD(d.t)}</span></div>`).join('')}</div>
+      <div class="wk">${days.map((d,i)=>`<div class="${i===6?'today':''}"><em>${d.ms>=1000?fmtHM(d.ms):''}</em><i style="height:${Math.round(d.ms/mx*100)}%"></i><span class="notr">${fmtD(d.t)}</span></div>`).join('')}</div>
       ${tot?'':`<p class="lbl" style="margin-top:10px">Aucun temps enregistré pour l'instant. Lance le chrono sur un projet ou un tuto pour remplir ce carnet.</p>`}
     </div>
     <div class="card"><h2>Par ouvrage</h2>
