@@ -41,6 +41,28 @@ Pour analyser les vidéos, chaque personne utilise **sa propre clé Gemini**, gr
 
 La clé reste sur ton appareil et n'est jamais incluse dans la sauvegarde. La version gratuite de Gemini permet **un nombre limité d'analyses par jour**. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain (le compteur repart vers 9 h, heure de Paris). Tes limites exactes sont visibles dans AI Studio. Avec la version gratuite, Google peut utiliser les demandes pour améliorer ses produits.
 
+## Ton profil
+
+Touche ton avatar, en haut à droite de l'accueil, pour ouvrir **Mon profil** : ton prénom (affiché sur l'accueil), ton avatar ou ta propre photo (que tu recadres comme tu veux), la **couleur de l'appli** (forêt, rose, lavande, océan, terracotta ou prune), le **mode sombre** (auto, clair ou sombre), la langue, ton compte et la sauvegarde.
+
+## Ton parcours
+
+Dans Mon profil, l'onglet **Parcours** rend le crochet un peu plus motivant :
+
+- **un niveau**, qui monte avec tes minutes de crochet, tes rangs, tes étapes et tes ouvrages finis. Chaque niveau porte le nom d'un point, de « Pelote neuve » à « Chef-d'œuvre » ;
+- **un objectif perso**, par jour ou par semaine, avec une barre qui se remplit toute seule grâce au chrono ;
+- **un défi de la semaine**, choisi parmi 20 défis : il change chaque lundi, c'est le même pour tout le monde, et il explique toujours pourquoi il est utile ;
+- **des badges** à débloquer (première maille, 7 jours de suite, mille mailles…), avec des confettis à chaque nouveau.
+- **des Légendes**, des badges dorés pour les mordu·es et les projets géants : 10 000 à 250 000 mailles, 1 000 rangs, 100 jours de suite, 500 heures, tapisserie de plus de 20 000 mailles… Les niveaux n'ont pas de plafond.
+
+## Compte (facultatif)
+
+Dans Mon profil (ou « Synchroniser avec un compte » sur l'accueil), tu peux de te connecter avec **Google** ou avec un **e-mail et un mot de passe**. Tes projets, tes tutos et ton profil se synchronisent alors tout seuls entre tes appareils dès que tu as du réseau. Sans compte, l'appli marche exactement pareil, tout reste sur ton appareil.
+
+- **Ce qui est enregistré** : ton adresse e-mail, tes projets et tes tutos (progression, notes, chrono). Ta clé Gemini n'est jamais envoyée.
+- **Où** : chez Google (Firebase, base de données en Europe). Chaque personne ne peut lire que ses propres données (règles Firestore).
+- **Supprimer** : la page « Mon profil » permet de supprimer ton compte et toutes ses données à tout moment. Tes projets restent alors sur ton appareil.
+
 ## L'installer sur ton téléphone
 
 - **Android (Chrome)** : ouvre le lien, attends quelques secondes, puis menu ⋮ et « Installer l'application ».
@@ -50,9 +72,9 @@ Ouvre-la une première fois avec du réseau pour que tout soit mis en mémoire.
 
 ## Tes projets restent chez toi
 
-Il n'y a ni compte, ni serveur. Tes projets et tes tutos sont enregistrés **uniquement sur ton appareil**, dans le navigateur. Personne d'autre ne les voit, et les projets de la personne qui a mis l'appli en ligne ne sont pas dans ce dépôt : chaque personne démarre avec sa propre appli vide. Seule exception : pour analyser une vidéo, son lien est envoyé à Gemini (Google).
+Sans compte, il n'y a ni serveur ni inscription : tes projets et tes tutos sont enregistrés **uniquement sur ton appareil**, dans le navigateur. Personne d'autre ne les voit, et les projets de la personne qui a mis l'appli en ligne ne sont pas dans ce dépôt : chaque personne démarre avec sa propre appli vide. Seule exception : pour analyser une vidéo, son lien est envoyé à Gemini (Google).
 
-Conséquence : si tu changes de téléphone ou si tu effaces les données du navigateur, tes projets disparaissent. Utilise le bouton **Sauvegarde** pour copier ton texte de sauvegarde (projets et tutos) et le garder ailleurs.
+Conséquence, sans compte : si tu changes de téléphone ou si tu effaces les données du navigateur, tes projets disparaissent. Utilise le bouton **Sauvegarde** pour copier ton texte de sauvegarde (projets et tutos) et le garder ailleurs.
 
 ## Pourquoi il y a déjà un papillon ?
 
@@ -68,8 +90,12 @@ Ce schéma n'a pas été créé par l'autrice de l'appli : il a été trouvé su
 - L'import de schéma marche bien sur une **image de grille propre** (JPG ou capture). La photo d'un schéma imprimé, prise de travers, n'est pas gérée.
 - Il a surtout été testé sur des schémas à 2 couleurs. Vérifie toujours le résultat à l'écran de vérification avant de commencer.
 - Les étapes des tutos sont écrites par une IA : elles peuvent contenir des erreurs, surtout sur les nombres de mailles.
-- Pas de synchronisation entre appareils : passe par la sauvegarde en texte.
+- La synchronisation entre appareils demande un compte (facultatif) ; sinon, passe par la sauvegarde en texte.
+
+## Mettre à jour l'appli installée
+
+Pas besoin de la désinstaller : quand une nouvelle version est en ligne, ouvre l'appli, et au bout de quelques secondes un bandeau « Une nouvelle version de MyStitches est prête » apparaît. Touche **Mettre à jour**. Si le bandeau n'apparaît pas, ferme complètement l'appli (en la retirant des applis récentes), puis rouvre-la.
 
 ## Pour mettre à jour l'appli (mainteneuse)
 
-Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v14`, puis `v15`…) à chaque mise à jour, sinon les téléphones gardent l'ancienne version.
+Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v25`, puis `v26`…) à chaque mise à jour : c'est ce qui déclenche le bandeau de mise à jour sur les téléphones.

@@ -13,8 +13,13 @@
 <title>MyStitches</title>
 <meta name="apple-mobile-web-app-title" content="MyStitches">
 <meta name="application-name" content="MyStitches">
+<script>/* couleur choisie dans le profil, appliquée avant le premier affichage */
+try{var S=JSON.parse(localStorage.getItem('mystitches-theme'))||{},M=S.m||'auto',K=M==='dark'||(M==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),T=(K?S.D:S.L)||(S.p?S:null);
+if(K)document.documentElement.classList.add('dark');
+if(T){var R=document.documentElement.style;R.setProperty('--forest',T.p);R.setProperty('--hero',T.h);R.setProperty('--soft',T.s);R.setProperty('--bg',T.bg);R.setProperty('--line',T.l);document.querySelector('meta[name=theme-color]').content=T.h}
+else if(K){var R2=document.documentElement.style;R2.setProperty('--forest','#A3CF98');R2.setProperty('--soft','#26332A');R2.setProperty('--bg','#141917');R2.setProperty('--line','#323A36')}}catch(e){}</script>
 <style>
-:root{--bg:#EDF0E8;--card:#FBFCF9;--ink:#1B2818;--muted:#657260;--line:#D3DACB;--forest:#2F4B2B;--forest-ink:#F2F6EE;--amber:#E9A400;--amber-soft:#FFF1C9;--danger:#A23B28}
+:root{--bg:#EDF0E8;--card:#FBFCF9;--ink:#1B2818;--muted:#657260;--line:#D3DACB;--forest:#2F4B2B;--hero:#2E472A;--soft:#E8ECDD;--forest-ink:#F2F6EE;--field:#fff;--cream:#FBF8EA;--nowbg:#FFFBEF;--noteline:#F0D58A;--rk:#8A5F00;--toastbg:#1B2818;--toastink:#fff;--amber:#E9A400;--amber-soft:#FFF1C9;--danger:#A23B28}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.35 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
@@ -35,7 +40,7 @@ a.btn{text-decoration:none;color:var(--forest)}
 .top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;padding-top:calc(10px + env(safe-area-inset-top))}
 .top h1{flex:1;min-width:0;margin:0;font-size:19px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .timer{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;font-variant-numeric:tabular-nums;font-weight:650;font-size:15px;flex:none}
-.timer .pp{width:38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:13px}
+.timer .pp{width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--forest-ink);display:grid;place-items:center;font-size:13px}
 .timer.on{border-color:var(--amber)}
 .timer.on .pp{background:var(--amber);color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:6px 12px;padding:12px 14px}
@@ -54,7 +59,7 @@ a.btn{text-decoration:none;color:var(--forest)}
 .gbox{position:relative;flex:1;min-height:120px;margin:6px 12px;display:flex}
 #gwrap{flex:1;min-width:0;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);touch-action:pan-x pan-y}
 .fab{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}
-.fab .btn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:rgba(251,252,249,.95);box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.fab .btn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:var(--card);box-shadow:0 1px 5px rgba(0,0,0,.28)}
 .fab svg{width:22px;height:22px}
 .modes{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:6px;padding:2px 12px}
 .modes .btn{min-height:40px;padding:0 6px;font-size:14px}
@@ -77,9 +82,9 @@ a.btn{text-decoration:none;color:var(--forest)}
 .rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pick{position:relative}
 .pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-.input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--field)}
 .input.sm{width:90px;min-height:38px}
-select{min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}
+select{min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 8px}
 .warn{margin:6px 12px;padding:8px 12px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber);font-size:14px}
 #overlay{position:fixed;inset:0;background:rgba(20,30,18,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #overlay.show{display:flex}
@@ -88,31 +93,31 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .sheet .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
 .sheet .lbl{display:block;margin:12px 0 4px}
 .sheet .prow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.sheet .prow input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff;flex:none}
+.sheet .prow input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--field);flex:none}
 .sheet .prow .input.lab{width:56px;text-align:center;flex:none}
 .sheet .check{display:flex;gap:10px;align-items:center;margin-top:14px}
 .sheet .check input{width:22px;height:22px}
 .sheet table{width:100%;border-collapse:collapse;font-size:15px}
 .sheet td{padding:5px 0;border-bottom:1px solid var(--line)}
 .sheet td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.sheet textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;font:12px/1.3 ui-monospace,Menlo,monospace}
-.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;max-width:90vw;z-index:30;transition:opacity .2s,transform .2s}
+.sheet textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--field);font:12px/1.3 ui-monospace,Menlo,monospace}
+.sheet .two,.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--toastbg);color:var(--toastink);padding:10px 14px;border-radius:12px;font-size:14px;max-width:90vw;z-index:30;transition:opacity .2s,transform .2s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 /* accueil */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .home{flex:1;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .hwrap{max-width:760px;margin:0 auto}
-.hhero{position:relative;text-align:center;background:#2E472A;color:#F2F6EE;padding:calc(20px + env(safe-area-inset-top)) 16px 56px}
+.hhero{position:relative;text-align:center;background:var(--hero);color:#F2F6EE;padding:calc(20px + env(safe-area-inset-top)) 16px 56px}
 .hhero img{display:block;width:min(40vw,168px);height:auto;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 .hhero p{margin-top:10px;font-size:16px;color:rgba(242,246,238,.9)}
 .hlang{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;display:flex;border:1px solid rgba(242,246,238,.4);border-radius:10px;overflow:hidden}
 .hlang button{min-height:36px;padding:0 11px;color:#F2F6EE;font-weight:650;font-size:13px}
-.hlang button.on{background:#F2F6EE;color:var(--forest)}
+.hlang button.on{background:#F2F6EE;color:var(--hero)}
 .hlang button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
 .hhero .btn{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(242,246,238,.08);color:#F2F6EE;border-color:rgba(242,246,238,.35)}
-.hbody{position:relative;margin-top:-40px;padding:0 12px 8px;display:grid;gap:14px}
+.hbody{position:relative;margin-top:-40px;padding:0 12px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .hhero .hstats,.hhero .hwelcome{margin-top:16px}
 .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hstats{width:100%;color:inherit}
@@ -123,28 +128,28 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .hstats b{display:block;font-size:17px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:#FBF8EA}
 .hstats span{display:block;font-size:12px;color:rgba(242,246,238,.75);margin-top:2px;line-height:1.2}
 .hwelcome{text-align:center;color:rgba(242,246,238,.85);font-size:15px}
-.rcard,.ccard{background:#FBF8EA;color:var(--ink);border:0;border-radius:20px;width:100%;text-align:left;outline:1.5px dashed rgba(47,75,43,.32);outline-offset:-7px;box-shadow:0 6px 18px rgba(20,40,18,.13)}
+.rcard,.ccard{background:var(--cream);color:var(--ink);border:0;border-radius:20px;width:100%;text-align:left;outline:1.5px dashed rgba(47,75,43,.32);outline-offset:-7px;box-shadow:0 6px 18px rgba(20,40,18,.13)}
 .rcard{display:flex;align-items:center;gap:12px;padding:16px 16px}
 .rcard canvas{width:64px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
 .rinfo{display:block;flex:1;min-width:0}
-.rk{display:block;font-size:13px;font-weight:700;color:#8A5F00}
+.rk{display:block;font-size:13px;font-weight:700;color:var(--rk)}
 .rn{display:block;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard .prog{display:block;background:#E3E6D8}
-.rgo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--forest);color:#F2F6EE;display:grid;place-items:center;font-size:18px}
+.rgo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--forest);color:var(--forest-ink);display:grid;place-items:center;font-size:18px}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ccard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;min-height:206px}
 .rcard:focus-visible,.ccard:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.ccard .ci{width:60px;height:60px;border-radius:50%;background:var(--forest);color:#FBF8EA;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px #FBF8EA,0 0 0 5.5px rgba(47,75,43,.35)}
+.ccard .ci{width:60px;height:60px;border-radius:50%;background:var(--forest);color:var(--forest-ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px var(--cream),0 0 0 5.5px rgba(47,75,43,.35)}
 .ccard .ci svg{width:30px;height:30px}
 .ccard .ct{display:block;font-size:19px;font-weight:700}
 .ccard .cd{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:3px}
-.ccard .cn{display:inline-block;font-size:13px;font-weight:650;color:var(--forest);background:#E8ECDD;border-radius:999px;padding:3px 10px;margin-top:10px}
+.ccard .cn{display:inline-block;font-size:13px;font-weight:650;color:var(--forest);background:var(--soft);border-radius:999px;padding:3px 10px;margin-top:10px}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 12px}
 .sgrid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .sgrid b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sgrid span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.sgrid .big2{grid-column:1/-1;background:var(--forest);border-color:var(--forest);color:#F2F6EE}
-.sgrid .big2 b{font-size:30px}.sgrid .big2 span{color:rgba(242,246,238,.8)}
+.sgrid .big2{grid-column:1/-1;background:var(--forest);border-color:var(--forest);color:var(--forest-ink)}
+.sgrid .big2 b{font-size:30px}.sgrid .big2 span{color:inherit;opacity:.8}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:10px}
 .wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
 .wk i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--forest);min-height:3px}
@@ -156,21 +161,76 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .srow .nm{flex:1;min-width:0}
 .srow .nm b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .tm{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acct{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.acct:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.acct .ai{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--forest);display:grid;place-items:center;font-size:20px;flex:none}
+.acct .at{flex:1;min-width:0}.acct .at b{display:block}.acct .lbl{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{display:grid;place-items:center;border-radius:50%;background:var(--forest);color:var(--forest-ink);flex:none}
+.hav{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;border-radius:50%;padding:2px;background:rgba(242,246,238,.25)}
+.hav:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hav .av{box-shadow:0 0 0 2px #FBF8EA}
+.sdot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#7BC47F;box-shadow:0 0 0 2px var(--hero)}
+.phead{display:flex;gap:14px;align-items:center}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.avopt{display:grid;place-items:center;padding:5px;border-radius:50%;aspect-ratio:1;border:2px solid transparent}
+.avopt.on{border-color:var(--amber)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av{overflow:hidden}
+.avphoto{position:relative;cursor:pointer}
+.avphoto input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.cropav{display:flex;justify-content:center;margin-top:12px}
+input[type=range]{accent-color:var(--forest)}
+.cropav canvas{touch-action:none;border-radius:12px;cursor:grab;background:#000}
+.avplus{background:var(--soft);color:var(--forest);font-size:24px;font-weight:600}
+.thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--field);font-size:13px;font-weight:600}
+.thopt span{width:34px;height:34px;border-radius:50%}
+.thopt.on{border-color:var(--amber)}
+.avopt:focus-visible,.thopt:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hlvl{margin-top:4px;font-size:13px;font-weight:600;color:rgba(242,246,238,.75)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 12px 6px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:sticky;top:0;z-index:2}
+.tabs button{min-height:40px;border-radius:10px;font-weight:650;color:var(--muted)}
+.tabs button.on{background:var(--forest);color:var(--forest-ink)}
+.tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.lvl{display:flex;gap:14px;align-items:center}
+.lvav{position:relative;flex:none}
+.lvn{position:absolute;right:-4px;bottom:-4px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--amber);color:#1B2818;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
+.prog.big{height:10px;border-radius:5px;margin:10px 0 6px}
+.chal{border-color:var(--amber)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--field);text-align:center}
+.badge .bic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--muted)}
+.badge.on .bic{background:var(--forest);color:var(--forest-ink);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--amber)}
+.badge .bn{font-size:12px;font-weight:650;line-height:1.2}
+.badge:not(.on) .bn{color:var(--muted)}
+.badge .bp{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legc{border-color:#D9A93A;background:linear-gradient(180deg,rgba(233,164,0,.10),transparent 120px),var(--card)}
+.badge.leg{border-style:dashed;border-color:#D9A93A}
+.badge.leg .bic{background:transparent;border:2px dashed #D9A93A;color:#B07A00}
+html.dark .badge.leg .bic{color:#E8BE5A}
+.badge.leg.on{border-style:solid;background:linear-gradient(180deg,#FFF4D6,var(--field))}
+html.dark .badge.leg.on{background:linear-gradient(180deg,#3B321D,var(--field))}
+.badge.leg.on .bic{border:0;background:linear-gradient(135deg,#F2C14E,#C98A0B);color:#3A2A00;box-shadow:0 0 0 3px var(--card),0 0 0 5px #E9A400,0 4px 14px rgba(201,138,11,.45)}
+.badge.big{display:inline-flex;border:0;background:none;padding:0}.badge.big .bic{width:84px;height:84px}
+.badge:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wcard{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;text-align:left;background:var(--card);border:1px solid var(--amber);border-radius:16px;padding:12px 14px}
+.wcard .wn{font-weight:700}.wcard .prog{display:block;margin:6px 0 2px}
+.wcard:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .hfoot{text-align:center;font-size:13px;color:var(--muted);padding:4px 16px 0}
 /* tutos vidéo */
 .tthumb{width:72px;height:54px;border-radius:8px;background:var(--forest);color:var(--forest-ink);flex:none;overflow:hidden;display:grid;place-items:center;position:relative;font-size:18px}
 .tthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .steps{display:grid;gap:8px;padding:6px 12px 14px}
 .step{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
-.step.now{border:2px solid var(--amber);padding:9px;background:#FFFBEF}
+.step.now{border:2px solid var(--amber);padding:9px;background:var(--nowbg)}
 .step.done .txt{color:var(--muted)}
 .stog{display:flex;gap:12px;align-items:flex-start;text-align:left;flex:1;min-width:0;border-radius:10px;min-height:36px}
 .stog:focus-visible,.ts:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);background:#fff}
+.tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);background:var(--field)}
 .step.now .tick{border-color:var(--amber);color:var(--ink)}
-.step.done .tick{background:var(--forest);border-color:var(--forest);color:#fff}
+.step.done .tick{background:var(--forest);border-color:var(--forest);color:var(--forest-ink)}
 .txt{flex:1;min-width:0;padding-top:6px;line-height:1.4}
-.ts{flex:none;align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--forest);font-weight:650;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums}
+.ts{flex:none;align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--forest);font-weight:650;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums}
 .mat{margin:8px 0 0;padding-left:20px;line-height:1.5}
 .ol{margin:8px 0 4px;padding-left:20px;line-height:1.6}
 .sheet a,.scroll .lbl a{color:var(--forest);font-weight:650}
@@ -179,24 +239,24 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 #tplay:not(:empty){padding:6px 0;background:var(--bg)}
 .player{margin:0 12px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--forest);padding:4px 6px 4px 12px}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--hero);padding:4px 6px 4px 12px}
 .pbar a{color:#F2F6EE;font-size:13px;font-weight:600}
 .pbar .btn{min-height:34px;background:transparent;color:#F2F6EE;border-color:rgba(242,246,238,.35)}
 .step{flex-wrap:wrap}
 .sside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
-.nbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;font-size:15px}
+.nbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--muted);display:grid;place-items:center;font-size:15px}
 .nbtn:focus-visible,.note:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .sx{flex-basis:100%;margin-left:46px;display:grid;gap:6px;min-width:0}
 .ctr{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content;max-width:100%}
 .ctr .btn{width:40px;min-height:36px;padding:0;font-size:20px}
 .ctr span{font-weight:650;font-size:14px;font-variant-numeric:tabular-nums;padding:0 4px}
-.note{display:block;width:100%;text-align:left;background:var(--amber-soft);border:1px solid #F0D58A;border-radius:10px;padding:7px 10px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{display:block;width:100%;text-align:left;background:var(--amber-soft);border:1px solid var(--noteline);border-radius:10px;padding:7px 10px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
 .part{display:flex;align-items:baseline;gap:8px;margin:12px 4px 0;font-size:16px;font-weight:700;color:var(--forest)}
 .part:first-child{margin-top:2px}
 .part span{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .part::after{content:'';flex:1;height:1px;background:var(--line);align-self:center}
 .vrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.segr{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.segr{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
 .segr .btn{border:0;border-radius:0;background:transparent;min-height:38px}
 .segr .btn+.btn{border-left:1px solid var(--line)}
 .segr .btn.on{background:var(--forest);color:var(--forest-ink)}
@@ -204,9 +264,16 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .spin{width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--forest);border-radius:50%;animation:spin 1s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;max-width:736px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--toastbg);color:var(--toastink);padding:10px 10px 10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px;font-weight:600}
+#upd span{flex:1}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* mode sombre : variables surchargées ; --forest devient une teinte claire (texte foncé dessus) */
+html.dark{color-scheme:dark;--card:#1D2321;--ink:#E6EBE4;--muted:#9EA99E;--amber-soft:#3B321D;--field:#262D2A;--cream:#232A26;--nowbg:#2F2A1C;--noteline:#6B5A2A;--rk:#E8BE5A;--danger:#EE8C77;--toastbg:#E6EBE4;--toastink:#14181A;--forest-ink:#14181A}
+html.dark .rcard,html.dark .ccard{outline-color:rgba(230,235,228,.16);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html.dark .btn.danger{border-color:#6A3A31}
+html.dark .fab .btn{box-shadow:0 1px 5px rgba(0,0,0,.6)}
 /* écran de chargement */
-#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#2E472A;transition:transform .6s cubic-bezier(.7,0,.3,1)}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--hero);transition:transform .6s cubic-bezier(.7,0,.3,1)}
 #splash .logo{position:relative;width:min(72vw,72vh,340px);aspect-ratio:1;animation:splashGrow .75s cubic-bezier(.25,.8,.25,1) .2s both}
 #splash .logo img{position:absolute;inset:0;width:100%;height:100%}
 #splash .logo-icon{animation:splashFade .45s ease .35s both}
@@ -324,9 +391,36 @@ const EN={
 "de crochet":"of crochet","rangs et étapes faits":"rows and steps done","ouvrage fini":"project finished","ouvrages finis":"projects finished",
 "Lettre":"Letter","Nom (ex. blanc)":"Name (e.g. white)","Actions du tuto":"Tutorial actions","Agrandir la grille":"Zoom in","Ajouter une note":"Add a note","Modifier la note":"Edit the note",
 "Ce que fait le doigt sur la grille":"What your finger does on the grid","Colle ta clé ici":"Paste your key here","Démarrer le chrono":"Start the timer","Mettre le chrono en pause":"Pause the timer",
-"Façon d'écrire les étapes":"How to write the steps","Langue des étapes":"Steps language","Rechercher un projet":"Search projects","Retour":"Back","Retour aux projets":"Back to projects",
+"Façon d'écrire les étapes":"How to write the steps","Langue des étapes":"Steps language","Rechercher un projet":"Search projects","Rechercher un tuto":"Search tutorials","Retour":"Back","Retour aux projets":"Back to projects",
 "Retour aux tutos":"Back to tutorials","Retour à l'accueil":"Back to home","Revenir à ma maille":"Back to my stitch","Réduire la grille":"Zoom out","Réglages du projet":"Project settings",
-"Tout voir":"See all","Voir toutes les stats ›":"See all stats ›","Statistiques":"Statistics","Temps de crochet en tout":"Total crochet time","Ces 7 derniers jours":"Last 7 days",
+"Tout voir":"See all","Mon profil":"My profile","Ton prénom":"Your first name","Prénom":"First name","Il s'affiche sur l'accueil.":"It shows on the home screen.",
+"Avatar":"Avatar","Couleur de l'appli":"App colour","Langue de l'appli":"App language","Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos vidéo.":"This doesn't change the language of tutorial steps, which is set in Video tutorials.",
+"Une copie en texte de tous tes projets et tutos, à garder où tu veux.":"A text copy of all your projects and tutorials, to keep wherever you like.","ou avec ton adresse e-mail":"or with your email address","Synchroniser":"Sync",
+"Tes projets, tes tutos et ton profil se synchronisent tout seuls dès que tu as du réseau. Sur un autre appareil, connecte-toi avec le même compte pour les retrouver.":"Your projects, tutorials and profile sync on their own whenever you're online. On another device, sign in with the same account to find them.",
+"Ton adresse e-mail, ton profil (prénom, avatar ou photo), tes projets et tes tutos (avec leur progression, tes notes et le chrono). Ta clé Gemini n'est jamais envoyée. Les données sont gardées chez Google (Firebase) et servent uniquement à synchroniser tes appareils : personne d'autre n'y a accès. Tu peux supprimer ton compte et toutes ses données à tout moment depuis cette page.":"Your email address, your profile (name, avatar or photo), your projects and your tutorials (with their progress, your notes and the timer). Your Gemini key is never sent. The data is kept by Google (Firebase) and only used to sync your devices: nobody else can access it. You can delete your account and all its data at any time from this page.",
+"Forêt":"Forest","Écris une note sur une étape":"Write a note on a step","Compte 20 tours avec le compteur des tutos":"Count 20 rounds with the tutorial counter","Crochète au moins 10 min, 3 jours différents":"Crochet at least 10 min on 3 different days","Dix minutes suffisent pour garder la main : c'est la régularité qui fait progresser, pas la durée.":"Ten minutes is enough to keep your hand in: it's regularity that makes you improve, not duration.","Crochète 4 h dans la semaine":"Crochet 4 hours this week","Une grosse semaine de crochet, c'est le moment de voir un ouvrage avancer pour de vrai.":"A big crochet week is the time to see a project really move forward.","Fais une séance d'1 h d'affilée":"Do a 1-hour session in one go","Une longue séance permet d'entrer dans une bulle : le geste devient fluide et on ne regarde plus le temps.":"A long session lets you get into a bubble: the movement becomes fluid and you stop watching the clock.","Termine 20 rangs de tapisserie":"Finish 20 tapestry rows","En tapisserie, ce sont les rangs qui font apparaître le motif : à 20 rangs, on voit vraiment la différence.":"In tapestry, rows are what make the pattern appear: after 20 rows, you really see the difference.","Coche 5 étapes de tuto":"Tick 5 tutorial steps","Suivre un tuto étape par étape, c'est le meilleur moyen d'apprendre sans se perdre.":"Following a tutorial step by step is the best way to learn without getting lost.","Coche 500 mailles de tapisserie":"Tick 500 tapestry stitches","500 mailles, c'est un vrai morceau de motif : de quoi voir ton dessin prendre forme.":"500 stitches is a real piece of the pattern: enough to see your design take shape.","Noter tes astuces (taille de crochet, fil changé, piège à éviter) t'aidera la prochaine fois, ou aidera une amie.":"Noting your tips (hook size, yarn swap, trap to avoid) will help you next time, or help a friend.","Atteins ton objectif perso":"Reach your personal goal","Un objectif atteint, même petit, donne envie de continuer. Pas d'objectif ? C'est le moment d'en choisir un dans ton Parcours.":"Reaching a goal, even a small one, makes you want to keep going. No goal yet? Now's the time to pick one in your Progress.","Crochète samedi et dimanche":"Crochet on Saturday and Sunday","Le week-end, on a souvent un peu plus de temps : parfait pour avancer tranquillement, sans se presser.":"At the weekend there's often a bit more time: perfect for moving forward calmly, without rushing.","Crochète 3 jours de suite":"Crochet 3 days in a row","Trois jours d'affilée, c'est le début d'une habitude : le crochet devient un petit rituel.":"Three days in a row is the start of a habit: crochet becomes a little ritual.","Fais une séance avant 10 h":"Do a session before 10 am","Le matin, l'esprit est frais : idéal pour compter les mailles et suivre un schéma sans erreur.":"In the morning your mind is fresh: ideal for counting stitches and following a chart without mistakes.","Reprends un ouvrage pas touché depuis 2 semaines":"Pick up a project you haven't touched in 2 weeks","Les ouvrages oubliés méritent une seconde chance : on est souvent plus près de la fin qu'on ne le croit.":"Forgotten projects deserve a second chance: you're often closer to the end than you think.","Commence une nouvelle tapisserie":"Start a new tapestry","Préparer le prochain ouvrage garde la motivation : tu sais déjà ce qui t'attend une fois l'actuel fini.":"Preparing your next project keeps you motivated: you already know what's waiting once the current one is done.","Compte 50 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »).":"Count 50 rounds with the tutorial counter (steps like \"Rounds 5 to 12\").","Mille tours comptés":"A thousand rounds counted","Compte 1 000 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »), par exemple pour des amigurumis.":"Count 1,000 rounds with the tutorial counter (steps like \"Rounds 5 to 12\"), for example for amigurumi.","Une nouvelle version de MyStitches est prête.":"A new version of MyStitches is ready.","Mettre à jour":"Update","Légendes":"Legends","Légende":"Legend","Pour celles et ceux qui crochètent sans compter, ou qui se lancent dans des projets géants.":"For those who crochet nonstop, or take on giant projects.","Maître du crochet":"Crochet master","Légende du crochet":"Crochet legend","Niveau suivant dans":"Next level in","points":"points","20 points par badge, 100 par Légende":"20 points per badge, 100 per Legend","Couronne":"Crown","Trophée":"Trophy","Flamme":"Flame","Diamant":"Diamond","Folie des grandeurs":"Delusions of grandeur","Commence une tapisserie de plus de 20 000 mailles.":"Start a tapestry with more than 20,000 stitches.","Tapisserie géante":"Giant tapestry","Termine une tapisserie de plus de 20 000 mailles.":"Finish a tapestry with more than 20,000 stitches.","Dix mille mailles":"Ten thousand stitches","Coche 10 000 mailles de tapisserie.":"Tick 10,000 tapestry stitches.","Cinquante mille mailles":"Fifty thousand stitches","Coche 50 000 mailles de tapisserie.":"Tick 50,000 tapestry stitches.","Un quart de million":"A quarter of a million","Coche 250 000 mailles de tapisserie.":"Tick 250,000 tapestry stitches.","Mille rangs":"A thousand rows","Termine 1 000 rangs de tapisserie.":"Finish 1,000 tapestry rows.","Cinq mille rangs":"Five thousand rows","Termine 5 000 rangs de tapisserie.":"Finish 5,000 tapestry rows.","Cent heures":"A hundred hours","Cumule 100 h de chrono.":"Reach 100 hours on the timer.","Cinq cents heures":"Five hundred hours","Cumule 500 h de chrono.":"Reach 500 hours on the timer.","Ultra-marathon":"Ultramarathon","Fais une séance de 3 h d'affilée.":"Do a 3-hour session in one go.","Cent jours de suite":"A hundred days in a row","Crochète 100 jours de suite.":"Crochet 100 days in a row.","Une année entière":"A whole year","Crochète 365 jours de suite.":"Crochet 365 days in a row.","Atelier en folie":"Crazy workshop","Termine 25 ouvrages.":"Finish 25 projects.","Mille tours":"A thousand rounds","Compte 1 000 tours avec le compteur.":"Count 1,000 rounds with the counter.","Six mois de défis":"Six months of challenges","Relève 26 défis de la semaine.":"Complete 26 challenges of the week.","Constance absolue":"Unstoppable","Atteins ton objectif 100 fois.":"Reach your goal 100 times.","Parcours":"Progress","Réglages":"Settings","Niveau maximum atteint !":"Maximum level reached!","Prochain niveau :":"Next level:","Comment gagner des points ?":"How do I earn points?","1 point par minute de crochet":"1 point per minute of crochet","3 points par rang de tapisserie":"3 points per tapestry row","2 points par étape de tuto":"2 points per tutorial step","50 points par ouvrage fini":"50 points per finished project","20 points par badge":"20 points per badge","Mon objectif":"My goal","Aucun":"None","Par jour":"Per day","Par semaine":"Per week","Temps de crochet visé":"Target crochet time","Fixe-toi un temps de crochet, par jour ou par semaine. Pas de pression : c'est juste un repère, qui se remplit tout seul avec le chrono.":"Set yourself a crochet time, per day or per week. No pressure: it's just a marker, and it fills up on its own with the timer.","Défi de la semaine":"Challenge of the week","Relevé ✓":"Done ✓","Pourquoi ce défi ?":"Why this challenge?","Un nouveau défi chaque lundi.":"A new challenge every Monday.","Objectif du jour":"Today's goal","Objectif de la semaine":"This week's goal","Fixe-toi un objectif ›":"Set yourself a goal ›","Obtenu":"Earned","Objectif atteint, bravo !":"Goal reached, well done!","Défi de la semaine relevé !":"Challenge of the week done!","Badges":"Badges","Pelote neuve":"New ball of yarn","Chaînette":"Chain stitch","Maille coulée":"Slip stitch","Maille serrée":"Single crochet","Demi-bride":"Half double crochet","Bride":"Double crochet","Double bride":"Treble crochet","Point popcorn":"Popcorn stitch","Granny square":"Granny square","Amigurumi":"Amigurumi","Chef-d'œuvre":"Masterpiece","Crochète 4 jours différents":"Crochet on 4 different days","Fais une séance de 30 min d'affilée":"Do a 30-minute session in one go","Avance de 10 rangs ou étapes":"Move forward 10 rows or steps","Crochète 2 h dans la semaine":"Crochet 2 hours this week","Termine un ouvrage commencé":"Finish a project you started","Compte 20 tours avec le compteur":"Count 20 rounds with the counter","Essaie un nouveau tuto vidéo":"Try a new video tutorial","Des petites séances régulières font plus progresser qu'une longue séance de temps en temps : les gestes deviennent automatiques.":"Short, regular sessions help you improve more than one long session now and then: the movements become automatic.","Il faut quelques minutes pour trouver son rythme. Après, la tension du fil devient plus régulière et l'ouvrage plus joli.":"It takes a few minutes to find your rhythm. After that, your yarn tension gets more even and your work looks nicer.","Avancer un peu chaque semaine évite que les ouvrages restent au fond du panier.":"Moving forward a little every week keeps projects from staying at the bottom of the basket.","Te réserver du temps rend le crochet plus présent dans ta semaine, sans pression : c'est un moment pour toi.":"Setting time aside makes crochet part of your week, without pressure: it's time for you.","Finir un ouvrage donne un vrai coup de motivation, et libère de la place pour le suivant.":"Finishing a project gives you a real motivation boost, and makes room for the next one.","Compter tes tours évite de recompter les mailles à la fin : moins d'erreurs, moins de rangs à défaire.":"Counting your rounds saves recounting stitches at the end: fewer mistakes, fewer rows to undo.","Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.":"A new tutorial often means a new stitch or technique to add to your collection.","Première maille":"First stitch","Coche ta première maille ou étape.":"Tick your first stitch or step.","Premier rang":"First row","Termine un rang de tapisserie.":"Finish a tapestry row.","Première leçon":"First lesson","Ajoute ton premier tuto vidéo.":"Add your first video tutorial.","Ouvrage fini":"Project finished","Termine un projet ou un tuto.":"Finish a project or a tutorial.","Belle collection":"Lovely collection","Termine 5 ouvrages.":"Finish 5 projects.","Une heure au crochet":"One hour of crochet","Cumule 1 h de chrono.":"Reach 1 hour on the timer.","Dix heures":"Ten hours","Cumule 10 h de chrono.":"Reach 10 hours on the timer.","Cinquante heures":"Fifty hours","Cumule 50 h de chrono.":"Reach 50 hours on the timer.","Trois jours de suite":"Three days in a row","Crochète 3 jours de suite.":"Crochet 3 days in a row.","Une semaine sans lâcher":"A whole week","Crochète 7 jours de suite.":"Crochet 7 days in a row.","Un mois de crochet":"A month of crochet","Crochète 30 jours de suite.":"Crochet 30 days in a row.","Marathon":"Marathon","Fais une séance d'1 h d'affilée.":"Do a 1-hour session in one go.","Cent rangs":"A hundred rows","Termine 100 rangs de tapisserie.":"Finish 100 tapestry rows.","Mille mailles":"A thousand stitches","Coche 1 000 mailles de tapisserie.":"Tick 1,000 tapestry stitches.","Compteur de tours":"Round counter","Compte 50 tours avec le compteur.":"Count 50 rounds with the counter.","Petites notes":"Little notes","Écris une note sur une étape.":"Write a note on a step.","Objectif atteint":"Goal reached","Atteins ton objectif perso.":"Reach your personal goal.","Régularité":"Consistency","Atteins ton objectif 10 fois.":"Reach your goal 10 times.","Défi relevé":"Challenge done","Relève un défi de la semaine.":"Complete a challenge of the week.","Cinq défis":"Five challenges","Relève 5 défis de la semaine.":"Complete 5 challenges of the week.","Touche perso":"Personal touch","Choisis ton prénom et ton avatar.":"Choose your first name and avatar.","Partout avec moi":"Everywhere with me","Crée un compte pour synchroniser tes appareils.":"Create an account to sync your devices.","Cœur en pixels":"Pixel heart","Mouton":"Sheep","Ourson amigurumi":"Amigurumi bear","Champignon":"Mushroom","Chat":"Cat","Ciseaux":"Scissors","Aiguille à laine":"Yarn needle","Bouton":"Button","Recadrer la photo":"Crop the photo","Fais glisser la photo et zoome pour choisir la partie à garder.":"Drag the photo and zoom to choose the part to keep.","Aperçu du recadrage":"Crop preview","Zoom":"Zoom","Valider":"Done","Ajouter une photo":"Add a photo","Changer la photo":"Change the photo","Retirer la photo":"Remove the photo","Touche ta photo pour la changer.":"Tap your photo to change it.","Touche + pour mettre ta propre photo.":"Tap + to use your own photo.","Photo enregistrée":"Photo saved","Photo retirée":"Photo removed","Apparence":"Appearance","Auto":"Auto","Clair":"Light","Sombre":"Dark","Auto suit le réglage clair ou sombre de ton téléphone.":"Auto follows your phone's light or dark setting.","Rose":"Rose","Lavande":"Lavender","Océan":"Ocean","Terracotta":"Terracotta","Prune":"Plum",
+"Initiale":"Initial","Pelote":"Yarn ball","Crochet":"Hook","Cœur":"Heart","Fleur":"Flower","Étoile":"Star","Papillon":"Butterfly","Lune":"Moon","Feuille":"Leaf","Mon compte":"My account","Compte synchronisé":"Account synced","Synchroniser avec un compte":"Sync with an account",
+"Retrouve tes projets sur tous tes appareils":"Get your projects on all your devices","Tes projets sont sur cet appareil et sur ton compte.":"Your projects are on this device and in your account.",
+"Synchronisation…":"Syncing…","Pas encore synchronisé":"Not synced yet","Synchronisé à l'instant":"Synced just now","Hors ligne : la synchro reprendra plus tard.":"Offline: sync will resume later.",
+"La synchro a échoué. Elle sera retentée.":"Sync failed. It will be retried.","Compte connecté":"Signed in as","Synchroniser maintenant":"Sync now",
+"Tes projets et tutos se synchronisent tout seuls dès que tu as du réseau. Sur un autre appareil, connecte-toi avec le même compte pour les retrouver.":"Your projects and tutorials sync on their own whenever you're online. On another device, sign in with the same account to find them.",
+"Ce que le compte enregistre":"What the account stores",
+"Ton adresse e-mail, tes projets et tes tutos (avec leur progression, tes notes et le chrono). Ta clé Gemini n'est jamais envoyée. Les données sont gardées chez Google (Firebase) et servent uniquement à synchroniser tes appareils : personne d'autre n'y a accès. Tu peux supprimer ton compte et toutes ses données à tout moment depuis cette page.":"Your email address, your projects and your tutorials (with their progress, your notes and the timer). Your Gemini key is never sent. The data is kept by Google (Firebase) and only used to sync your devices: nobody else can access it. You can delete your account and all its data at any time from this page.",
+"Se déconnecter":"Sign out","Supprimer mon compte et mes données":"Delete my account and my data","Un compte, pour quoi faire ?":"Why an account?",
+"Retrouver tes projets et tes tutos sur ton téléphone et ton ordi, et ne plus rien perdre en changeant d'appareil. C'est facultatif : sans compte, l'appli marche comme avant.":"To get your projects and tutorials on your phone and your computer, and never lose anything when you change devices. It's optional: without an account, the app works as before.",
+"Continuer avec Google":"Continue with Google","Adresse e-mail":"Email address","Mot de passe":"Password","Créer un compte":"Create an account","Se connecter":"Sign in","Mot de passe oublié ?":"Forgot password?",
+"Les comptes ne sont pas encore activés dans cette version de l'appli.":"Accounts aren't enabled in this version of the app yet.",
+"Impossible de joindre le service de comptes. Vérifie ta connexion internet.":"Can't reach the account service. Check your internet connection.",
+"Cette adresse e-mail n'est pas valide.":"This email address isn't valid.","Écris ton adresse e-mail.":"Enter your email address.","Écris ton mot de passe.":"Enter your password.",
+"E-mail ou mot de passe incorrect.":"Wrong email or password.","Un compte existe déjà avec cette adresse. Connecte-toi plutôt.":"An account already exists with this address. Sign in instead.",
+"Mot de passe trop court : au moins 6 caractères.":"Password too short: at least 6 characters.","Connexion annulée.":"Sign-in cancelled.",
+"La fenêtre de connexion a été bloquée. Autorise les fenêtres pop-up, puis réessaie.":"The sign-in window was blocked. Allow pop-ups, then try again.","Pas de connexion internet.":"No internet connection.",
+"Trop de tentatives. Réessaie dans quelques minutes.":"Too many attempts. Try again in a few minutes.","Ce site n'est pas autorisé dans Firebase (Domaines autorisés).":"This site isn't allowed in Firebase (Authorized domains).",
+"Par sécurité, déconnecte-toi, reconnecte-toi, puis recommence.":"For security, sign out, sign back in, then try again.","Une erreur est survenue. Réessaie.":"Something went wrong. Try again.","La connexion ne marche que sur le site en ligne de l'appli.":"Signing in only works on the app's online site.",
+"Connexion réussie":"Signed in","Compte créé":"Account created","Compte supprimé":"Account deleted",
+"E-mail envoyé : suis le lien qu'il contient pour choisir un nouveau mot de passe.":"Email sent: follow its link to choose a new password.",
+"Déconnexion faite : tes projets restent sur cet appareil.":"Signed out: your projects stay on this device.",
+"Supprimer ton compte et toutes les données enregistrées dessus ? Tes projets restent sur cet appareil. Cette action est définitive.":"Delete your account and all the data stored in it? Your projects stay on this device. This cannot be undone.","Voir toutes les stats ›":"See all stats ›","Statistiques":"Statistics","Temps de crochet en tout":"Total crochet time","Ces 7 derniers jours":"Last 7 days",
 "Jours de suite":"Days in a row","Jour de suite":"Day in a row","Durée moyenne d'une séance":"Average session","Plus longue séance":"Longest session","Ouvrages finis":"Finished projects",
 "Ouvrages en cours":"Projects in progress","Rangs de tapisserie faits":"Tapestry rows done","Mailles de tapisserie faites":"Tapestry stitches done","Étapes de tutos faites":"Tutorial steps done",
 "Tours comptés":"Rounds counted","Record de jours de suite":"Best streak (days)","Par ouvrage":"By project","Aucun ouvrage pour l'instant.":"No projects yet.",
@@ -356,13 +450,18 @@ const EN_RX=[
 [/^(Tours|Rangs) (\d+) à (\d+) terminés$/,(m,w,a,b)=>(w==='Rangs'?'Rows ':'Rounds ')+a+' to '+b+' done'],
 [/^· étape (\d+) sur (\d+)$/,'· step $1 of $2'],
 [/^Étape (\d+) sur (\d+)/,'Step $1 of $2'],
-[/^Terminé\b/,'Done'],
+[/^Terminé(?= |$)/,'Done'],
+[/^Niveau (\d+)$/,'Level $1'],[/^\((\d+) points\)$/,'($1 points)'],[/^Nouveau badge : (.+)$/,(m,n)=>'New badge: '+(EN[n]||n)],[/^Nouvelle Légende : (.+)$/,(m,n)=>'New Legend: '+(EN[n]||n)],
+[/^(.+) sur (.+) aujourd'hui$/,'$1 of $2 today'],[/^(.+) sur (.+) cette semaine$/,'$1 of $2 this week'],[/^(\d.*) sur (\d.*)$/,'$1 of $2'],[/^Objectif atteint (\d+) fois$/,(m,n)=>'Goal reached '+n+(n==='1'?' time':' times')],[/^Obtenu le (.+)$/,'Earned on $1'],
+[/^Bonjour (.+) !$/,'Hello $1!'],[/^Bonsoir (.+) !$/,'Good evening $1!'],
+[/^Synchronisé il y a (\d+) min$/,'Synced $1 min ago'],[/^Synchronisé le (.+)$/,'Synced on $1'],
 [/^Tapisserie · (\d+) %$/,'Tapestry · $1 %'],[/^Tuto vidéo · (\d+) %$/,'Video tutorial · $1 %'],
 [/^(mailles?) en (.+)$/,(m,w,x)=>(w==='maille'?'stitch':'stitches')+' in '+x],
 [/^(\d+) s · garde l'appli ouverte$/,'$1 s · keep the app open'],
 [/^Les (\d+) mailles sont faites\.$/,'All $1 stitches are done.'],
 [/^Dernière maille de la série : change pour (.+) sur sa dernière boucle\.$/,'Last stitch of the block: switch to $1 on its last loop.'],
 [/^Aucun projet ne correspond à « (.+) »\.$/,'No project matches "$1".'],
+[/^Aucun tuto ne correspond à « (.+) »\.$/,'No tutorial matches "$1".'],
 [/^Tuto : (.+)$/,'Tutorial: $1'],
 [/^(\d+) éléments ajoutés$/,'$1 items added'],
 [/^Gemini n'a rien renvoyé(?: \((.+)\))?\. Réessaie\.$/,(m,r)=>'Gemini returned nothing'+(r?' ('+r+')':'')+'. Try again.'],
@@ -414,6 +513,8 @@ async function flush(){
   if(!canSave||!db)return;
   saveOK=await Store.write(serialize());
   const w=$('#noSave');if(w)w.hidden=saveOK;
+  checkProgress();
+  syncTouch();
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')flush();
@@ -1043,11 +1144,13 @@ const IC2={
 };
 const plural=(n,w)=>n+' '+w+(n>1?'s':'');
 const act0=()=>view==='work'?cur:view==='tuto'?curT:null;
+function lastTouch(o){const s=o.time.sessions||[],e=s.length?s[s.length-1][1]:0;return Math.max(o.used||0,e,o.time.startedAt||0,o.created||0)}
 function lastUsed(){
-  let b=null;
-  db.projects.forEach(p=>{if(p.used&&(!b||p.used>b.o.used))b={k:'p',o:p}});
-  db.tutos.forEach(t=>{if(t.used&&(!b||t.used>b.o.used))b={k:'t',o:t}});
-  return b;
+  // le plus récemment ouvert ou crocheté, en préférant un ouvrage pas encore fini
+  const all=localItems().map(x=>Object.assign(x,{t:lastTouch(x.o),f:isFinished(x.k,x.o)}));
+  if(!all.length)return null;
+  all.sort((a,b)=>(a.f-b.f)||(b.t-a.t));
+  return all[0];
 }
 function mountChoice(){
   view='choice';cur=null;curT=null;wake(false);
@@ -1065,16 +1168,18 @@ function mountChoice(){
   const hs=`<button class="hstats" data-act="stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></button><button class="hmore" data-act="stats">Voir toutes les stats ›</button>`;
   app.innerHTML=`
   <div class="home"><div class="hwrap">
-    <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>Ton carnet de crochet</p>${hs}<button class="btn sm" data-act="backup">Sauvegarde</button></header>
+    <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>${esc(greeting())}</p>${homeLevel()}${hs}<button class="hav" data-act="account" aria-label="Mon profil">${avHTML(42)}${FB_CONFIG&&sy.uid?'<i class="sdot"></i>':''}</button></header>
     <div class="hbody">
       <div class="warn" id="noSave" style="margin:0" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
       ${rc}
+      ${weekCardHTML()}
       <div class="cgrid">
         <button class="ccard" data-act="goTap"><span class="ci">${IC2.grid}</span><span><span class="ct">Tapisserie</span><span class="cd">Suivre un schéma en grille, rang par rang</span><span class="cn">${plural(db.projects.length,'projet')}</span></span></button>
         <button class="ccard" data-act="goTuto"><span class="ci">${IC2.play}</span><span><span class="ct">Tuto vidéo</span><span class="cd">Un lien YouTube devient des étapes à cocher</span><span class="cn">${plural(db.tutos.length,'tuto')}</span></span></button>
       </div>
+      ${acctRow()}
     </div>
-    <p class="hfoot">Tes projets restent sur cet appareil.</p>
+    <p class="hfoot">${FB_CONFIG&&sy.uid?'Tes projets sont sur cet appareil et sur ton compte.':'Tes projets restent sur cet appareil.'}</p>
   </div></div>`;
   if(r&&r.k==='p'){const cv=$('#rcv');if(cv)drawGrid(cv,r.o,{s:2,bare:true,dpr:1,mode:'work'})}
   loadThumbs(app);
@@ -1187,13 +1292,20 @@ function mountTutos(){
   view='tutos';cur=null;curT=null;wake(false);
   app.innerHTML=`
   <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Tutos vidéo</h1><button class="btn" data-act="tprefs">Réglages</button></div>
+  <div class="search"><input id="tq" class="input" type="search" placeholder="Rechercher un tuto" aria-label="Rechercher un tuto" autocomplete="off" enterkeyhint="search"></div>
   <div class="list" id="tlist"></div>
   <div class="bar" style="grid-template-columns:1fr"><p class="lbl" style="font-size:13px;line-height:1.35;text-align:center">Gemini gratuit permet un nombre limité d'analyses par jour. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain matin, le compteur repart vers 9 h.</p><button class="btn primary" data-act="tnew">Nouveau tuto</button></div>`;
+  $('#tq').addEventListener('input',e=>renderTutoList(e.target.value));
   renderTutoList();
 }
-function renderTutoList(){
+// cherche dans les titres de toutes les versions (FR/EN), les parties et la chaîne
+const tutoHay=t=>norm(Object.values(t.v).map(v=>v.title+' '+v.parts.join(' ')).join(' ')+' '+t.author);
+function renderTutoList(q){
   const box=$('#tlist');if(!box)return;
-  box.innerHTML=db.tutos.map(t=>{
+  if(q==null)q=$('#tq')?$('#tq').value:'';
+  const nq=norm(q),list=nq?db.tutos.filter(t=>tutoHay(t).includes(nq)):db.tutos;
+  if(nq&&!list.length){box.innerHTML=`<p class="lbl" style="padding:16px">Aucun tuto ne correspond à « ${esc(q.trim())} ».</p>`;return}
+  box.innerHTML=list.map(t=>{
     const k=tNow(t),pc=tPct(t);
     return `<div class="pcard"><button class="popen" data-act="topen" data-id="${t.id}"><span class="tthumb" aria-hidden="true">▶${t.vid?`<img data-yt="${t.vid}" alt="">`:''}</span><div style="min-width:0;flex:1"><div class="pname notr">${esc(TV(t).title)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k===null?'Terminé':'Étape '+(k+1)+' sur '+t.steps.length} · ${pc} % · ${fmtHM(timeTotal(t))}</div></div></button><button class="btn icon" data-act="tmenu" data-id="${t.id}" aria-label="Actions pour ${esc(TV(t).title)}">⋯</button></div>`;
   }).join('')||`<div class="card"><p style="font-weight:650;margin-bottom:6px">Aucun tuto pour l'instant</p><p class="lbl">Colle le lien d'une vidéo YouTube de crochet : l'appli la regarde et écrit les étapes, avec le moment de la vidéo pour chacune.</p><button class="btn" style="margin-top:12px" data-act="tdemo">Voir un exemple</button></div>`;
@@ -1611,6 +1723,24 @@ const A={
   impRead(){impRead()},
   choice(){mountChoice()},
   stats(){mountStats()},
+  account(){profTab='parcours';mountAccount()},
+  acctgo(){profTab='reglages';mountAccount();const a=$('#acctSec');if(a)a.scrollIntoView()},
+  pgo(){profTab='parcours';mountAccount()},
+  ptab(b){profTab=b.dataset.k;mountAccount()},
+  pgoal(b){const p=prof(),k=b.dataset.k;if(k==='none')delete p.goal;else p.goal={per:k,min:p.goal&&p.goal.per===k?p.goal.min:(k==='day'?30:120)};scheduleSave();remountProfile()},
+  pbadge(b){openBadge(b.dataset.id)},
+  pav(b){prof().avatar=b.dataset.k;scheduleSave();remountProfile()},
+  pphotodel(){const p=prof();delete p.photo;if(p.avatar==='photo')p.avatar=p.name?'init':'yarn';scheduleSave();remountProfile();toast('Photo retirée')},
+  pth(b){prof().theme=b.dataset.k;applyTheme();scheduleSave();remountProfile()},
+  pmode(b){prof().mode=b.dataset.k;applyTheme();scheduleSave();remountProfile()},
+  plang(b){db.settings.ui=b.dataset.l;scheduleSave();document.documentElement.lang=b.dataset.l;remountProfile()},
+  syncnow(){syncNow()},
+  gsign(){acctDo(async f=>{await f.Au.signInWithPopup(f.auth,new f.Au.GoogleAuthProvider());toast('Connexion réussie')})},
+  esignin(){const c=acctCreds();acctDo(async f=>{await f.Au.signInWithEmailAndPassword(f.auth,c.e,c.p);toast('Connexion réussie')})},
+  esignup(){const c=acctCreds();if(c.p.length<6){acctMsg('Mot de passe trop court : au moins 6 caractères.');return}acctDo(async f=>{await f.Au.createUserWithEmailAndPassword(f.auth,c.e,c.p);toast('Compte créé')})},
+  ereset(){const c=acctCreds();if(!c.e){acctMsg('Écris ton adresse e-mail.');return}acctDo(async f=>{await f.Au.sendPasswordResetEmail(f.auth,c.e);acctMsg("E-mail envoyé : suis le lien qu'il contient pour choisir un nouveau mot de passe.")})},
+  async signout(){try{const f=await loadFb();await f.Au.signOut(f.auth)}catch(e){}resetSy(null);fbUser=null;mountAccount();toast('Déconnexion faite : tes projets restent sur cet appareil.')},
+  delacct(){deleteAccount()},
   uilang(b){db.settings.ui=b.dataset.l;scheduleSave();document.documentElement.lang=b.dataset.l;mountChoice()},
   resume(t){const x=(t.dataset.k==='p'?db.projects:db.tutos).find(y=>y.id===t.dataset.id);if(!x)return;if(t.dataset.k==='p')openProject(x);else openTuto(x)},
   tset(b){const k=nextKey(defVar(),b);db.settings.tVar=k;scheduleSave();$('#tsetbox').innerHTML=varSegs(k,'tset')},
@@ -1637,6 +1767,603 @@ const A={
   tcm(b){const x=curT.steps[+b.dataset.i];if(!x.c)return;x.c--;if(!x.c)delete x.c;scheduleSave();updateTuto(false)},
   tundo(){const h=curT.hist.pop();if(!h){toast('Rien à annuler');return}for(let n=1;n<h.length;n++)curT.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}
 };
+/* ---------- profil : prénom, avatar, couleur de l'appli ---------- */
+const THEMES={
+  foret:{n:'Forêt',p:'#2F4B2B',h:'#2E472A',s:'#E8ECDD',bg:'#EDF0E8',l:'#D3DACB',d:'#A3CF98',ds:'#26332A'},
+  rose:{n:'Rose',p:'#9B3D5A',h:'#8A3450',s:'#F6E3E8',bg:'#F4EEEF',l:'#E3D3D8',d:'#F0A3BA',ds:'#3A2830'},
+  lavande:{n:'Lavande',p:'#5A4A8C',h:'#4E407C',s:'#E9E5F3',bg:'#EFEDF4',l:'#D8D4E5',d:'#C2B5F0',ds:'#2D2A3C'},
+  ocean:{n:'Océan',p:'#1F5A78',h:'#1B4F6A',s:'#E0ECF2',bg:'#EBF0F2',l:'#CFDCE2',d:'#94CCE8',ds:'#22323A'},
+  terracotta:{n:'Terracotta',p:'#A2482C',h:'#8F3E25',s:'#F5E4DC',bg:'#F3EEEA',l:'#E2D6CE',d:'#F2AE95',ds:'#3A2A24'},
+  prune:{n:'Prune',p:'#5E2A4C',h:'#532442',s:'#F0E2EA',bg:'#F2EDF0',l:'#DFD1D9',d:'#E0A6CC',ds:'#352631'}
+};
+const AV={
+  init:{n:'Initiale'},
+  yarn:{n:'Pelote',d:'<circle cx="12" cy="12" r="8"/><path d="M6 8c4 1 9 5 11 10M5 13c4 0 8 2 10 6M9 4.6c3 2 6 6 7 11"/>'},
+  hook:{n:'Crochet',d:'<path d="M7 21 17 4"/><path d="M17 4a2 2 0 0 1 3 2l-1.6 1"/>'},
+  heart:{n:'Cœur',d:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
+  flower:{n:'Fleur',d:'<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6a3 3 0 1 1 0-6 3 3 0 1 1 0 6zM12 14.4a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM9.6 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0zM14.4 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/>'},
+  star:{n:'Étoile',d:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'},
+  butterfly:{n:'Papillon',d:'<path d="M12 7v12"/><path d="M12 10C9 4 4 4 4 8s4 5 8 3zM12 10c3-6 8-6 8-2s-4 5-8 3zM12 13c-3 0-6 1-6 4s4 2 6-1zM12 13c3 0 6 1 6 4s-4 2-6-1z"/>'},
+  moon:{n:'Lune',d:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>'},
+  leaf:{n:'Feuille',d:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19 13 11"/>'}
+};
+const prof=()=>{db.settings.profile=db.settings.profile||{};return db.settings.profile};
+// apparence : auto (comme le téléphone), clair ou sombre ; + couleur de l'appli
+const MQ_DARK=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const m=(db&&db.settings.profile&&db.settings.profile.mode)||'auto';return m==='dark'||(m==='auto'&&MQ_DARK.matches)};
+function applyTheme(){
+  const pf=(db&&db.settings.profile)||{},t=THEMES[pf.theme]||THEMES.foret,d=isDark(),el=document.documentElement,r=el.style;
+  const L={p:t.p,h:t.h,s:t.s,bg:t.bg,l:t.l},D={p:t.d,h:t.h,s:t.ds,bg:'#141917',l:'#323A36'},v=d?D:L;
+  el.classList.toggle('dark',d);
+  r.setProperty('--forest',v.p);r.setProperty('--hero',v.h);r.setProperty('--soft',v.s);r.setProperty('--bg',v.bg);r.setProperty('--line',v.l);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.h;
+  try{localStorage.setItem('mystitches-theme',JSON.stringify({L,D,m:pf.mode||'auto'}))}catch(e){}
+}
+MQ_DARK.addEventListener('change',()=>{if(db)applyTheme()});
+function avHTML(size,key){
+  const p=prof();let k=key||p.avatar||(p.name?'init':'yarn');if(k==='photo'&&!p.photo)k=p.name?'init':'yarn';
+  if(k==='photo')return `<span class="av notr" style="width:${size}px;height:${size}px" aria-hidden="true"><img src="${p.photo}" alt=""></span>`;
+  const a=AV[k]||AV.yarn;
+  const inner=k==='init'?`<span style="font-size:${Math.round(size*.45)}px;font-weight:700;line-height:1">${esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`
+    :`<svg viewBox="0 0 24 24" width="${Math.round(size*.56)}" height="${Math.round(size*.56)}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${a.d}</svg>`;
+  return `<span class="av notr" style="width:${size}px;height:${size}px" aria-hidden="true">${inner}</span>`;
+}
+function greeting(){
+  const n=(prof().name||'').trim();if(!n)return 'Ton carnet de crochet';
+  const h=new Date().getHours();return (h>=18||h<5?'Bonsoir ':'Bonjour ')+n+' !';
+}
+// préférences synchronisées avec le compte (jamais la clé Gemini)
+const prefPayload=()=>JSON.stringify({profile:prof(),ui:db.settings.ui||null,tVar:db.settings.tVar||null,tPlayer:!!db.settings.tPlayer});
+function applyPrefs(o){
+  if(!o)return;db.settings.profile=o.profile&&typeof o.profile==='object'?o.profile:{};
+  ['ui','tVar'].forEach(k=>{if(o[k])db.settings[k]=o[k]});db.settings.tPlayer=!!o.tPlayer;
+  applyTheme();document.documentElement.lang=uiLang();
+}
+
+/* ---------- parcours : niveau, objectif perso, défi de la semaine, badges ----------
+   Tout se calcule à partir du chrono et de la progression. Ce qui doit être daté est gardé dans le profil
+   (donc synchronisé) : act = rangs/étapes/tours faits par jour, fin = date où chaque ouvrage a été fini,
+   badges, gr = objectifs atteints, ch = défis relevés. */
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+const weekKey=t=>'w'+dayKey(weekStart(t));
+function allSessions(){
+  const now=Date.now(),out=[];
+  db.projects.concat(db.tutos).forEach(o=>{(o.time.sessions||[]).forEach(x=>out.push(x));if(o.time.startedAt)out.push([o.time.startedAt,now])});
+  return out;
+}
+const msBetween=(S,a,b)=>S.reduce((s,[x,y])=>s+Math.max(0,Math.min(y,b)-Math.max(x,a)),0);
+function dayTotals(S){
+  const m=new Map();
+  S.forEach(([b,e])=>{let t=b;while(t<e){const d0=new Date(t);d0.setHours(24,0,0,0);const end=Math.min(e,d0.getTime()),k=dayKey(t);m.set(k,(m.get(k)||0)+end-t);t=end}});
+  return m;
+}
+function streaks(m){
+  const has=k=>(m.get(k)||0)>=1000;let cur=0;const d=new Date();if(!has(dayKey(d)))d.setDate(d.getDate()-1);
+  while(has(dayKey(d))&&cur<3650){cur++;d.setDate(d.getDate()-1)}
+  let best=0,run=0,prev=null;[...m.keys()].filter(has).sort().forEach(k=>{const p=prev&&new Date(prev+'T12:00');if(p)p.setDate(p.getDate()+1);run=p&&dayKey(p)===k?run+1:1;best=Math.max(best,run);prev=k});
+  return {cur,best:Math.max(best,cur)};
+}
+const isFinished=(k,o)=>k==='p'?currentRow(o)===null:tNow(o)===null;
+function progressTotals(){
+  let rows=0,stitches=0,steps=0,rounds=0,notes=0;
+  db.projects.forEach(p=>{const s=stats(p);rows+=s.rowsDone;stitches+=s.d});
+  db.tutos.forEach(t=>t.steps.forEach(x=>{if(x.d)steps++;rounds+=x.c||0;if(x.n)notes++}));
+  return {rows,stitches,steps,rounds,notes};
+}
+// rangs, étapes et tours gagnés depuis la dernière fois → comptés pour aujourd'hui
+function logActivity(T,quiet){
+  const p=prof(),s=p.snap;p.act=p.act||{};
+  if(s&&!quiet){const k=dayKey(Date.now()),a=Object.assign({r:0,s:0,c:0,m:0,n:0},p.act[k]);
+    const up=(f,v)=>{if(s[f]!=null)a[f]=Math.max(0,a[f]+v-s[f])};
+    up('r',T.rows);up('s',T.steps);up('c',T.rounds);up('m',T.stitches);up('n',T.notes);
+    if(a.r||a.s||a.c||a.m||a.n)p.act[k]=a;}
+  p.snap={r:T.rows,s:T.steps,c:T.rounds,m:T.stitches,n:T.notes};
+  const lim=dayKey(Date.now()-90*864e5);Object.keys(p.act).forEach(k=>{if(k<lim)delete p.act[k]});
+}
+const LEVELS=['Pelote neuve','Chaînette','Maille coulée','Maille serrée','Demi-bride','Bride','Double bride','Point popcorn','Granny square','Amigurumi','Chef-d\'œuvre','Maître du crochet','Légende du crochet'];
+const lvlAt=n=>50*n*(n+1); // points pour atteindre le niveau n+1
+// au-delà du dernier nom, les niveaux continuent (Légende du crochet 14, 15…) : pas de plafond
+function levelOf(xp){let n=0;while(xp>=lvlAt(n+1)&&n<999)n++;const nm=i=>LEVELS[Math.min(i,LEVELS.length-1)];return {n:n+1,name:nm(n),next:nm(n+1),from:lvlAt(n),to:lvlAt(n+1)}}
+function goalInfo(S){
+  const g=prof().goal;if(!g||!g.min)return null;
+  const now=Date.now(),t0=g.per==='day'?dayStart(now):weekStart(now),ms=msBetween(S,t0,now+1);
+  return {per:g.per,min:g.min,ms,pc:Math.min(100,Math.round(ms/(g.min*60000)*100)),key:(g.per==='day'?'d':'')+(g.per==='day'?dayKey(now):weekKey(now))};
+}
+// défis de la semaine : 20 défis, mélangés mais dans le même ordre pour tout le monde,
+// chacun revient une fois par cycle de 20 semaines ; toujours avec leur raison d'être
+const CHALLENGES=[
+  {id:'days4',n:'Crochète 4 jours différents',why:"Des petites séances régulières font plus progresser qu'une longue séance de temps en temps : les gestes deviennent automatiques.",v:W=>[W.days,4]},
+  {id:'sess30',n:"Fais une séance de 30 min d'affilée",why:"Il faut quelques minutes pour trouver son rythme. Après, la tension du fil devient plus régulière et l'ouvrage plus joli.",v:W=>[Math.min(30,Math.floor(W.longest/60000)),30],u:'min'},
+  {id:'prog10',n:'Avance de 10 rangs ou étapes',why:"Avancer un peu chaque semaine évite que les ouvrages restent au fond du panier.",v:W=>[W.rows+W.steps,10]},
+  {id:'time2h',n:'Crochète 2 h dans la semaine',why:"Te réserver du temps rend le crochet plus présent dans ta semaine, sans pression : c'est un moment pour toi.",v:W=>[Math.min(120,Math.floor(W.ms/60000)),120],u:'min'},
+  {id:'fin1',n:'Termine un ouvrage commencé',why:"Finir un ouvrage donne un vrai coup de motivation, et libère de la place pour le suivant.",v:W=>[W.fin,1]},
+  {id:'rounds20',n:'Compte 20 tours avec le compteur des tutos',why:"Compter tes tours évite de recompter les mailles à la fin : moins d'erreurs, moins de rangs à défaire.",v:W=>[W.rounds,20]},
+  {id:'newtuto',n:'Essaie un nouveau tuto vidéo',why:"Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.",v:W=>[W.tutos,1]},
+  {id:'ten3',n:'Crochète au moins 10 min, 3 jours différents',why:"Dix minutes suffisent pour garder la main : c'est la régularité qui fait progresser, pas la durée.",v:W=>[W.days10,3]},
+  {id:'time4h',n:'Crochète 4 h dans la semaine',why:"Une grosse semaine de crochet, c'est le moment de voir un ouvrage avancer pour de vrai.",v:W=>[Math.min(240,Math.floor(W.ms/60000)),240],u:'min'},
+  {id:'sess60',n:"Fais une séance d'1 h d'affilée",why:"Une longue séance permet d'entrer dans une bulle : le geste devient fluide et on ne regarde plus le temps.",v:W=>[Math.min(60,Math.floor(W.longest/60000)),60],u:'min'},
+  {id:'rows20',n:'Termine 20 rangs de tapisserie',why:"En tapisserie, ce sont les rangs qui font apparaître le motif : à 20 rangs, on voit vraiment la différence.",v:W=>[W.rows,20]},
+  {id:'steps5',n:'Coche 5 étapes de tuto',why:"Suivre un tuto étape par étape, c'est le meilleur moyen d'apprendre sans se perdre.",v:W=>[W.steps,5]},
+  {id:'stitch500',n:'Coche 500 mailles de tapisserie',why:"500 mailles, c'est un vrai morceau de motif : de quoi voir ton dessin prendre forme.",v:W=>[W.stitches,500]},
+  {id:'note1',n:'Écris une note sur une étape',why:"Noter tes astuces (taille de crochet, fil changé, piège à éviter) t'aidera la prochaine fois, ou aidera une amie.",v:W=>[W.notes,1]},
+  {id:'goal',n:'Atteins ton objectif perso',why:"Un objectif atteint, même petit, donne envie de continuer. Pas d'objectif ? C'est le moment d'en choisir un dans ton Parcours.",v:W=>[W.goals,1]},
+  {id:'weekend',n:'Crochète samedi et dimanche',why:"Le week-end, on a souvent un peu plus de temps : parfait pour avancer tranquillement, sans se presser.",v:W=>[W.weekend,2]},
+  {id:'run3',n:'Crochète 3 jours de suite',why:"Trois jours d'affilée, c'est le début d'une habitude : le crochet devient un petit rituel.",v:W=>[W.run,3]},
+  {id:'early',n:'Fais une séance avant 10 h',why:"Le matin, l'esprit est frais : idéal pour compter les mailles et suivre un schéma sans erreur.",v:W=>[W.early,1]},
+  {id:'revive',n:'Reprends un ouvrage pas touché depuis 2 semaines',why:"Les ouvrages oubliés méritent une seconde chance : on est souvent plus près de la fin qu'on ne le croit.",v:W=>[W.revived,1]},
+  {id:'newproj',n:'Commence une nouvelle tapisserie',why:"Préparer le prochain ouvrage garde la motivation : tu sais déjà ce qui t'attend une fois l'actuel fini.",v:W=>[W.newProj,1]}
+];
+function weekCtx(S){
+  const p=prof(),w0=weekStart(Date.now()),now=Date.now()+1,act=p.act||{},Q={rows:0,steps:0,rounds:0,stitches:0,notes:0,days:0,days10:0,weekend:0,run:0};let run=0;
+  for(let i=0;i<7;i++){
+    const d=new Date(w0);d.setDate(d.getDate()+i);const a=act[dayKey(d)],ms=msBetween(S,d.getTime(),d.getTime()+864e5);
+    if(a){Q.rows+=a.r||0;Q.steps+=a.s||0;Q.rounds+=a.c||0;Q.stitches+=a.m||0;Q.notes+=a.n||0}
+    if(ms>=1000){Q.days++;run++;Q.run=Math.max(Q.run,run);if(i>=5)Q.weekend++}else run=0;
+    if(ms>=600000)Q.days10++;
+  }
+  Q.longest=S.reduce((m,[b,e])=>e>w0?Math.max(m,e-Math.max(b,w0)):m,0);
+  Q.early=S.filter(([b,e])=>e>w0&&new Date(Math.max(b,w0)).getHours()<10&&e-b>=60000).length?1:0;
+  Q.ms=msBetween(S,w0,now);
+  Q.fin=Object.values(p.fin||{}).filter(t=>t>=w0).length;
+  Q.tutos=db.tutos.filter(t=>t.vid&&t.created>=w0).length;
+  Q.newProj=db.projects.filter(o=>o.created>=w0).length;
+  Q.goals=Object.values(p.gr||{}).filter(t=>t>=w0).length;
+  Q.revived=db.projects.concat(db.tutos).filter(o=>{const ss=o.time.sessions||[],before=ss.filter(x=>x[1]<=w0),after=ss.some(x=>x[1]>w0)||o.time.startedAt;return after&&before.length&&Math.max(...before.map(x=>x[1]))<w0-14*864e5}).length?1:0;
+  return Q;
+}
+// numéro de semaine identique partout (calculé sur la date du lundi), puis un ordre mélangé fixe qui tourne en boucle :
+// sur 20 semaines d'affilée, les 20 défis sont tous différents, et tout le monde a le même
+function weekIndex(t){const d=new Date(weekStart(t));return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/(7*864e5))}
+const CH_ORDER=(()=>{const o=CHALLENGES.map((_,i)=>i);let x=2463534242;const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o})();
+const challengeFor=t=>CHALLENGES[CH_ORDER[weekIndex(t)%CHALLENGES.length]];
+function weekChallenge(S){
+  const c=challengeFor(Date.now());
+  const [cur,tg]=c.v(weekCtx(S));return {c,cur:Math.min(cur,tg),tg,done:cur>=tg,key:weekKey(Date.now())};
+}
+const BADGES=[
+  {id:'first',ic:'hook',n:'Première maille',d:'Coche ta première maille ou étape.',m:T=>[T.stitches+T.steps,1]},
+  {id:'row',ic:'pixel',n:'Premier rang',d:'Termine un rang de tapisserie.',m:T=>[T.rows,1]},
+  {id:'tuto',ic:'chain',n:'Première leçon',d:'Ajoute ton premier tuto vidéo.',m:T=>[T.tutos,1]},
+  {id:'fin1',ic:'star',n:'Ouvrage fini',d:'Termine un projet ou un tuto.',m:T=>[T.fin,1]},
+  {id:'fin5',ic:'granny',n:'Belle collection',d:'Termine 5 ouvrages.',m:T=>[T.fin,5]},
+  {id:'h1',ic:'yarn',n:'Une heure au crochet',d:'Cumule 1 h de chrono.',m:T=>[T.min,60],u:'min'},
+  {id:'h10',ic:'yarn',n:'Dix heures',d:'Cumule 10 h de chrono.',m:T=>[T.min,600],u:'min'},
+  {id:'h50',ic:'sheep',n:'Cinquante heures',d:'Cumule 50 h de chrono.',m:T=>[T.min,3000],u:'min'},
+  {id:'s3',ic:'flower',n:'Trois jours de suite',d:'Crochète 3 jours de suite.',m:T=>[T.best,3]},
+  {id:'s7',ic:'heart',n:'Une semaine sans lâcher',d:'Crochète 7 jours de suite.',m:T=>[T.best,7]},
+  {id:'s30',ic:'moon',n:'Un mois de crochet',d:'Crochète 30 jours de suite.',m:T=>[T.best,30]},
+  {id:'long',ic:'bear',n:'Marathon',d:"Fais une séance d'1 h d'affilée.",m:T=>[T.longest,60],u:'min'},
+  {id:'r100',ic:'pixel',n:'Cent rangs',d:'Termine 100 rangs de tapisserie.',m:T=>[T.rows,100]},
+  {id:'m1000',ic:'button',n:'Mille mailles',d:'Coche 1 000 mailles de tapisserie.',m:T=>[T.stitches,1000]},
+  {id:'t50',ic:'chain',n:'Compteur de tours',d:'Compte 50 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »).',m:T=>[T.rounds,50]},
+  {id:'note',ic:'needle',n:'Petites notes',d:'Écris une note sur une étape.',m:T=>[T.notes,1]},
+  {id:'goal1',ic:'mushroom',n:'Objectif atteint',d:'Atteins ton objectif perso.',m:T=>[T.goals,1]},
+  {id:'goal10',ic:'leaf',n:'Régularité',d:'Atteins ton objectif 10 fois.',m:T=>[T.goals,10]},
+  {id:'ch1',ic:'butterfly',n:'Défi relevé',d:'Relève un défi de la semaine.',m:T=>[T.chal,1]},
+  {id:'ch5',ic:'cat',n:'Cinq défis',d:'Relève 5 défis de la semaine.',m:T=>[T.chal,5]},
+  {id:'me',ic:'scissors',n:'Touche perso',d:'Choisis ton prénom et ton avatar.',m:T=>[T.me,1]},
+  {id:'sync',ic:'sheep',n:'Partout avec moi',d:'Crée un compte pour synchroniser tes appareils.',m:T=>[T.acct,1],need:()=>!!FB_CONFIG},
+  // Légendes : pour les mordu·es et les projets géants
+  {id:'l_big',leg:1,ic:'granny',n:'Folie des grandeurs',d:'Commence une tapisserie de plus de 20 000 mailles.',m:T=>[T.bigStart,20000]},
+  {id:'l_giant',leg:1,ic:'crown',n:'Tapisserie géante',d:'Termine une tapisserie de plus de 20 000 mailles.',m:T=>[T.bigFin,20000]},
+  {id:'l_m10k',leg:1,ic:'button',n:'Dix mille mailles',d:'Coche 10 000 mailles de tapisserie.',m:T=>[T.stitches,10000]},
+  {id:'l_m50k',leg:1,ic:'gem',n:'Cinquante mille mailles',d:'Coche 50 000 mailles de tapisserie.',m:T=>[T.stitches,50000]},
+  {id:'l_m250k',leg:1,ic:'crown',n:"Un quart de million",d:'Coche 250 000 mailles de tapisserie.',m:T=>[T.stitches,250000]},
+  {id:'l_r1000',leg:1,ic:'pixel',n:'Mille rangs',d:'Termine 1 000 rangs de tapisserie.',m:T=>[T.rows,1000]},
+  {id:'l_r5000',leg:1,ic:'trophy',n:'Cinq mille rangs',d:'Termine 5 000 rangs de tapisserie.',m:T=>[T.rows,5000]},
+  {id:'l_h100',leg:1,ic:'flame',n:'Cent heures',d:'Cumule 100 h de chrono.',m:T=>[T.min,6000],u:'min'},
+  {id:'l_h500',leg:1,ic:'trophy',n:'Cinq cents heures',d:'Cumule 500 h de chrono.',m:T=>[T.min,30000],u:'min'},
+  {id:'l_long3',leg:1,ic:'bear',n:'Ultra-marathon',d:"Fais une séance de 3 h d'affilée.",m:T=>[T.longest,180],u:'min'},
+  {id:'l_s100',leg:1,ic:'flame',n:'Cent jours de suite',d:'Crochète 100 jours de suite.',m:T=>[T.best,100]},
+  {id:'l_s365',leg:1,ic:'crown',n:'Une année entière',d:'Crochète 365 jours de suite.',m:T=>[T.best,365]},
+  {id:'l_fin25',leg:1,ic:'star',n:'Atelier en folie',d:'Termine 25 ouvrages.',m:T=>[T.fin,25]},
+  {id:'l_t1000',leg:1,ic:'chain',n:'Mille tours comptés',d:'Compte 1 000 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »), par exemple pour des amigurumis.',m:T=>[T.rounds,1000]},
+  {id:'l_ch26',leg:1,ic:'butterfly',n:'Six mois de défis',d:'Relève 26 défis de la semaine.',m:T=>[T.chal,26]},
+  {id:'l_goal100',leg:1,ic:'gem',n:'Constance absolue',d:'Atteins ton objectif 100 fois.',m:T=>[T.goals,100]}
+];
+const activeBadges=()=>BADGES.filter(b=>!b.need||b.need());
+function allTotals(S){
+  const p=prof(),P=progressTotals(),dm=dayTotals(S),st=streaks(dm);
+  const min=Math.floor(db.projects.concat(db.tutos).reduce((a,o)=>a+timeTotal(o),0)/60000);
+  return Object.assign(P,{min,best:st.best,cur:st.cur,longest:Math.floor(S.reduce((m,[b,e])=>Math.max(m,e-b),0)/60000),
+    fin:Object.keys(p.fin||{}).length,tutos:db.tutos.filter(t=>t.vid).length,goals:Object.keys(p.gr||{}).length,chal:Object.keys(p.ch||{}).length,
+    me:p.name&&p.avatar?1:0,acct:sy.uid?1:0,
+    bigStart:db.projects.reduce((m,o)=>o._d.some(Boolean)?Math.max(m,o.cols*o.rows):m,0),
+    bigFin:db.projects.reduce((m,o)=>currentRow(o)===null?Math.max(m,o.cols*o.rows):m,0)});
+}
+function xpOf(T){const bd=prof().badges||{};return T.min+T.rows*3+T.steps*2+T.fin*50+BADGES.reduce((a,b)=>a+(bd[b.id]?(b.leg?100:20):0),0)}
+// appelé après chaque sauvegarde : met à jour le parcours et fête ce qui vient d'être obtenu
+let celebT=0;const celebQ=[];
+function celebrate(msg){celebQ.push(msg);if(celebQ.length===1)nextCeleb()}
+function nextCeleb(){if(!celebQ.length)return;const wait=Math.max(0,celebT+3200-Date.now());setTimeout(()=>{toast(celebQ[0]);confetti();celebT=Date.now();celebQ.shift();nextCeleb()},wait)}
+function checkProgress(quiet){
+  if(!db)return false;
+  const p=prof(),S=allSessions(),now=Date.now();let changed=false;const news=[];
+  p.fin=p.fin||{};p.badges=p.badges||{};p.gr=p.gr||{};p.ch=p.ch||{};
+  const before=JSON.stringify([p.snap,p.act]);
+  logActivity(progressTotals(),quiet);if(JSON.stringify([p.snap,p.act])!==before)changed=true;
+  localItems().forEach(({k,o})=>{if(isFinished(k,o)&&!p.fin[o.id]){p.fin[o.id]=quiet?1:now;changed=true}});
+  const g=goalInfo(S);if(g&&g.ms>=g.min*60000&&!p.gr[g.key]){p.gr[g.key]=now;changed=true;news.push('Objectif atteint, bravo !')}
+  const wc=weekChallenge(S);if(wc.done&&!p.ch[wc.key]){p.ch[wc.key]=now;changed=true;news.push('Défi de la semaine relevé !')}
+  const T=allTotals(S);
+  activeBadges().forEach(b=>{const [c,t]=b.m(T);if(c>=t&&!p.badges[b.id]){p.badges[b.id]=now;changed=true;news.push((b.leg?'Nouvelle Légende : ':'Nouveau badge : ')+b.n)}});
+  if(!quiet&&news.length){news.forEach(celebrate);setTimeout(()=>{if(sheetOpen())return;if(view==='account'&&profTab==='parcours')remountProfile();else if(view==='choice')mountChoice()},0)}
+  if(changed&&!quiet)scheduleSave();
+  return changed;
+}
+
+// nouvelles icônes en rapport avec le crochet (avatars et badges)
+Object.assign(AV,{
+  granny:{n:'Granny square',d:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7"/><path d="M4 12h4.5M15.5 12H20M12 4v4.5M12 15.5V20"/>'},
+  chain:{n:'Chaînette',d:'<ellipse cx="6.5" cy="12" rx="3.6" ry="2.4"/><ellipse cx="12" cy="12" rx="3.6" ry="2.4"/><ellipse cx="17.5" cy="12" rx="3.6" ry="2.4"/>'},
+  pixel:{n:'Cœur en pixels',d:'<path d="M5 8h3V5h3v3h2V5h3v3h3v4h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5z"/>'},
+  sheep:{n:'Mouton',d:'<path d="M7 15a3 3 0 0 1-.4-6A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 5.4 2A3 3 0 0 1 17 15z"/><path d="M9 15v3.5M15 15v3.5"/>'},
+  bear:{n:'Ourson amigurumi',d:'<circle cx="12" cy="13" r="7"/><path d="M6.6 8.4A2.6 2.6 0 1 1 9.2 6.4M17.4 8.4a2.6 2.6 0 1 0-2.6-2"/><path d="M10.5 16c1 .7 2 .7 3 0"/><path d="M9.5 12h.01M14.5 12h.01" stroke-width="2.6"/>'},
+  mushroom:{n:'Champignon',d:'<path d="M4 12a8 7 0 0 1 16 0z"/><path d="M10 12v6a2 2 0 0 0 4 0v-6"/><path d="M9 8.6h.01M14.5 7.8h.01" stroke-width="2.6"/>'},
+  cat:{n:'Chat',d:'<path d="M5 20v-9l2-6 3 4h4l3-4 2 6v9z"/><path d="M9.5 13h.01M14.5 13h.01" stroke-width="2.6"/>'},
+  scissors:{n:'Ciseaux',d:'<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.6 20 16M8.2 15.4 20 8"/>'},
+  needle:{n:'Aiguille à laine',d:'<path d="M4.5 19.5 17 7"/><ellipse cx="18.6" cy="5.4" rx="1.5" ry="2.7" transform="rotate(45 18.6 5.4)"/>'},
+  button:{n:'Bouton',d:'<circle cx="12" cy="12" r="8"/><path d="M10 10h.01M14 10h.01M10 14h.01M14 14h.01" stroke-width="2.4"/>'},
+  crown:{n:'Couronne',d:'<path d="M4 18h16l-1.5-9-4 3.5L12 6l-2.5 6.5-4-3.5z"/><path d="M4 21h16"/>'},
+  trophy:{n:'Trophée',d:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>'},
+  flame:{n:'Flamme',d:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-3 5-3 8a6 6 0 0 0 6 6z"/>'},
+  gem:{n:'Diamant',d:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/>'}
+});
+const fmtN=n=>Number(n).toLocaleString(uiLang()==='en'?'en-GB':'fr-FR');
+const icon=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||24}" height="${sz||24}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(AV[k]||AV.yarn).d}</svg>`;
+let profTab='parcours';
+
+function parcoursHTML(){
+  const p=prof(),S=allSessions(),T=allTotals(S),xp=xpOf(T),L=levelOf(xp),g=goalInfo(S),wc=weekChallenge(S),B=activeBadges(),bd=p.badges||{};
+  const lpc=L.next?Math.round((xp-L.from)/(L.to-L.from)*100):100,gl=p.goal||{};
+  const gMin=gl.per==='day'?[5,240,5]:[30,1200,15];
+  return `
+  <div class="card lvl"><span class="lvav">${avHTML(64)}<i class="lvn" aria-hidden="true">${L.n}</i></span><div style="flex:1;min-width:0">
+      ${p.name?`<p class="notr" style="font-weight:700;font-size:18px">${esc(p.name)}</p>`:''}
+      <p><span>Niveau ${L.n}</span> · <b>${L.name}</b></p>
+      <div class="prog"><i style="width:${lpc}%"></i></div>
+      <p class="lbl"><span>Niveau suivant dans</span> <b>${fmtN(L.to-xp)}</b> <span>points</span>${L.next!==L.name?` · <b>${L.next}</b>`:''}</p></div></div>
+  <details class="card"><summary style="font-weight:650;cursor:pointer">Comment gagner des points ?</summary><ul class="mat">
+      <li>1 point par minute de crochet</li><li>3 points par rang de tapisserie</li><li>2 points par étape de tuto</li><li>50 points par ouvrage fini</li><li>20 points par badge, 100 par Légende</li></ul></details>
+  <div class="card"><h2>Mon objectif</h2>
+    <div class="vrow" style="margin-top:0"><div class="segr" role="group" aria-label="Mon objectif">${[['none','Aucun'],['day','Par jour'],['week','Par semaine']].map(([k,n])=>`<button class="btn sm${(gl.per||'none')===k?' on':''}" data-act="pgoal" data-k="${k}" aria-pressed="${(gl.per||'none')===k}">${n}</button>`).join('')}</div></div>
+    ${g?`<label class="lbl" for="gR" style="display:flex;justify-content:space-between;margin-top:12px"><span>Temps de crochet visé</span><b id="gV">${fmtHM(g.min*60000)}</b></label>
+      <input type="range" id="gR" min="${gMin[0]}" max="${gMin[1]}" step="${gMin[2]}" value="${g.min}" style="width:100%">
+      <div class="prog big"><i style="width:${g.pc}%"></i></div>
+      <p class="lbl">${fmtHM(g.ms)} sur ${fmtHM(g.min*60000)} ${g.per==='day'?"aujourd'hui":'cette semaine'}</p>
+      ${T.goals?`<p class="lbl" style="margin-top:4px">Objectif atteint ${T.goals} fois</p>`:''}`
+      :`<p class="lbl" style="margin-top:10px">Fixe-toi un temps de crochet, par jour ou par semaine. Pas de pression : c'est juste un repère, qui se remplit tout seul avec le chrono.</p>`}
+  </div>
+  <div class="card chal"><p class="rk">Défi de la semaine</p><p style="font-weight:700;font-size:17px;margin-top:2px">${wc.c.n}</p>
+    <div class="prog big"><i style="width:${Math.round(wc.cur/wc.tg*100)}%"></i></div>
+    <p class="lbl">${wc.done?'Relevé ✓':wc.cur+' / '+wc.tg+(wc.c.u?' min':'')}</p>
+    <details style="margin-top:8px"><summary style="font-weight:650;cursor:pointer">Pourquoi ce défi ?</summary><p class="lbl" style="margin-top:6px;line-height:1.45">${wc.c.why}</p></details>
+    <p class="lbl" style="margin-top:8px;font-size:13px">Un nouveau défi chaque lundi.</p></div>
+  ${badgeCard('Badges','',B.filter(b=>!b.leg),bd,T)}
+  ${badgeCard('Légendes','Pour celles et ceux qui crochètent sans compter, ou qui se lancent dans des projets géants.',B.filter(b=>b.leg),bd,T,true)}`;
+}
+const bProg=(b,c,t)=>b.u==='min'?fmtHM(Math.min(c,t)*60000)+' / '+fmtHM(t*60000):fmtN(Math.min(c,t))+' / '+fmtN(t);
+function badgeCard(title,sub,list,bd,T,leg){
+  const got=list.filter(b=>bd[b.id]).length;
+  return `<div class="card${leg?' legc':''}"><h2>${title} <span class="lbl" style="font-weight:600">${got} / ${list.length}</span></h2>${sub?`<p class="lbl" style="margin:-4px 0 10px">${sub}</p>`:''}
+    <div class="bgrid">${list.map(b=>{const has=bd[b.id],[c,t]=b.m(T);return `<button class="badge${has?' on':''}${b.leg?' leg':''}" data-act="pbadge" data-id="${b.id}"><span class="bic">${icon(b.ic,26)}</span><span class="bn">${b.n}</span>${has?'':`<span class="bp">${b.u==='min'?Math.floor(Math.min(c,t)/60)+' h / '+t/60+' h':fmtN(Math.min(c,t))+' / '+fmtN(t)}</span>`}</button>`}).join('')}</div></div>`;
+}
+function openBadge(id){
+  const b=BADGES.find(x=>x.id===id);if(!b)return;
+  const p=prof(),has=(p.badges||{})[id],[c,t]=b.m(allTotals(allSessions()));
+  openSheet(`<div style="text-align:center">${b.leg?'<p class="rk">Légende</p>':''}<span class="badge big${has?' on':''}${b.leg?' leg':''}"><span class="bic">${icon(b.ic,40)}</span></span>
+    <h2 style="margin-top:10px">${b.n}</h2><p class="lbl">${b.d}</p>
+    ${has?`<p style="margin-top:10px;font-weight:650">${has>1?'Obtenu le '+new Date(has).toLocaleDateString(uiLang()==='en'?'en-GB':'fr-FR'):'Obtenu'}</p>`
+      :`<div class="prog big" style="margin-top:14px"><i style="width:${Math.round(Math.min(c,t)/t*100)}%"></i></div><p class="lbl">${bProg(b,c,t)}</p>`}</div>
+    <button class="btn primary" style="width:100%;margin-top:16px" data-b="close">Fermer</button>`,root=>{root.querySelector('[data-b=close]').onclick=closeSheet});
+}
+function bindParcours(){
+  const r=$('#gR');if(!r)return;
+  r.addEventListener('input',()=>{$('#gV').textContent=fmtHM(+r.value*60000)});
+  r.addEventListener('change',()=>{prof().goal.min=+r.value;scheduleSave();remountProfile()});
+}
+// carte « Cette semaine » de l'accueil : défi + objectif
+function weekCardHTML(){
+  const S=allSessions(),wc=weekChallenge(S),g=goalInfo(S);
+  return `<button class="wcard" data-act="pgo"><span class="rk">Défi de la semaine</span><span class="wn">${wc.c.n}</span><span class="prog"><i style="width:${Math.round(wc.cur/wc.tg*100)}%"></i></span><span class="lbl">${wc.done?'Relevé ✓':wc.cur+' / '+wc.tg+(wc.c.u?' min':'')}</span>
+    ${g?`<span class="rk" style="margin-top:10px">${g.per==='day'?'Objectif du jour':'Objectif de la semaine'}</span><span class="prog"><i style="width:${g.pc}%"></i></span><span class="lbl">${fmtHM(g.ms)} sur ${fmtHM(g.min*60000)}</span>`
+      :`<span class="lbl" style="margin-top:8px">Fixe-toi un objectif ›</span>`}</button>`;
+}
+function homeLevel(){const L=levelOf(xpOf(allTotals(allSessions())));return `<p class="hlvl"><span>Niveau ${L.n}</span> · <span>${L.name}</span></p>`}
+
+/* ---------- compte facultatif et synchronisation (Firebase) ----------
+   Sans compte, rien ne change : tout reste sur l'appareil. Avec un compte, chaque projet et chaque
+   tuto est un document Firestore users/{uid}/items/{id} = {k, upd, data}. La clé Gemini n'est jamais envoyée.
+   sy (gardé sur l'appareil) : h = empreinte de chaque élément à la dernière synchro, u = sa date distante,
+   lh/m = dernière empreinte vue ici et date de la dernière modification faite ici. */
+// configuration Firebase du projet (publique par nature : ce sont les règles Firestore qui protègent les données)
+const FB_CONFIG={
+  apiKey:'AIzaSyCx9prfs4548nWiYxWyyv0AyLZMBLV8GHs',
+  authDomain:'mystitches-94f64.firebaseapp.com',
+  projectId:'mystitches-94f64',
+  storageBucket:'mystitches-94f64.firebasestorage.app',
+  messagingSenderId:'440861327350',
+  appId:'1:440861327350:web:24817df6fe9008565ad1d7'
+};
+const FB_V='13.4.0';
+const SY_KEY='mystitches-sync-v1';
+let fb=null,fbUser=null,syncing=false,syncAgain=false,syncT=null,syncErr='';
+let sy=(()=>{try{return JSON.parse(localStorage.getItem(SY_KEY))||{}}catch(e){return {}}})();
+function saveSy(){try{localStorage.setItem(SY_KEY,JSON.stringify(sy))}catch(e){}}
+function resetSy(u){sy={uid:u?u.uid:null,email:u?(u.email||''):'',h:{},u:{},lh:{},m:{},last:0};saveSy()}
+['h','u','lh','m'].forEach(k=>{sy[k]=sy[k]||{}});
+const SEEDSTR=SEED.join('');
+const isPristineSeed=p=>Array.from(p._g).join('')===SEEDSTR&&!p._d.some(Boolean)&&timeTotal(p)===0;
+
+// ce qui est synchronisé : tout sauf l'historique d'annulation, le chrono en cours et l'heure du dernier toucher
+function itemPayload(k,o){
+  const c=Object.assign({},o,{hist:[],time:{total:o.time.total,startedAt:null,last:null,sessions:o.time.sessions}});
+  if(k==='p'){c.done=Array.from(o._d).join('');c.grid=Array.from(o._g,v=>v.toString(36)).join('')}
+  return JSON.stringify(c,replacer);
+}
+function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length}
+const localItems=()=>db.projects.map(o=>({k:'p',o})).concat(db.tutos.map(o=>({k:'t',o})));
+
+// appelé après chaque sauvegarde : repère ce qui a changé ici, puis lance une synchro
+function syncTouch(){
+  if(!FB_CONFIG||!sy.uid)return;
+  const now=Date.now();
+  localItems().forEach(({k,o})=>{const h=hashStr(itemPayload(k,o));if(sy.lh[o.id]!==h){sy.lh[o.id]=h;sy.m[o.id]=now}});
+  const ph=hashStr(prefPayload());if(sy.plh!==ph){sy.plh=ph;sy.pm=now}
+  saveSy();
+  if(fbUser){clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),2500)}
+}
+
+async function loadFb(){
+  if(fb)return fb;
+  if(!FB_CONFIG)throw {msg:"Les comptes ne sont pas encore activés dans cette version de l'appli."};
+  const base='https://www.gstatic.com/firebasejs/'+FB_V+'/';
+  let M;
+  try{M=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')])}
+  catch(e){throw {msg:'Impossible de joindre le service de comptes. Vérifie ta connexion internet.',detail:String(e)}}
+  const [Ap,Au,Fs]=M,app=Ap.initializeApp(FB_CONFIG),auth=Au.getAuth(app);
+  fb={Au,Fs,auth,store:Fs.getFirestore(app)};
+  Au.onAuthStateChanged(auth,u=>onAuth(u));
+  try{if(auth.authStateReady)await auth.authStateReady()}catch(e){}
+  return fb;
+}
+function onAuth(u){
+  const was=fbUser&&fbUser.uid;fbUser=u||null;
+  if(u){
+    if(sy.uid!==u.uid)resetSy(u);else{sy.email=u.email||sy.email;saveSy()}
+    if(u.displayName&&!prof().name){prof().name=u.displayName.trim().split(/\s+/)[0];scheduleSave()}
+    if(was!==u.uid)syncNow();
+  }
+  refreshAcctUI();
+}
+
+async function syncNow(){
+  if(!fbUser)return;
+  if(syncing){syncAgain=true;return}
+  syncing=true;syncErr='';refreshAcctUI();
+  try{
+    await flushLocalOnly();
+    const {Fs,store}=fb,uid=fbUser.uid,col=Fs.collection(store,'users',uid,'items');
+    const snap=await Fs.getDocs(col),R=new Map();snap.forEach(d=>R.set(d.id,d.data()));
+    const L=new Map(localItems().map(x=>[x.o.id,x]));
+    const busy=o=>o===cur||o===curT,now=Date.now(),puts=[],dels=[];let changed=false;
+    const remoteSeed=[...R.values()].some(r=>r.k==='p'&&r.seed);
+    const applyRemote=(id,r)=>{
+      let o;try{o=JSON.parse(r.data)}catch(e){return false}
+      const arr=r.k==='p'?db.projects:db.tutos;
+      if(r.k==='p'?!validProject(o):!validTuto(o))return false;
+      if(r.k==='p')hydrate(o);else hydrateT(o);
+      const i=arr.findIndex(x=>x.id===id);if(i>=0){if((arr[i].used||0)>(o.used||0))o.used=arr[i].used;arr[i]=o}else arr.push(o);
+      const h=hashStr(itemPayload(r.k,o));sy.h[id]=sy.lh[id]=h;sy.u[id]=r.upd;changed=true;return true;
+    };
+    const forget=id=>{delete sy.h[id];delete sy.u[id];delete sy.lh[id];delete sy.m[id]};
+    for(const id of new Set([...R.keys(),...L.keys()])){
+      const r=R.get(id),l=L.get(id),known=id in sy.h;
+      const lh=l?hashStr(itemPayload(l.k,l.o)):null,lDirty=l&&lh!==sy.h[id],rDirty=r&&r.upd!==sy.u[id];
+      if(l&&r){
+        if(lDirty&&rDirty){if((sy.m[id]||0)>=r.upd||busy(l.o))puts.push(l);else applyRemote(id,r)}
+        else if(lDirty)puts.push(l);
+        else if(rDirty&&!busy(l.o))applyRemote(id,r);
+      }else if(l){
+        if(known&&!lDirty&&!busy(l.o)){ // supprimé sur un autre appareil
+          if(l.k==='p')db.projects=db.projects.filter(x=>x!==l.o);else db.tutos=db.tutos.filter(x=>x!==l.o);forget(id);changed=true;
+        }else if(!known&&l.k==='p'&&remoteSeed&&isPristineSeed(l.o)){ // papillon d'exemple déjà présent sur le compte
+          db.projects=db.projects.filter(x=>x!==l.o);changed=true;
+        }else puts.push(l);
+      }else if(r){
+        if(known&&!(sy.m[id]>sy.u[id]))dels.push(id); // supprimé sur cet appareil
+        else applyRemote(id,r);
+      }
+    }
+    for(const l of puts){
+      const data=itemPayload(l.k,l.o),doc={k:l.k,upd:now,data};
+      if(l.k==='p'&&isPristineSeed(l.o))doc.seed=true;
+      await Fs.setDoc(Fs.doc(col,l.o.id),doc);
+      sy.h[l.o.id]=sy.lh[l.o.id]=hashStr(data);sy.u[l.o.id]=now;
+    }
+    for(const id of dels){await Fs.deleteDoc(Fs.doc(col,id));forget(id)}
+    // profil et préférences : document users/{uid} (à la 1re synchro d'un appareil, le compte l'emporte)
+    const sref=Fs.doc(store,'users',uid),rs=await Fs.getDoc(sref),rp=rs.exists()?rs.data():null;
+    const pp=prefPayload(),ph=hashStr(pp),pDirty=ph!==sy.ph,first=sy.pu==null;
+    if(rp&&rp.upd!==sy.pu&&(first||!pDirty||(sy.pm||0)<rp.upd)){let o=null;try{o=JSON.parse(rp.prefs)}catch(e){}applyPrefs(o);sy.ph=sy.plh=hashStr(prefPayload());sy.pu=rp.upd;changed=true}
+    else if(pDirty||!rp){await Fs.setDoc(sref,{upd:now,prefs:pp});sy.ph=sy.plh=ph;sy.pu=now}
+    sy.last=Date.now();saveSy();
+    if(changed){await flushLocalOnly();rerenderAfterSync()}
+  }catch(e){
+    syncErr=(e&&e.code==='unavailable')||!navigator.onLine?'Hors ligne : la synchro reprendra plus tard.':'La synchro a échoué. Elle sera retentée.';
+  }finally{
+    syncing=false;refreshAcctUI();
+    if(syncAgain){syncAgain=false;syncNow()}
+  }
+}
+// sauvegarde locale sans relancer de synchro
+async function flushLocalOnly(){if(!canSave||!db)return;saveOK=await Store.write(serialize())}
+function rerenderAfterSync(){
+  checkProgress(true);
+  if(sheetOpen())return;
+  if(view==='choice')mountChoice();else if(view==='home')renderProjectList($('#pq')?$('#pq').value:'');
+  else if(view==='tutos')renderTutoList();else if(view==='stats')mountStats();else if(view==='account')remountProfile();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fbUser)syncNow()});
+window.addEventListener('online',()=>{if(fbUser)syncNow();else if(FB_CONFIG&&sy.uid)loadFb().catch(()=>{})});
+
+const AUTH_ERR={
+  'auth/invalid-email':"Cette adresse e-mail n'est pas valide.",
+  'auth/missing-email':'Écris ton adresse e-mail.',
+  'auth/missing-password':'Écris ton mot de passe.',
+  'auth/invalid-credential':'E-mail ou mot de passe incorrect.',
+  'auth/wrong-password':'E-mail ou mot de passe incorrect.',
+  'auth/user-not-found':'E-mail ou mot de passe incorrect.',
+  'auth/email-already-in-use':'Un compte existe déjà avec cette adresse. Connecte-toi plutôt.',
+  'auth/weak-password':'Mot de passe trop court : au moins 6 caractères.',
+  'auth/popup-closed-by-user':'Connexion annulée.',
+  'auth/cancelled-popup-request':'Connexion annulée.',
+  'auth/popup-blocked':'La fenêtre de connexion a été bloquée. Autorise les fenêtres pop-up, puis réessaie.',
+  'auth/network-request-failed':'Pas de connexion internet.',
+  'auth/too-many-requests':'Trop de tentatives. Réessaie dans quelques minutes.',
+  'auth/unauthorized-domain':"Ce site n'est pas autorisé dans Firebase (Domaines autorisés).",
+  'auth/requires-recent-login':'Par sécurité, déconnecte-toi, reconnecte-toi, puis recommence.',
+  'auth/operation-not-supported-in-this-environment':"La connexion ne marche que sur le site en ligne de l'appli."
+};
+const authMsg=e=>(e&&AUTH_ERR[e.code])||(e&&e.msg)||'Une erreur est survenue. Réessaie.';
+
+function syncLabel(){
+  if(syncing)return 'Synchronisation…';
+  if(syncErr)return syncErr;
+  if(!sy.last)return 'Pas encore synchronisé';
+  const m=Math.floor((Date.now()-sy.last)/60000);
+  return m<1?"Synchronisé à l'instant":m<60?'Synchronisé il y a '+m+' min':'Synchronisé le '+new Date(sy.last).toLocaleDateString(uiLang()==='en'?'en-GB':'fr-FR');
+}
+function acctRow(){
+  if(!FB_CONFIG)return '';
+  const on=!!sy.uid;
+  return `<button class="acct" data-act="acctgo"><span class="ai" aria-hidden="true">☁</span><span class="at"><b>${on?'Compte synchronisé':'Synchroniser avec un compte'}</b><span class="lbl" id="acctLbl">${on?`<span class="notr">${esc(sy.email||'')} · </span>${syncLabel()}`:'Retrouve tes projets sur tous tes appareils'}</span></span><span class="rgo" aria-hidden="true">›</span></button>`;
+}
+function refreshAcctUI(){
+  if(view==='choice'){const b=$('.acct');if(b)b.outerHTML=acctRow();const h=$('.hav');if(h)h.innerHTML=avHTML(42)+(FB_CONFIG&&sy.uid?'<i class="sdot"></i>':'')}
+  else if(view==='account'){const a=$('#acctSec');if(a)a.innerHTML=acctSection()}
+}
+
+function acctSection(){
+  const u=fbUser;
+  const priv=`<details class="card"><summary style="font-weight:650;cursor:pointer">Ce que le compte enregistre</summary><p class="lbl" style="margin-top:8px;line-height:1.45">Ton adresse e-mail, ton profil (prénom, avatar ou photo), tes projets et tes tutos (avec leur progression, tes notes et le chrono). Ta clé Gemini n'est jamais envoyée. Les données sont gardées chez Google (Firebase) et servent uniquement à synchroniser tes appareils : personne d'autre n'y a accès. Tu peux supprimer ton compte et toutes ses données à tout moment depuis cette page.</p></details>`;
+  if(!FB_CONFIG)return '';
+  if(u)return `
+    <div class="card"><p class="lbl">Compte connecté</p><p class="notr" style="font-weight:700;font-size:17px;overflow-wrap:anywhere">${esc(u.email||'')}</p>
+      <p class="lbl" style="margin-top:8px">${syncLabel()}</p>
+      <p class="lbl" style="margin-top:4px">Tes projets, tes tutos et ton profil se synchronisent tout seuls dès que tu as du réseau. Sur un autre appareil, connecte-toi avec le même compte pour les retrouver.</p>
+      <div class="two"><button class="btn" data-act="signout">Se déconnecter</button><button class="btn primary" data-act="syncnow"${syncing?' disabled':''}>Synchroniser</button></div></div>
+    ${priv}
+    <button class="btn danger" style="width:calc(100% - 24px);margin:6px 12px" data-act="delacct">Supprimer mon compte et mes données</button>`;
+  return `
+    <div class="card"><p style="font-weight:650">Synchroniser avec un compte</p><p class="lbl" style="margin-top:4px">Retrouver tes projets et tes tutos sur ton téléphone et ton ordi, et ne plus rien perdre en changeant d'appareil. C'est facultatif : sans compte, l'appli marche comme avant.</p>
+      <button class="btn primary" style="width:100%;margin-top:14px" data-act="gsign"><span aria-hidden="true" style="margin-right:8px;font-weight:800">G</span>Continuer avec Google</button>
+      <p class="lbl" style="text-align:center;margin:12px 0 2px">ou avec ton adresse e-mail</p>
+      <label class="lbl" for="aEm">Adresse e-mail</label><input id="aEm" class="input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+      <label class="lbl" for="aPw" style="display:block;margin-top:10px">Mot de passe</label><input id="aPw" class="input" type="password" autocomplete="current-password" minlength="6">
+      <div class="two"><button class="btn" data-act="esignup">Créer un compte</button><button class="btn primary" data-act="esignin">Se connecter</button></div>
+      <button class="btn sm" style="margin-top:10px" data-act="ereset">Mot de passe oublié ?</button>
+      <p class="lbl" id="aMsg" role="status" style="margin-top:10px"></p></div>
+    ${priv}`;
+}
+function mountAccount(){
+  view='account';cur=null;curT=null;wake(false);
+  const p=prof(),th=p.theme||'foret',av=p.avatar||(p.name?'init':'yarn');
+  const reg=`
+    <div class="card phead"><span id="pav">${avHTML(72)}</span><div style="flex:1;min-width:0">
+      <label class="lbl" for="pName">Ton prénom</label><input id="pName" class="input notr" maxlength="30" autocomplete="given-name" value="${esc(p.name||'')}" placeholder="Prénom">
+      <p class="lbl" style="margin-top:6px;font-size:13px">Il s'affiche sur l'accueil.</p></div></div>
+    <div class="card"><h2>Avatar</h2><div class="avgrid">
+      <label class="avopt avphoto${av==='photo'&&p.photo?' on':''}" aria-label="${p.photo?'Changer la photo':'Ajouter une photo'}">${p.photo?avHTML(46,'photo'):`<span class="av avplus" style="width:46px;height:46px" aria-hidden="true">+</span>`}<input type="file" id="pPhoto" accept="image/*"></label>
+      ${Object.keys(AV).map(k=>`<button class="avopt${k===av?' on':''}" data-act="pav" data-k="${k}" aria-label="${AV[k].n}" aria-pressed="${k===av}">${avHTML(46,k)}</button>`).join('')}</div>
+      <p class="lbl" style="margin-top:8px">${p.photo?'Touche ta photo pour la changer.':'Touche + pour mettre ta propre photo.'}</p>
+      ${p.photo?'<button class="btn sm" style="margin-top:8px" data-act="pphotodel">Retirer la photo</button>':''}</div>
+    <div class="card"><h2>Apparence</h2><div class="vrow" style="margin-top:0"><div class="segr" role="group" aria-label="Apparence">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button class="btn sm${(p.mode||'auto')===k?' on':''}" data-act="pmode" data-k="${k}" aria-pressed="${(p.mode||'auto')===k}">${n}</button>`).join('')}</div></div>
+      <p class="lbl" style="margin-top:8px">Auto suit le réglage clair ou sombre de ton téléphone.</p></div>
+    <div class="card"><h2>Couleur de l'appli</h2><div class="thgrid">${Object.keys(THEMES).map(k=>`<button class="thopt${k===th?' on':''}" data-act="pth" data-k="${k}" aria-pressed="${k===th}"><span style="background:${THEMES[k].p}"></span>${THEMES[k].n}</button>`).join('')}</div></div>
+    <div class="card"><h2>Langue de l'appli</h2><div class="vrow" style="margin-top:0"><div class="segr notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button class="btn sm${uiLang()===l?' on':''}" data-act="plang" data-l="${l}" aria-pressed="${uiLang()===l}">${l==='fr'?'Français':'English'}</button>`).join('')}</div></div>
+      <p class="lbl" style="margin-top:8px">Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos vidéo.</p></div>
+    <div id="acctSec">${acctSection()}</div>
+    <div class="card"><h2>Sauvegarde</h2><p class="lbl">Une copie en texte de tous tes projets et tutos, à garder où tu veux.</p>
+      <button class="btn" style="width:100%;margin-top:10px" data-act="backup">Sauvegarder ou restaurer mes projets et tutos</button></div>`;
+  const tabs=`<div class="tabs" role="tablist">${[['parcours','Parcours'],['reglages','Réglages']].map(([k,n])=>`<button role="tab" class="${profTab===k?'on':''}" aria-selected="${profTab===k}" data-act="ptab" data-k="${k}">${n}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Mon profil</h1></div>
+  <div class="scroll" id="pscroll">${tabs}${profTab==='parcours'?parcoursHTML():reg}</div>`;
+  if(profTab==='parcours'){bindParcours();return}
+  $('#pPhoto').addEventListener('change',onPhoto);
+  $('#pName').addEventListener('input',e=>{prof().name=e.target.value.trim();$('#pav').innerHTML=avHTML(72);scheduleSave()});
+  if(FB_CONFIG&&!fb)loadFb().then(()=>{if(view==='account')refreshAcctUI()}).catch(e=>{const m=$('#aMsg');if(m)m.textContent=authMsg(e)});
+}
+// photo : on choisit la partie à garder (glisser + zoom), puis carré de 256 px en JPEG léger
+function onPhoto(e){
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    // une grande photo de téléphone est d'abord réduite (2048 px max) pour rester fluide
+    const k=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight)),src=document.createElement('canvas');
+    src.width=Math.round(im.naturalWidth*k);src.height=Math.round(im.naturalHeight*k);src.getContext('2d').drawImage(im,0,0,src.width,src.height);
+    URL.revokeObjectURL(url);openCrop(src);
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('Image illisible')};
+  im.src=url;
+}
+function openCrop(src){
+  const W=src.width,H=src.height;
+  openSheet(`<h2>Recadrer la photo</h2><p class="lbl">Fais glisser la photo et zoome pour choisir la partie à garder.</p>
+   <div class="cropav"><canvas id="crCv" aria-label="Aperçu du recadrage"></canvas></div>
+   <label class="lbl" for="crZ" style="display:flex;align-items:center;gap:10px;margin-top:6px">Zoom<input type="range" id="crZ" min="1" max="4" step="0.01" value="1" style="flex:1"></label>
+   <div class="two"><button class="btn" data-c="no">Annuler</button><button class="btn primary" data-c="ok">Valider</button></div>`,root=>{
+    const cv=root.querySelector('#crCv'),zr=root.querySelector('#crZ');
+    const V=Math.min(280,root.clientWidth-32),dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=cv.height=Math.round(V*dpr);cv.style.width=cv.style.height=V+'px';
+    const g=cv.getContext('2d'),s0=V/Math.min(W,H);let z=1,ox=(V-W*s0)/2,oy=(V-H*s0)/2;
+    const sc=()=>s0*z,clampO=()=>{ox=Math.min(0,Math.max(V-W*sc(),ox));oy=Math.min(0,Math.max(V-H*sc(),oy))};
+    const draw=()=>{
+      g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,V,V);g.imageSmoothingQuality='high';g.drawImage(src,ox,oy,W*sc(),H*sc());
+      g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.rect(0,0,V,V);g.arc(V/2,V/2,V/2-2,0,Math.PI*2,true);g.fill('evenodd');
+      g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.arc(V/2,V/2,V/2-2,0,Math.PI*2);g.stroke();
+    };
+    // zoom autour d'un point (le centre par défaut)
+    const zoomTo=(nz,px=V/2,py=V/2)=>{nz=Math.min(4,Math.max(1,nz));const ix=(px-ox)/sc(),iy=(py-oy)/sc();z=nz;ox=px-ix*sc();oy=py-iy*sc();clampO();zr.value=z;draw()};
+    const pts=new Map();let pinch=null;
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z}}});
+    cv.addEventListener('pointermove',e=>{
+      const p0=pts.get(e.pointerId);if(!p0)return;const np={x:e.clientX,y:e.clientY};pts.set(e.pointerId,np);
+      if(pts.size===2&&pinch){const[a,b]=[...pts.values()],r=cv.getBoundingClientRect();zoomTo(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}
+      else if(pts.size===1){ox+=np.x-p0.x;oy+=np.y-p0.y;clampO();draw()}
+    });
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomTo(z*(e.deltaY<0?1.1:1/1.1),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    zr.addEventListener('input',()=>zoomTo(+zr.value));
+    root.querySelector('[data-c=no]').onclick=closeSheet;
+    root.querySelector('[data-c=ok]').onclick=()=>{
+      const S=256,o=document.createElement('canvas');o.width=o.height=S;const og=o.getContext('2d');og.imageSmoothingQuality='high';
+      og.drawImage(src,-ox/sc(),-oy/sc(),V/sc(),V/sc(),0,0,S,S);
+      let q=.85,d=o.toDataURL('image/jpeg',q);while(d.length>60000&&q>.4){q-=.1;d=o.toDataURL('image/jpeg',q)}
+      prof().photo=d;prof().avatar='photo';scheduleSave();closeSheet();remountProfile();toast('Photo enregistrée');
+    };
+    draw();
+  });
+}
+function remountProfile(){const y=$('#pscroll')?$('#pscroll').scrollTop:0;mountAccount();const s=$('#pscroll');if(s)s.scrollTop=y}
+function acctMsg(t){const m=$('#aMsg');if(m)m.textContent=t;else toast(t)}
+async function acctDo(fn){
+  try{const f=await loadFb();await fn(f)}catch(e){acctMsg(authMsg(e))}
+}
+const acctCreds=()=>({e:($('#aEm')||{}).value?.trim()||'',p:($('#aPw')||{}).value||''});
+async function deleteAccount(){
+  if(!await confirmBox("Supprimer ton compte et toutes les données enregistrées dessus ? Tes projets restent sur cet appareil. Cette action est définitive.",'Supprimer',true))return;
+  try{
+    const {Fs,Au,store,auth}=await loadFb(),uid=fbUser.uid,col=Fs.collection(store,'users',uid,'items');
+    const snap=await Fs.getDocs(col);for(const d of snap.docs)await Fs.deleteDoc(d.ref);
+    await Fs.deleteDoc(Fs.doc(store,'users',uid)).catch(()=>{});
+    await Au.deleteUser(auth.currentUser);
+    resetSy(null);fbUser=null;mountAccount();toast('Compte supprimé');
+  }catch(e){toast(authMsg(e))}
+}
+
 /* ---------- bouton retour du téléphone ou du navigateur ----------
    Tant qu'on n'est pas sur l'accueil (ou qu'une fenêtre est ouverte), on garde une entrée
    d'historique « de garde » : le retour la consomme et l'appli remonte d'un cran. */
@@ -1646,7 +2373,7 @@ function syncHistory(){
 }
 function goBack(){
   if(sheetOpen()){const f=closeHook;closeHook=null;closeSheet();if(f)f();return true}
-  const to={work:'home',home:'choice',import:'home',editor:'edBack',tutos:'choice',tnew:'tback',tuto:'tback',stats:'choice'}[view];
+  const to={account:'choice',work:'home',home:'choice',import:'home',editor:'edBack',tutos:'choice',tnew:'tback',tuto:'tback',stats:'choice'}[view];
   if(!to)return false;
   A[to]();return true;
 }
@@ -1667,19 +2394,34 @@ function hideSplash(){
   setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),700)},Math.max(0,1900-(Date.now()-splashT0)));
 }
 setTimeout(hideSplash,6000); // sécurité : l'écran s'en va même en cas de souci
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+/*SW*/// appli installée : cherche une nouvelle version à chaque ouverture et propose de l'afficher
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||shown)return;shown=true;
+    const b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
+    b.innerHTML='<span>Une nouvelle version de MyStitches est prête.</span><button class="btn sm primary">Mettre à jour</button>';
+    b.querySelector('button').onclick=async()=>{await flush();location.reload()};
+    document.body.appendChild(b);
+  });
+});/*/SW*/
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 (async function init(){
   db=await Store.read();let fresh=false;
   if(!db||!Array.isArray(db.projects)){db={v:1,projects:[seedProject()],settings:{wake:true}};fresh=true}
-  db.settings=db.settings||{wake:true};document.documentElement.lang=uiLang();mode=db.settings.mode||'view';
+  db.settings=db.settings||{wake:true};document.documentElement.lang=uiLang();applyTheme();mode=db.settings.mode||'view';
   db.projects.forEach(hydrate);
   db.tutos=Array.isArray(db.tutos)?db.tutos.filter(validTuto).map(hydrateT).filter(t=>t.mode):[];
   db.tutos.forEach(t=>{const x=t.time;if(x.startedAt)timerStop(t,x.last||x.startedAt)});
   db.projects.forEach(p=>{const t=p.time;if(t.startedAt)timerStop(p,t.last||t.startedAt)});
+  checkProgress(true); // au démarrage : on met à jour sans fêter ce qui était déjà mérité
   await flush();
   mountChoice();
   hideSplash();
+  if(FB_CONFIG&&sy.uid)loadFb().catch(()=>{});
 })();
 })();
 </script>
