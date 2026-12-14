@@ -269,7 +269,7 @@ const EN={
 "Corriger le schéma":"Fix the chart","Corriger le titre et les étapes":"Fix the title and steps","Corriger le tuto":"Fix the tutorial","Corriger les couleurs du schéma":"Fix the chart colours",
 "Couleurs":"Colours","Créer le projet":"Create the project","Dernière étape faite !":"Last step done!","Projet terminé, bravo !":"Project finished, well done!","Tuto terminé, bravo !":"Tutorial finished, well done!","Dernier rang terminé !":"Last row done!",
 "Dernière maille du rang : tourne l'ouvrage.":"Last stitch of the row: turn your work.","Fin du rang : tourne l'ouvrage.":"End of row: turn your work.",
-"Décocher toutes les étapes ? Tu pourras annuler.":"Untick all the steps? You can undo it.","Détail technique":"Technical details",
+"Décocher toutes les étapes et remettre les compteurs de tours et le chrono à zéro ? Tes notes sont gardées. Cette action est définitive.":"Untick all the steps and reset the round counters and the timer? Your notes are kept. This cannot be undone.","Détail technique":"Technical details",
 "Elle reste sur cet appareil et sert seulement à parler à Gemini. Elle n'est jamais mise dans la sauvegarde.":"It stays on this device and is only used to talk to Gemini. It is never put in the backup.",
 "Enregistrer":"Save",
 "Entoure le schéma avec le doigt, d'un bord de la grille à l'autre. Si l'image ne contient que la grille, garde tout.":"Circle the chart with your finger, from one edge of the grid to the other. If the image only contains the grid, keep it all.",
@@ -287,7 +287,7 @@ const EN={
 "Nom du projet":"Project name","Nouveau projet":"New project","Nouveau tuto":"New tutorial","Ouvre":"Open","Ouvrir sur YouTube":"Open on YouTube","Phrases":"Sentences",
 "Pour regarder les vidéos, l'appli utilise Gemini, l'IA de Google. Il faut une clé personnelle, gratuite :":"To watch the videos, the app uses Gemini, Google's AI. You need a personal key, free of charge:",
 "Quitter":"Leave","Rang fait":"Row done","Rangs":"Rows","Rangs terminés":"Rows done","Remettre la progression à zéro":"Reset progress",
-"Remettre toutes les croix à zéro ? Le chrono est conservé.":"Clear all the crosses? The timer is kept.","Remettre à zéro":"Reset","Reprendre":"Continue",
+"Remettre toutes les croix et le chrono à zéro ? Cette action est définitive.":"Clear all the crosses and reset the timer? This cannot be undone.","Remettre à zéro":"Reset","Reprendre":"Continue",
 "Restaurer : colle ici un texte de sauvegarde (un projet, un tuto ou tout)":"Restore: paste a backup text here (one project, one tutorial or everything)",
 "Rien à annuler":"Nothing to undo","Rien de coché":"Nothing ticked","Réglages":"Settings","Réglages des tutos":"Tutorial settings","Régler à la main (colonnes et rangs)":"Set by hand (columns and rows)",
 "Sauvegarde":"Backup","Sauvegarder ce projet (texte)":"Back up this project (text)","Sauvegarder ce tuto (texte)":"Back up this tutorial (text)",
@@ -472,6 +472,7 @@ function stats(p){
 }
 
 /* ---------- chrono ---------- */
+const newTime=()=>({total:0,startedAt:null,last:null,sessions:[]});
 const timeTotal=p=>p.time.total+(p.time.startedAt?Date.now()-p.time.startedAt:0);
 function timerStart(p){if(p.time.startedAt)return;p.time.startedAt=Date.now();p.time.last=Date.now();scheduleSave()}
 function timerStop(p,at){
@@ -814,7 +815,7 @@ function openProjectMenu(){
     };
     root.querySelector('[data-m=reset]').onclick=async()=>{
       closeHook=null;
-      if(await confirmBox('Remettre toutes les croix à zéro ? Le chrono est conservé.','Remettre à zéro',true)){p._d.fill(0);p.hist=[];scheduleSave();updateWork(true);toast('Progression remise à zéro')}
+      if(await confirmBox('Remettre toutes les croix et le chrono à zéro ? Cette action est définitive.','Remettre à zéro',true)){p._d.fill(0);p.hist=[];p.time=newTime();scheduleSave();updateWork(true);updateTimerUI();toast('Progression remise à zéro')}
       else openProjectMenu();
     };
     root.querySelector('[data-m=del]').onclick=async()=>{
@@ -1499,7 +1500,7 @@ function openTutoMenu(t){
     <button class="btn" data-tm="edit">Corriger le titre et les étapes</button>
     <button class="btn" data-tm="copy">Copier les étapes (texte à lire)</button>
     <button class="btn" data-tm="bk">Sauvegarder ce tuto (texte)</button>
-    <button class="btn" data-tm="reset">Tout décocher</button>
+    <button class="btn danger" data-tm="reset">Remettre la progression à zéro</button>
     <button class="btn danger" data-tm="del">Supprimer ce tuto</button>
     <button class="btn primary" data-tm="close">Fermer</button></div>`,root=>{
     root.querySelector('[data-tm=close]').onclick=closeSheet;
@@ -1507,8 +1508,9 @@ function openTutoMenu(t){
     root.querySelector('[data-tm=copy]').onclick=()=>openTutoText(t);
     root.querySelector('[data-tm=bk]').onclick=()=>openTutoBackup(t);
     root.querySelector('[data-tm=reset]').onclick=async()=>{
-      if(await confirmBox('Décocher toutes les étapes ? Tu pourras annuler.','Tout décocher')){
-        tMark(t,t.steps.map((x,i)=>i),0);if(view==='tuto')updateTuto(true);else renderTutoList();
+      if(await confirmBox('Décocher toutes les étapes et remettre les compteurs de tours et le chrono à zéro ? Tes notes sont gardées. Cette action est définitive.','Remettre à zéro',true)){
+        t.steps.forEach(x=>{x.d=0;delete x.c});t.hist=[];t.time=newTime();scheduleSave();
+        if(view==='tuto'){updateTuto(true);updateTimerUI()}else renderTutoList();toast('Progression remise à zéro');
       }
     };
     root.querySelector('[data-tm=del]').onclick=async()=>{

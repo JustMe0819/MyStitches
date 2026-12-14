@@ -72,4 +72,4 @@ Ce schéma n'a pas été créé par l'autrice de l'appli : il a été trouvé su
 
 ## Pour mettre à jour l'appli (mainteneuse)
 
-Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v11`, puis `v12`…) à chaque mise à jour, sinon les téléphones gardent l'ancienne version.
+Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v12`, puis `v13`…) à chaque mise à jour, sinon les téléphones gardent l'ancienne version.
