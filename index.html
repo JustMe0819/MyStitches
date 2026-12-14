@@ -169,7 +169,6 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 .hav{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;border-radius:50%;padding:2px;background:rgba(242,246,238,.25)}
 .hav:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .hav .av{box-shadow:0 0 0 2px #FBF8EA}
-.sdot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#7BC47F;box-shadow:0 0 0 2px var(--hero)}
 .phead{display:flex;gap:14px;align-items:center}
 .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
 .avopt{display:grid;place-items:center;padding:5px;border-radius:50%;aspect-ratio:1;border:2px solid transparent}
@@ -1168,7 +1167,7 @@ function mountChoice(){
   const hs=`<button class="hstats" data-act="stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></button><button class="hmore" data-act="stats">Voir toutes les stats ›</button>`;
   app.innerHTML=`
   <div class="home"><div class="hwrap">
-    <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>${esc(greeting())}</p>${homeLevel()}${hs}<button class="hav" data-act="account" aria-label="Mon profil">${avHTML(42)}${FB_CONFIG&&sy.uid?'<i class="sdot"></i>':''}</button></header>
+    <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>${esc(greeting())}</p>${homeLevel()}${hs}<button class="hav" data-act="account" aria-label="Mon profil">${avHTML(42)}</button></header>
     <div class="hbody">
       <div class="warn" id="noSave" style="margin:0" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
       ${rc}
@@ -2241,7 +2240,7 @@ function acctRow(){
   return `<button class="acct" data-act="acctgo"><span class="ai" aria-hidden="true">☁</span><span class="at"><b>${on?'Compte synchronisé':'Synchroniser avec un compte'}</b><span class="lbl" id="acctLbl">${on?`<span class="notr">${esc(sy.email||'')} · </span>${syncLabel()}`:'Retrouve tes projets sur tous tes appareils'}</span></span><span class="rgo" aria-hidden="true">›</span></button>`;
 }
 function refreshAcctUI(){
-  if(view==='choice'){const b=$('.acct');if(b)b.outerHTML=acctRow();const h=$('.hav');if(h)h.innerHTML=avHTML(42)+(FB_CONFIG&&sy.uid?'<i class="sdot"></i>':'')}
+  if(view==='choice'){const b=$('.acct');if(b)b.outerHTML=acctRow();const h=$('.hav');if(h)h.innerHTML=avHTML(42)}
   else if(view==='account'){const a=$('#acctSec');if(a)a.innerHTML=acctSection()}
 }
 

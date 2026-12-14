@@ -98,4 +98,4 @@ Pas besoin de la désinstaller : quand une nouvelle version est en ligne, ouvre 
 
 ## Pour mettre à jour l'appli (mainteneuse)
 
-Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v25`, puis `v26`…) à chaque mise à jour : c'est ce qui déclenche le bandeau de mise à jour sur les téléphones.
+Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v26`, puis `v27`…) à chaque mise à jour : c'est ce qui déclenche le bandeau de mise à jour sur les téléphones.
