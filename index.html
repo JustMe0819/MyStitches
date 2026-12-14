@@ -1436,12 +1436,12 @@ function mountTuto(){
 }
 // lecteur YouTube intégré (marche sur le site en ligne ; bloqué dans l'aperçu de Claude)
 let ytReady=false;
-function renderPlayer(){
+function renderPlayer(at,auto){
   const box=$('#tplay'),t=curT;if(!box||!t)return;
   ytReady=false;
   if(!t.vid||!db.settings.tPlayer){box.innerHTML='';return}
-  const k=tNow(t),st=k!==null&&t.steps[k].s?Math.floor(t.steps[k].s):0;
-  box.innerHTML=`<div class="player"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${t.vid}?enablejsapi=1&playsinline=1&rel=0&start=${st}" title="Vidéo du tuto" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="pbar"><a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a><button class="btn sm" data-act="tplayer">Masquer</button></div></div>`;
+  const k=tNow(t),st=at!=null?Math.floor(at):(k!==null&&t.steps[k].s?Math.floor(t.steps[k].s):0);
+  box.innerHTML=`<div class="player"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${t.vid}?enablejsapi=1&playsinline=1&rel=0${auto?'&autoplay=1':''}&start=${st}" title="Vidéo du tuto" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="pbar"><a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a><button class="btn sm" data-act="tplayer">Masquer</button></div></div>`;
   const f=$('#yt');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
 }
 window.addEventListener('message',e=>{if(/youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//,'')))ytReady=true});
@@ -1449,7 +1449,7 @@ function seekTo(sec){
   const f=$('#yt');if(!f)return false;
   const cmd=(func,args)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*');
   if(ytReady){cmd('seekTo',[sec,true]);cmd('playVideo')}
-  else f.src=`https://www.youtube-nocookie.com/embed/${curT.vid}?enablejsapi=1&playsinline=1&rel=0&autoplay=1&start=${Math.floor(sec)}`;
+  else renderPlayer(sec,true);
   return true;
 }
 function openNote(t,i){
@@ -1637,6 +1637,23 @@ const A={
   tcm(b){const x=curT.steps[+b.dataset.i];if(!x.c)return;x.c--;if(!x.c)delete x.c;scheduleSave();updateTuto(false)},
   tundo(){const h=curT.hist.pop();if(!h){toast('Rien à annuler');return}for(let n=1;n<h.length;n++)curT.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}
 };
+/* ---------- bouton retour du téléphone ou du navigateur ----------
+   Tant qu'on n'est pas sur l'accueil (ou qu'une fenêtre est ouverte), on garde une entrée
+   d'historique « de garde » : le retour la consomme et l'appli remonte d'un cran. */
+const sheetOpen=()=>$('#overlay').classList.contains('show');
+function syncHistory(){
+  if((view!=='choice'||sheetOpen())&&!(history.state&&history.state.ms))try{history.pushState({ms:1},'')}catch(e){}
+}
+function goBack(){
+  if(sheetOpen()){const f=closeHook;closeHook=null;closeSheet();if(f)f();return true}
+  const to={work:'home',home:'choice',import:'home',editor:'edBack',tutos:'choice',tnew:'tback',tuto:'tback',stats:'choice'}[view];
+  if(!to)return false;
+  A[to]();return true;
+}
+window.addEventListener('popstate',()=>{if(goBack())syncHistory();else history.back()});
+new MutationObserver(()=>queueMicrotask(syncHistory)).observe(app,{childList:true});
+new MutationObserver(()=>queueMicrotask(syncHistory)).observe($('#overlay'),{attributes:true,attributeFilter:['class']});
+
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t||t.closest('#overlay'))return;
   const f=A[t.dataset.act];if(f)f(t,e);
