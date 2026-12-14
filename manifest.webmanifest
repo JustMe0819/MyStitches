@@ -1,7 +1,7 @@
 {
   "name": "MyStitches",
   "short_name": "MyStitches",
-  "description": "Suivi de tapisserie au crochet, rang par rang, hors ligne",
+  "description": "Carnet de crochet : suivi de tapisserie rang par rang, et tutos YouTube transformés en étapes à cocher",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

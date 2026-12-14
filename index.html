@@ -25,6 +25,7 @@ h2{margin:0 0 10px;font-size:19px;font-weight:650}
 p{margin:0}
 .btn{min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+a.btn{text-decoration:none;color:var(--forest)}
 .btn.primary{background:var(--forest);border-color:var(--forest);color:var(--forest-ink)}
 .btn.danger{color:var(--danger);border-color:#E3B9B0}
 .btn.on{background:var(--amber-soft);border-color:var(--amber)}
@@ -99,6 +100,89 @@ select{min-height:38px;border:1px solid var(--line);border-radius:10px;backgroun
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;max-width:90vw;z-index:30;transition:opacity .2s,transform .2s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+/* accueil */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.home{flex:1;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.hwrap{max-width:760px;margin:0 auto}
+.hhero{position:relative;text-align:center;background:#2E472A;color:#F2F6EE;padding:calc(20px + env(safe-area-inset-top)) 16px 56px}
+.hhero img{display:block;width:min(40vw,168px);height:auto;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.hhero p{margin-top:10px;font-size:16px;color:rgba(242,246,238,.9)}
+.hlang{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;display:flex;border:1px solid rgba(242,246,238,.4);border-radius:10px;overflow:hidden}
+.hlang button{min-height:36px;padding:0 11px;color:#F2F6EE;font-weight:650;font-size:13px}
+.hlang button.on{background:#F2F6EE;color:var(--forest)}
+.hlang button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.hhero .btn{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(242,246,238,.08);color:#F2F6EE;border-color:rgba(242,246,238,.35)}
+.hbody{position:relative;margin-top:-40px;padding:0 12px 8px;display:grid;gap:14px}
+.hhero .hstats,.hhero .hwelcome{margin-top:16px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hstats div{background:rgba(242,246,238,.09);border:1px solid rgba(242,246,238,.16);border-radius:14px;padding:10px 8px;text-align:center}
+.hstats b{display:block;font-size:17px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:#FBF8EA}
+.hstats span{display:block;font-size:12px;color:rgba(242,246,238,.75);margin-top:2px;line-height:1.2}
+.hwelcome{text-align:center;color:rgba(242,246,238,.85);font-size:15px}
+.rcard,.ccard{background:#FBF8EA;color:var(--ink);border:0;border-radius:20px;width:100%;text-align:left;outline:1.5px dashed rgba(47,75,43,.32);outline-offset:-7px;box-shadow:0 6px 18px rgba(20,40,18,.13)}
+.rcard{display:flex;align-items:center;gap:12px;padding:16px 16px}
+.rcard canvas{width:64px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
+.rinfo{display:block;flex:1;min-width:0}
+.rk{display:block;font-size:13px;font-weight:700;color:#8A5F00}
+.rn{display:block;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard .prog{display:block;background:#E3E6D8}
+.rgo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--forest);color:#F2F6EE;display:grid;place-items:center;font-size:18px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ccard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;min-height:206px}
+.rcard:focus-visible,.ccard:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ccard .ci{width:60px;height:60px;border-radius:50%;background:var(--forest);color:#FBF8EA;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px #FBF8EA,0 0 0 5.5px rgba(47,75,43,.35)}
+.ccard .ci svg{width:30px;height:30px}
+.ccard .ct{display:block;font-size:19px;font-weight:700}
+.ccard .cd{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:3px}
+.ccard .cn{display:inline-block;font-size:13px;font-weight:650;color:var(--forest);background:#E8ECDD;border-radius:999px;padding:3px 10px;margin-top:10px}
+.hfoot{text-align:center;font-size:13px;color:var(--muted);padding:4px 16px 0}
+/* tutos vidéo */
+.tthumb{width:72px;height:54px;border-radius:8px;background:var(--forest);color:var(--forest-ink);flex:none;overflow:hidden;display:grid;place-items:center;position:relative;font-size:18px}
+.tthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:8px;padding:6px 12px 14px}
+.step{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.step.now{border:2px solid var(--amber);padding:9px;background:#FFFBEF}
+.step.done .txt{color:var(--muted)}
+.stog{display:flex;gap:12px;align-items:flex-start;text-align:left;flex:1;min-width:0;border-radius:10px;min-height:36px}
+.stog:focus-visible,.ts:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);background:#fff}
+.step.now .tick{border-color:var(--amber);color:var(--ink)}
+.step.done .tick{background:var(--forest);border-color:var(--forest);color:#fff}
+.txt{flex:1;min-width:0;padding-top:6px;line-height:1.4}
+.ts{flex:none;align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--forest);font-weight:650;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums}
+.mat{margin:8px 0 0;padding-left:20px;line-height:1.5}
+.ol{margin:8px 0 4px;padding-left:20px;line-height:1.6}
+.sheet a,.scroll .lbl a{color:var(--forest);font-weight:650}
+.sheet textarea.plain{font-family:inherit;font-size:15px;line-height:1.45;min-height:260px}
+#tplay{position:sticky;top:0;z-index:3}
+#tplay:not(:empty){padding:6px 0;background:var(--bg)}
+.player{margin:0 12px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--forest);padding:4px 6px 4px 12px}
+.pbar a{color:#F2F6EE;font-size:13px;font-weight:600}
+.pbar .btn{min-height:34px;background:transparent;color:#F2F6EE;border-color:rgba(242,246,238,.35)}
+.step{flex-wrap:wrap}
+.sside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.nbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;font-size:15px}
+.nbtn:focus-visible,.note:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sx{flex-basis:100%;margin-left:46px;display:grid;gap:6px;min-width:0}
+.ctr{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content;max-width:100%}
+.ctr .btn{width:40px;min-height:36px;padding:0;font-size:20px}
+.ctr span{font-weight:650;font-size:14px;font-variant-numeric:tabular-nums;padding:0 4px}
+.note{display:block;width:100%;text-align:left;background:var(--amber-soft);border:1px solid #F0D58A;border-radius:10px;padding:7px 10px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.part{display:flex;align-items:baseline;gap:8px;margin:12px 4px 0;font-size:16px;font-weight:700;color:var(--forest)}
+.part:first-child{margin-top:2px}
+.part span{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.part::after{content:'';flex:1;height:1px;background:var(--line);align-self:center}
+.vrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.segr{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.segr .btn{border:0;border-radius:0;background:transparent;min-height:38px}
+.segr .btn+.btn{border-left:1px solid var(--line)}
+.segr .btn.on{background:var(--forest);color:var(--forest-ink)}
+.segr .btn:disabled{opacity:.6}
+.spin{width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--forest);border-radius:50%;animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 /* écran de chargement */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#2E472A;transition:transform .6s cubic-bezier(.7,0,.3,1)}
 #splash .logo{position:relative;width:min(72vw,72vh,340px);aspect-ratio:1;animation:splashGrow .75s cubic-bezier(.25,.8,.25,1) .2s both}
@@ -140,6 +224,144 @@ function fmtHM(ms){const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' 
 let db=null, canSave=true, saveOK=true, saveT=null;
 let cur=null, view='home', zoom=16, pencil=false, mode='view', hinted=false, imp=null, ed=null, wl=null, toastT=null, rafT=0;
 
+/* ---------- langue de l'interface (indépendante de la langue des étapes des tutos) ----------
+   L'appli est écrite en français ; en anglais, chaque texte affiché passe par le dictionnaire EN
+   (texte exact) puis par EN_RX (textes avec des nombres ou des noms). Tout ce qui est dans .notr
+   (noms des projets, étapes des tutos, notes…) et les zones de texte ne sont jamais traduits. */
+const uiLang=()=>(db&&db.settings&&db.settings.ui)||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');
+const EN={
+"+1 maille":"+1 stitch","Abréviations":"Abbreviations","Ajouter":"Add","Ajouter la sélection":"Add selected","Annuler":"Cancel","Arrêter":"Stop",
+"Aucun tuto pour l'instant":"No tutorials yet","Aucune clé":"No key","Bienvenue ! Choisis par où commencer.":"Welcome! Pick where to start.",
+"Ce lien ne ressemble pas à une vidéo YouTube":"This link doesn't look like a YouTube video",
+"Ce texte contient ce tuto avec toutes ses versions et ta progression. Pour le restaurer : Sauvegarde, colle le texte, puis coche ce tuto.":"This text holds this tutorial with all its versions and your progress. To restore it: Backup, paste the text, then tick this tutorial.",
+"Ce texte ne contient que ce projet. Pour le restaurer : Sauvegarde, colle le texte, puis coche ce projet.":"This text holds only this project. To restore it: Backup, paste the text, then tick this project.",
+"Cette clé semble incomplète":"This key looks incomplete","Changer la clé":"Change the key","Choisir une image":"Choose an image","Choisis ce qu'il faut ajouter":"Choose what to add",
+"Choisis l'image du schéma : un JPG ou une capture de la grille.":"Choose the chart image: a JPG or a screenshot of the grid.",
+"Choisis une couleur, puis touche les cases à corriger.":"Pick a colour, then tap the squares to fix.",
+"Chrono mis en pause":"Timer paused","Chrono arrêté : 45 min sans activité":"Timer stopped: 45 min without activity",
+"Clé Gemini":"Gemini key","Clé enregistrée":"Key saved","Clé enregistrée ✓":"Key saved ✓","Clé supprimée":"Key deleted",
+"Colle le lien d'une vidéo YouTube de crochet : l'appli la regarde et écrit les étapes, avec le moment de la vidéo pour chacune.":"Paste the link to a crochet video on YouTube: the app watches it and writes the steps, with the time in the video for each one.",
+"Colonnes":"Columns",
+"Comment écrire les étapes des nouveaux tutos. Gemini les écrit directement ainsi : c'est le plus rapide. Tu peux toujours changer ensuite sur un tuto.":"How to write the steps of new tutorials. Gemini writes them this way right away, which is fastest. You can still switch later on a tutorial.",
+"Copie la clé et colle-la ici":"Copy the key and paste it here","Copier le texte":"Copy the text","Copier les étapes (texte à lire)":"Copy the steps (readable text)",
+"Corriger le schéma":"Fix the chart","Corriger le titre et les étapes":"Fix the title and steps","Corriger le tuto":"Fix the tutorial","Corriger les couleurs du schéma":"Fix the chart colours",
+"Couleurs":"Colours","Créer le projet":"Create the project","Dernière étape faite !":"Last step done!","Dernier rang terminé !":"Last row done!",
+"Dernière maille du rang : tourne l'ouvrage.":"Last stitch of the row: turn your work.","Fin du rang : tourne l'ouvrage.":"End of row: turn your work.",
+"Décocher toutes les étapes ? Tu pourras annuler.":"Untick all the steps? You can undo it.","Détail technique":"Technical details",
+"Elle reste sur cet appareil et sert seulement à parler à Gemini. Elle n'est jamais mise dans la sauvegarde.":"It stays on this device and is only used to talk to Gemini. It is never put in the backup.",
+"Enregistrer":"Save",
+"Entoure le schéma avec le doigt, d'un bord de la grille à l'autre. Si l'image ne contient que la grille, garde tout.":"Circle the chart with your finger, from one edge of the grid to the other. If the image only contains the grid, keep it all.",
+"Entoure d'abord le schéma":"Circle the chart first","Exemple de démonstration, sans vidéo.":"Demo example, without a video.","Fermer":"Close",
+"Garde l'appli ouverte":"Keep the app open","Garder l'écran allumé":"Keep the screen on","Garder toute l'image":"Keep the whole image",
+"Gemini gratuit permet un nombre limité d'analyses par jour. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain matin, le compteur repart vers 9 h.":"Free Gemini allows a limited number of analyses per day. If you hit the limit, nothing is lost: try again later, the counter resets every day at midnight Pacific time.",
+"Gemini regarde la vidéo…":"Gemini is watching the video…","Gemini réécrit les étapes…":"Gemini is rewriting the steps…",
+"Glisse le doigt pour cocher plusieurs cases (la grille ne défile plus).":"Drag your finger to tick several squares (the grid no longer scrolls).",
+"Glisser pour peindre":"Drag to paint","Grille introuvable. Renseigne les colonnes et les rangs à la main.":"Grid not found. Enter the columns and rows by hand.",
+"Image illisible":"Can't read this image","La clé Gemini n'est pas acceptée. Vérifie-la.":"The Gemini key isn't accepted. Check it.",
+"La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.":"Automatic saving isn't available here. Use \"Backup\" to copy your projects.",
+"Laisse vide pour une détection automatique.":"Leave empty for automatic detection.","Lien de la vidéo YouTube":"YouTube video link",
+"Limite gratuite de Gemini atteinte pour le moment. Réessaie un peu plus tard (le compteur du jour repart à 9 h, heure de Paris).":"Free Gemini limit reached for now. Try again later (the daily counter resets at midnight Pacific time).",
+"Lire le schéma":"Read the chart","Lire le texte":"Read the text","Mailles faites":"Stitches done","Masquer":"Hide","Masquer la vidéo":"Hide video",
+"Nom du projet":"Project name","Nouveau projet":"New project","Nouveau tuto":"New tutorial","Ouvre":"Open","Ouvrir sur YouTube":"Open on YouTube","Phrases":"Sentences",
+"Pour regarder les vidéos, l'appli utilise Gemini, l'IA de Google. Il faut une clé personnelle, gratuite :":"To watch the videos, the app uses Gemini, Google's AI. You need a personal key, free of charge:",
+"Quitter":"Leave","Rang fait":"Row done","Rangs":"Rows","Rangs terminés":"Rows done","Remettre la progression à zéro":"Reset progress",
+"Remettre toutes les croix à zéro ? Le chrono est conservé.":"Clear all the crosses? The timer is kept.","Remettre à zéro":"Reset","Reprendre":"Continue",
+"Restaurer : colle ici un texte de sauvegarde (un projet, un tuto ou tout)":"Restore: paste a backup text here (one project, one tutorial or everything)",
+"Rien à annuler":"Nothing to undo","Rien de coché":"Nothing ticked","Réglages":"Settings","Réglages des tutos":"Tutorial settings","Régler à la main (colonnes et rangs)":"Set by hand (columns and rows)",
+"Sauvegarde":"Backup","Sauvegarder ce projet (texte)":"Back up this project (text)","Sauvegarder ce tuto (texte)":"Back up this tutorial (text)",
+"Sauvegarder ou restaurer mes projets et tutos":"Back up or restore my projects and tutorials","Sens de lecture du rang 1 (celui du bas)":"Reading direction of row 1 (the bottom one)",
+"Si tu modifies les étapes, les autres versions (langue, abréviations) seront refaites à partir de celle-ci.":"If you change the steps, the other versions (language, abbreviations) will be redone from this one.",
+"Les étapes en texte":"Steps as text","Suivi":"Stats","Suivre un schéma en grille, rang par rang":"Follow a grid chart, row by row",
+"Supprimer":"Delete","Supprimer ce projet":"Delete this project","Supprimer ce tuto":"Delete this tutorial","Supprimer la note":"Delete the note","Supprimer la clé":"Delete the key","Supprimer le projet":"Delete the project",
+"Séances":"Sessions","Série faite":"Block done","Ta clé":"Your key","Tapisserie":"Tapestry","Tapisseries":"Tapestries","Temps moyen par rang":"Average time per row","Temps total":"Total time",
+"Tes projets restent sur cet appareil.":"Your projects stay on this device.","Texte de sauvegarde illisible":"Can't read this backup text","Texte copié":"Text copied","Sélectionné : copie-le à la main":"Selected: copy it by hand",
+"Titre":"Title","Ton carnet de crochet":"Your crochet notebook","Touche « Create API key » (créer une clé)":"Tap \"Create API key\"",
+"Toucher une case pour la cocher ou la décocher.":"Tap a square to tick or untick it.",
+"Tous tes projets et tutos : copie ce texte et garde-le (notes, mail à toi-même).":"All your projects and tutorials: copy this text and keep it (notes, an email to yourself).",
+"Tout décocher":"Untick all","Toutes les étapes sont faites":"All steps are done",
+"Tu pourras changer ensuite sur le tuto. Seules les vidéos publiques marchent ; l'analyse prend en général 1 à 3 minutes.":"You can change this later on the tutorial. Only public videos work; the analysis usually takes 1 to 3 minutes.",
+"Tuto supprimé":"Tutorial deleted","Tuto corrigé":"Tutorial updated","Projet supprimé":"Project deleted","Progression remise à zéro":"Progress reset","Tuto terminé !":"Tutorial finished!",
+"Tuto vidéo":"Video tutorial","Tutos vidéo":"Video tutorials","Un lien YouTube devient des étapes à cocher":"A YouTube link becomes steps to tick",
+"Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).":"One step per line. A line \"# Name\" starts a part (e.g. # Head). The video time at the start of a step is optional (e.g. 2:35).",
+"Vers la droite":"To the right","Vers la gauche":"To the left","Voir":"View","Voir : rien ne se coche, tu peux faire glisser la grille.":"View: nothing gets ticked, you can drag the grid.",
+"Voir un exemple":"See an example","Vérifie le schéma":"Check the chart","avec ton compte Google":"with your Google account","déjà présent : sera remplacé par cette version":"already here: will be replaced by this version",
+"nouveau projet":"new project","nouveau tuto":"new tutorial",
+"À coller dans tes notes ou à envoyer. Ce texte ne se restaure pas dans l'appli : pour ça, utilise « Sauvegarder ce tuto ».":"To paste in your notes or send. This text can't be restored in the app: for that, use \"Back up this tutorial\".",
+"Écrire les étapes":"Write the steps","Écrire les étapes en":"Write the steps in","Étape faite":"Step done","Étapes prêtes : vérifie-les en suivant la vidéo":"Steps ready: check them as you follow the video",
+"Étapes écrites par une IA d'après":"Steps written by AI from","la vidéo YouTube":"the YouTube video",
+". Elles peuvent contenir des erreurs : garde la vidéo à côté, et corrige-les avec ⋯ si besoin.":". They may contain mistakes: keep the video handy, and fix them with ⋯ if needed.",
+"▶ Vidéo":"▶ Video","✕ glisser":"✕ drag","✕ toucher":"✕ tap","Terminé":"Done","Élément ajouté":"Item added","Conversion impossible":"Couldn't convert",
+"Attention : ce n'est peut-être pas un tuto de crochet":"Careful: this may not be a crochet tutorial","Il faut au moins une étape":"You need at least one step",
+"Mode Voir : rien ne se coche. Choisis « ✕ toucher » pour cocher une maille.":"View mode: nothing gets ticked. Choose \"✕ tap\" to tick a stitch.",
+"Impossible de joindre Gemini. Vérifie ta connexion internet. (Dans l'aperçu de Claude, c'est normal : cette page n'a pas le droit d'aller sur internet. Utilise le fichier de test.)":"Can't reach Gemini. Check your internet connection. (In Claude's preview this is normal: this page isn't allowed online. Use the test file.)",
+"Gemini n'a pas pu faire cette demande. Pour une vidéo, vérifie qu'elle est publique, puis réessaie.":"Gemini couldn't do this. For a video, check that it's public, then try again.",
+"Gemini n'a pas rendu le bon nombre d'étapes. Réessaie.":"Gemini didn't return the right number of steps. Try again.",
+"Gemini n'a trouvé aucune étape dans cette vidéo.":"Gemini found no steps in this video.","Réponse de Gemini illisible. Réessaie.":"Can't read Gemini's answer. Try again.","Analyse impossible.":"Analysis failed.",
+"Modifier":"Edit","Par exemple : j'ai pris un crochet 3,5 à la place":"For example: I used a 3.5 mm hook instead",
+"Aucun projet. Ajoute une image de schéma pour commencer.":"No projects yet. Add a chart image to start.",
+"de crochet":"of crochet","rangs et étapes faits":"rows and steps done","ouvrage fini":"project finished","ouvrages finis":"projects finished",
+"Lettre":"Letter","Nom (ex. blanc)":"Name (e.g. white)","Actions du tuto":"Tutorial actions","Agrandir la grille":"Zoom in","Ajouter une note":"Add a note","Modifier la note":"Edit the note",
+"Ce que fait le doigt sur la grille":"What your finger does on the grid","Colle ta clé ici":"Paste your key here","Démarrer le chrono":"Start the timer","Mettre le chrono en pause":"Pause the timer",
+"Façon d'écrire les étapes":"How to write the steps","Langue des étapes":"Steps language","Rechercher un projet":"Search projects","Retour":"Back","Retour aux projets":"Back to projects",
+"Retour aux tutos":"Back to tutorials","Retour à l'accueil":"Back to home","Revenir à ma maille":"Back to my stitch","Réduire la grille":"Zoom out","Réglages du projet":"Project settings",
+"Tout voir":"See all","Un tour de moins":"One round less","Un tour de plus":"One round more","Vidéo du tuto":"Tutorial video","Voir ce moment de la vidéo":"See this moment in the video"
+};
+const pl=(n,a,b)=>n+' '+(+n===1?a:b);
+const EN_RX=[
+[/^(\d+) faites? · (\d+) restantes?$/,'$1 done · $2 left'],
+[/^(\d+) projets?$/,(m,n)=>pl(n,'project','projects')],
+[/^(\d+) tutos?$/,(m,n)=>pl(n,'tutorial','tutorials')],
+[/^(\d+) sur (\d+)$/,'$1 of $2'],
+[/^Actions pour (.+)$/,'Actions for $1'],
+[/^Couleur (.+)$/,'Colour $1'],
+[/^Grille lue : (\d+) colonnes × (\d+) rangs$/,'Grid read: $1 columns × $2 rows'],
+[/^Maille (\d+) sur (\d+)\. /,'Stitch $1 of $2. '],
+[/Fin du rang : tourne l'ouvrage\.$/,'End of row: turn your work.'],
+[/Ensuite (\d+) en (.+)\.$/,'Then $1 in $2.'],
+[/^Matériel \((\d+)\)$/,'Materials ($1)'],
+[/^Note pour l'étape (\d+)$/,'Note for step $1'],
+[/^Rang (\d+) terminé\. Tourne l'ouvrage : rang (\d+)\.$/,'Row $1 done. Turn your work: row $2.'],
+[/\bRang (\d+) sur (\d+)/,'Row $1 of $2'],
+[/, vers la droite$/,', to the right'],[/, vers la gauche$/,', to the left'],
+[/^Reste en (.+)$/,'Left in $1'],
+[/^Sauvegarder « (.+) »$/,'Back up "$1"'],
+[/^Supprimer « (.+) » \? Cette action est définitive\.$/,'Delete "$1"? This cannot be undone.'],
+[/^(Tour|Rang) (\d+) · (\d+)\/(\d+) faits$/,(m,w,a,c,n)=>(w==='Rang'?'Row ':'Round ')+a+' · '+c+'/'+n+' done'],
+[/^(Tours|Rangs) (\d+) à (\d+) terminés$/,(m,w,a,b)=>(w==='Rangs'?'Rows ':'Rounds ')+a+' to '+b+' done'],
+[/^· étape (\d+) sur (\d+)$/,'· step $1 of $2'],
+[/^Étape (\d+) sur (\d+)/,'Step $1 of $2'],
+[/^Terminé\b/,'Done'],
+[/^(mailles?) en (.+)$/,(m,w,x)=>(w==='maille'?'stitch':'stitches')+' in '+x],
+[/^(\d+) s · garde l'appli ouverte$/,'$1 s · keep the app open'],
+[/^Les (\d+) mailles sont faites\.$/,'All $1 stitches are done.'],
+[/^Dernière maille de la série : change pour (.+) sur sa dernière boucle\.$/,'Last stitch of the block: switch to $1 on its last loop.'],
+[/^Aucun projet ne correspond à « (.+) »\.$/,'No project matches "$1".'],
+[/^Tuto : (.+)$/,'Tutorial: $1'],
+[/^(\d+) éléments ajoutés$/,'$1 items added'],
+[/^Gemini n'a rien renvoyé(?: \((.+)\))?\. Réessaie\.$/,(m,r)=>'Gemini returned nothing'+(r?' ('+r+')':'')+'. Try again.'],
+[/^de (.+)\. Elles peuvent contenir des erreurs : garde la vidéo à côté, et corrige-les avec ⋯ si besoin\.$/,'by $1. They may contain mistakes: keep the video handy, and fix them with ⋯ if needed.']
+];
+function trS(s){
+  const k=s.trim();if(!k||!/[A-Za-zÀ-ÿ]/.test(k))return s;
+  if(Object.prototype.hasOwnProperty.call(EN,k))return s.replace(k,EN[k]);
+  let o=k;for(const [r,v] of EN_RX)o=o.replace(r,v);return o===k?s:s.replace(k,o);
+}
+const NOTR='.notr,textarea,script,style';
+const skipEl=e=>!e||!!e.closest(NOTR);
+function trTxt(n){if(skipEl(n.parentElement))return;const v=trS(n.data);if(v!==n.data)n.data=v}
+function trAttrs(e){if(skipEl(e))return;const de=e.getAttribute('data-en');if(de&&e.textContent!==de)e.textContent=de;for(const a of ['aria-label','placeholder','title']){const v=e.getAttribute(a);if(v){const w=trS(v);if(w!==v)e.setAttribute(a,w)}}}
+const TWF={acceptNode:n=>n.nodeType===1&&n.matches(NOTR)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function trTree(r){
+  if(r.nodeType===3){trTxt(r);return}
+  if(r.nodeType!==1||skipEl(r))return;
+  trAttrs(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,TWF);let n;
+  while((n=w.nextNode()))n.nodeType===3?trTxt(n):trAttrs(n);
+}
+new MutationObserver(ms=>{
+  if(uiLang()!=='en')return;
+  for(const m of ms){if(m.type==='characterData')trTxt(m.target);else if(m.type==='attributes')trAttrs(m.target);else m.addedNodes.forEach(trTree)}
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','title','data-en']});
+
 /* ---------- stockage ---------- */
 const Store={
   async read(){
@@ -168,7 +390,7 @@ async function flush(){
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')flush();
-  else{checkIdle();if(view==='work'&&db&&db.settings.wake)wake(true)}
+  else{checkIdle();if((view==='work'||view==='tuto')&&db&&db.settings.wake)wake(true)}
 });
 window.addEventListener('pagehide',flush);
 
@@ -187,8 +409,9 @@ function makeProject(o){
 }
 function seedProject(){
   const g=Uint8Array.from(SEED.join(''),ch=>+ch);
-  return makeProject({name:'Sac papillon',cols:80,rows:SEED.length,g,
-    palette:[{hex:'#F4F4F1',label:'A',name:'blanc'},{hex:'#2F4B2B',label:'B',name:'vert foncé'}]});
+  const en=uiLang()==='en';
+  return makeProject({name:en?'Butterfly bag':'Sac papillon',cols:80,rows:SEED.length,g,
+    palette:[{hex:'#F4F4F1',label:'A',name:en?'white':'blanc'},{hex:'#2F4B2B',label:'B',name:en?'dark green':'vert foncé'}]});
 }
 const dirOf=(p,k)=>((k%2===1)===(p.startDir==='ltr'))?'ltr':'rtl';
 function rowCells(p,k){
@@ -232,17 +455,17 @@ function timerStop(p,at){
 }
 function checkIdle(){
   if(!db)return;
-  db.projects.forEach(p=>{const t=p.time;if(t.startedAt&&Date.now()-(t.last||t.startedAt)>IDLE_MS){timerStop(p,t.last||t.startedAt);if(p===cur){toast('Chrono arrêté : 45 min sans activité');updateTimerUI()}}});
+  db.projects.concat(db.tutos||[]).forEach(p=>{const t=p.time;if(t.startedAt&&Date.now()-(t.last||t.startedAt)>IDLE_MS){timerStop(p,t.last||t.startedAt);if(p===act0()){toast('Chrono arrêté : 45 min sans activité');updateTimerUI()}}});
 }
 function updateTimerUI(){
-  if(view!=='work'||!cur)return;
-  const on=!!cur.time.startedAt,t=$('#wTimer');if(!t)return;
+  const it=act0();if(!it)return;
+  const on=!!it.time.startedAt,t=$('#wTimer');if(!t)return;
   t.classList.toggle('on',on);$('#wPP').textContent=on?'❚❚':'▶';
   $('#wPP').setAttribute('aria-label',on?'Mettre le chrono en pause':'Démarrer le chrono');
-  $('#wTime').textContent=fmtTime(timeTotal(cur));
+  $('#wTime').textContent=fmtTime(timeTotal(it));
 }
-setInterval(()=>{if(view==='work'&&cur){checkIdle();updateTimerUI()}},1000);
-document.addEventListener('pointerdown',()=>{if(cur)cur.time.last=Date.now()},true);
+setInterval(()=>{if(act0()){checkIdle();updateTimerUI()}},1000);
+document.addEventListener('pointerdown',()=>{const it=act0();if(it)it.time.last=Date.now()},true);
 
 async function wake(on){
   try{
@@ -356,21 +579,21 @@ function exportCopy(p){return Object.assign({},p,{hist:[],time:Object.assign({},
 const validProject=p=>p&&typeof p.grid==='string'&&typeof p.done==='string'&&p.cols>0&&p.rows>0&&Array.isArray(p.palette)&&p.grid.length===p.cols*p.rows&&p.done.length===p.grid.length;
 
 /* ---------- accueil ---------- */
-function leaveProject(){if(cur&&cur.time.startedAt){timerStop(cur);toast('Chrono mis en pause')}flush()}
+function leaveProject(){const it=act0();if(it&&it.time.startedAt){timerStop(it);toast('Chrono mis en pause')}flush()}
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function renderProjectList(q){
   const box=$('#plist');if(!box)return;
   const nq=norm(q||''),list=nq?db.projects.filter(p=>norm(p.name).includes(nq)):db.projects;
   box.innerHTML=list.map(p=>{
     const s=stats(p),k=currentRow(p),pc=Math.round(s.d/s.n*100);
-    return `<div class="pcard"><button class="popen" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button><button class="btn icon" data-act="pmenu" data-id="${p.id}" aria-label="Actions pour ${esc(p.name)}">⋯</button></div>`;
+    return `<div class="pcard"><button class="popen" data-act="open" data-id="${p.id}"><canvas data-th="${p.id}"></canvas><div style="min-width:0;flex:1"><div class="pname notr">${esc(p.name)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k?'Rang '+k+' sur '+p.rows:'Terminé'} · ${pc} % · ${fmtHM(timeTotal(p))}</div></div></button><button class="btn icon" data-act="pmenu" data-id="${p.id}" aria-label="Actions pour ${esc(p.name)}">⋯</button></div>`;
   }).join('')||(nq?`<p class="lbl" style="padding:16px">Aucun projet ne correspond à « ${esc(q.trim())} ».</p>`:'<p class="lbl" style="padding:16px">Aucun projet. Ajoute une image de schéma pour commencer.</p>');
   list.forEach(p=>{const cv=box.querySelector(`canvas[data-th="${p.id}"]`);if(cv)drawGrid(cv,p,{s:2,bare:true,dpr:1,mode:'work'})});
 }
 function mountHome(){
-  view='home';cur=null;wake(false);
+  view='home';cur=null;curT=null;wake(false);
   app.innerHTML=`
-  <div class="top"><h1>Mes projets</h1><button class="btn" data-act="backup">Sauvegarde</button></div>
+  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Tapisseries</h1><button class="btn" data-act="backup">Sauvegarde</button></div>
   <div class="warn" id="noSave" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
   <div class="search"><input id="pq" class="input" type="search" placeholder="Rechercher un projet" aria-label="Rechercher un projet" autocomplete="off" enterkeyhint="search"></div>
   <div class="list" id="plist"></div>
@@ -379,7 +602,7 @@ function mountHome(){
   renderProjectList('');
 }
 function openProjectMenuHome(p){
-  openSheet(`<h2>${esc(p.name)}</h2><div class="stack">
+  openSheet(`<h2 class="notr">${esc(p.name)}</h2><div class="stack">
     <button class="btn" data-pm="bk">Sauvegarder ce projet (texte)</button>
     <button class="btn danger" data-pm="del">Supprimer ce projet</button>
     <button class="btn primary" data-pm="close">Fermer</button></div>`,root=>{
@@ -407,12 +630,12 @@ function openProjectBackup(p){
 }
 
 /* ---------- écran de travail ---------- */
-function openProject(p){cur=p;view='work';mountWork();wake(!!db.settings.wake)}
+function openProject(p){cur=p;p.used=Date.now();scheduleSave();view='work';mountWork();wake(!!db.settings.wake)}
 function mountWork(){
   app.innerHTML=`
   <div class="top">
     <button class="btn icon" data-act="home" aria-label="Retour aux projets">←</button>
-    <h1 id="wTitle"></h1>
+    <h1 id="wTitle" class="notr"></h1>
     <div class="timer" id="wTimer"><button class="pp" id="wPP" data-act="timer"></button><span id="wTime">0:00:00</span></div>
     <button class="btn icon" data-act="menu" aria-label="Réglages du projet">⋯</button>
   </div>
@@ -424,7 +647,7 @@ function mountWork(){
   </div>
   <div class="gbox"><div id="gwrap"><canvas id="cv"></canvas></div>${fabHTML(true)}</div>
   <div class="bar">
-    <button class="btn" data-act="undo">Annuler</button>
+    <button class="btn" data-act="undo" data-en="Undo">Annuler</button>
     <button class="btn" data-act="one">+1 maille</button>
     <button class="btn primary" data-act="series">Série faite</button>
     <button class="btn" data-act="row">Rang fait</button>
@@ -525,7 +748,7 @@ function openProjectMenu(){
     <button class="btn primary" data-m="close">Fermer</button>
    </div>`,root=>{
     closeHook=()=>updateWork();
-    root.querySelector('#mName').oninput=e=>{p.name=e.target.value||'Sans nom';scheduleSave()};
+    root.querySelector('#mName').oninput=e=>{p.name=e.target.value||(uiLang()==='en'?'Untitled':'Sans nom');scheduleSave()};
     root.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{
       p.startDir=b.dataset.dir;scheduleSave();
       root.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('on',x===b));
@@ -557,12 +780,12 @@ function openProjectMenu(){
 
 /* ---------- sauvegarde manuelle ---------- */
 function openBackup(){
-  const txt=serialize({v:1,projects:db.projects.map(exportCopy),settings:db.settings});
+  const txt=serialize({v:1,projects:db.projects.map(exportCopy),tutos:db.tutos.map(t=>Object.assign({},t,{hist:[],time:Object.assign({},t.time,{startedAt:null})})),settings:Object.assign({},db.settings,{gemKey:undefined,gemModel:undefined,gemModelFast:undefined})});
   openSheet(`<h2>Sauvegarde</h2>
-   <span class="lbl">Tous tes projets : copie ce texte et garde-le (notes, mail à toi-même).</span>
+   <span class="lbl">Tous tes projets et tutos : copie ce texte et garde-le (notes, mail à toi-même).</span>
    <textarea id="bkOut" readonly>${esc(txt)}</textarea>
    <button class="btn" style="width:100%;margin-top:8px" data-b="copy">Copier le texte</button>
-   <span class="lbl">Restaurer : colle ici un texte de sauvegarde (un projet ou tous)</span>
+   <span class="lbl">Restaurer : colle ici un texte de sauvegarde (un projet, un tuto ou tout)</span>
    <textarea id="bkIn" placeholder="Colle ici le texte de sauvegarde"></textarea>
    <div id="bkPick"></div>
    <div class="two"><button class="btn" data-b="close">Fermer</button><button class="btn primary" data-b="read">Lire le texte</button></div>`,root=>{
@@ -570,21 +793,30 @@ function openBackup(){
     root.querySelector('[data-b=copy]').onclick=copyFrom(root,'#bkOut');
     root.querySelector('[data-b=read]').onclick=()=>{
       let list=[];
-      try{const o=JSON.parse(root.querySelector('#bkIn').value);list=(Array.isArray(o.projects)?o.projects:[o]).filter(validProject)}catch(e){}
+      try{
+        const o=JSON.parse(root.querySelector('#bkIn').value);
+        const ps=(Array.isArray(o.projects)?o.projects:(Array.isArray(o.tutos)?[]:[o])).filter(validProject).map(x=>({k:'p',o:x}));
+        const ts=(Array.isArray(o.tutos)?o.tutos:[]).filter(validTuto).map(x=>({k:'t',o:x}));
+        list=ps.concat(ts);
+      }catch(e){}
       if(!list.length){toast('Texte de sauvegarde illisible');return}
       const box=root.querySelector('#bkPick');
-      box.innerHTML=`<span class="lbl">Choisis les projets à ajouter</span>`+list.map((p,i)=>{
-        const ex=db.projects.find(x=>x.id===p.id);
-        return `<label class="check" style="margin-top:8px"><input type="checkbox" data-k="${i}" ${ex?'':'checked'}><span>${esc(p.name||'Sans nom')}<br><span class="lbl" style="display:inline;margin:0">${ex?'déjà présent : sera remplacé par cette version':'nouveau projet'}</span></span></label>`;
+      box.innerHTML=`<span class="lbl">Choisis ce qu'il faut ajouter</span>`+list.map((it,i)=>{
+        const p=it.o,ex=(it.k==='p'?db.projects:db.tutos).find(x=>x.id===p.id);
+        const nm=it.k==='p'?(p.name||'Sans nom'):('Tuto : '+tutoName(p));
+        return `<label class="check" style="margin-top:8px"><input type="checkbox" data-k="${i}" ${ex?'':'checked'}><span>${esc(nm)}<br><span class="lbl" style="display:inline;margin:0">${ex?'déjà présent : sera remplacé par cette version':(it.k==='p'?'nouveau projet':'nouveau tuto')}</span></span></label>`;
       }).join('')+`<button class="btn primary" style="width:100%;margin-top:12px" data-b="add">Ajouter la sélection</button>`;
       box.querySelector('[data-b=add]').onclick=()=>{
         const sel=[...box.querySelectorAll('input[data-k]')].filter(c=>c.checked).map(c=>list[+c.dataset.k]);
-        if(!sel.length){toast('Aucun projet coché');return}
-        sel.forEach(p=>{
-          p.id=p.id||uid();const idx=db.projects.findIndex(x=>x.id===p.id);
-          if(idx>=0)db.projects[idx]=hydrate(p);else db.projects.push(hydrate(p));
+        if(!sel.length){toast('Rien de coché');return}
+        sel.forEach(it=>{
+          const p=it.o,arr=it.k==='p'?db.projects:db.tutos,h=it.k==='p'?hydrate:hydrateT;
+          p.id=p.id||uid();const idx=arr.findIndex(x=>x.id===p.id);
+          if(idx>=0)arr[idx]=h(p);else arr.push(h(p));
         });
-        scheduleSave();closeSheet();mountHome();toast(sel.length>1?sel.length+' projets ajoutés':'Projet ajouté');
+        scheduleSave();closeSheet();
+        if(view==='tutos')mountTutos();else if(view==='choice')mountChoice();else mountHome();
+        toast(sel.length>1?sel.length+' éléments ajoutés':'Élément ajouté');
       };
       box.scrollIntoView({block:'nearest'});
     };
@@ -724,7 +956,7 @@ function impRead(){
   const g=Uint8Array.from(lab,v=>remap[v]);
   const palette=order.map((o,n)=>({hex:'#'+hx(cent[o][0])+hx(cent[o][1])+hx(cent[o][2]),label:LETTERS[n],name:''}));
   openEditor({title:'Vérifie le schéma',cols:a.cols,rows:a.rows,g,palette,saveLabel:'Créer le projet',askName:true,
-    onSave:(g2,name)=>{const p=makeProject({name:name||'Nouveau projet',cols:a.cols,rows:a.rows,g:g2,palette});db.projects.unshift(p);scheduleSave();openProject(p)}});
+    onSave:(g2,name)=>{const p=makeProject({name:name||(uiLang()==='en'?'New project':'Nouveau projet'),cols:a.cols,rows:a.rows,g:g2,palette});db.projects.unshift(p);scheduleSave();openProject(p)}});
   toast(`Grille lue : ${a.cols} colonnes × ${a.rows} rangs`);
 }
 
@@ -737,7 +969,7 @@ function mountEditor(){
     <div class="chips" id="edPal"></div>
     ${ed.askName?'<input id="edName" class="input" placeholder="Nom du projet" style="margin-top:6px">':''}</div>
   <div class="tools">
-    <button class="btn sm" data-act="edUndo">Annuler</button>
+    <button class="btn sm" data-act="edUndo" data-en="Undo">Annuler</button>
     <button class="btn sm" id="wPen" data-act="pen">Glisser pour peindre</button>
   </div>
   <div class="gbox"><div id="gwrap"><canvas id="cv"></canvas></div>${fabHTML(false)}</div>
@@ -755,12 +987,499 @@ function redrawEditor(){
 }
 
 /* ---------- actions ---------- */
+/* ---------- accueil : choix entre les deux parties ---------- */
+const IC2={
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><path d="M9.5 9.5h5v5h-5z" fill="currentColor" stroke="none"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>'
+};
+const plural=(n,w)=>n+' '+w+(n>1?'s':'');
+const act0=()=>view==='work'?cur:view==='tuto'?curT:null;
+function lastUsed(){
+  let b=null;
+  db.projects.forEach(p=>{if(p.used&&(!b||p.used>b.o.used))b={k:'p',o:p}});
+  db.tutos.forEach(t=>{if(t.used&&(!b||t.used>b.o.used))b={k:'t',o:t}});
+  return b;
+}
+function mountChoice(){
+  view='choice';cur=null;curT=null;wake(false);
+  const r=lastUsed();let rc='';
+  if(r){
+    let name,det,pc;
+    if(r.k==='p'){const st=stats(r.o),k=currentRow(r.o);name=r.o.name;pc=Math.round(st.d/st.n*100);det=k?'Rang '+k+' sur '+r.o.rows:'Terminé'}
+    else{const k=tNow(r.o);name=TV(r.o).title;pc=tPct(r.o);det=k===null?'Terminé':'Étape '+(k+1)+' sur '+r.o.steps.length}
+    rc=`<button class="rcard" data-act="resume" data-k="${r.k}" data-id="${r.o.id}">${r.k==='p'?'<canvas id="rcv"></canvas>':`<span class="tthumb" aria-hidden="true">▶${r.o.vid?`<img data-yt="${r.o.vid}" alt="">`:''}</span>`}<span class="rinfo"><span class="rk">Reprendre</span><span class="rn notr">${esc(name)}</span><span class="prog"><i style="width:${pc}%"></i></span><span class="lbl">${det} · ${pc} % · ${fmtHM(timeTotal(r.o))}</span></span><span class="rgo" aria-hidden="true">→</span></button>`;
+  }
+  // petit bilan : temps passé, rangs et étapes faits, ouvrages finis
+  const all=db.projects.concat(db.tutos),tot=all.reduce((a,x)=>a+timeTotal(x),0);
+  const nDone=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0)+db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0);
+  const nFin=db.projects.filter(p=>currentRow(p)===null).length+db.tutos.filter(t=>tNow(t)===null).length;
+  const hs=(tot>=60000||nDone)?`<div class="hstats"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></div>`:'<p class="hwelcome">Bienvenue ! Choisis par où commencer.</p>';
+  app.innerHTML=`
+  <div class="home"><div class="hwrap">
+    <header class="hhero"><div class="hlang notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button data-act="uilang" data-l="${l}" class="${uiLang()===l?'on':''}" aria-pressed="${uiLang()===l}">${l.toUpperCase()}</button>`).join('')}</div><h1 class="sr">MyStitches</h1><img src="logo.webp" alt=""><p>Ton carnet de crochet</p>${hs}<button class="btn sm" data-act="backup">Sauvegarde</button></header>
+    <div class="hbody">
+      <div class="warn" id="noSave" style="margin:0" ${saveOK?'hidden':''}>La sauvegarde automatique n'est pas disponible ici. Utilise « Sauvegarde » pour copier tes projets.</div>
+      ${rc}
+      <div class="cgrid">
+        <button class="ccard" data-act="goTap"><span class="ci">${IC2.grid}</span><span><span class="ct">Tapisserie</span><span class="cd">Suivre un schéma en grille, rang par rang</span><span class="cn">${plural(db.projects.length,'projet')}</span></span></button>
+        <button class="ccard" data-act="goTuto"><span class="ci">${IC2.play}</span><span><span class="ct">Tuto vidéo</span><span class="cd">Un lien YouTube devient des étapes à cocher</span><span class="cn">${plural(db.tutos.length,'tuto')}</span></span></button>
+      </div>
+    </div>
+    <p class="hfoot">Tes projets restent sur cet appareil.</p>
+  </div></div>`;
+  if(r&&r.k==='p'){const cv=$('#rcv');if(cv)drawGrid(cv,r.o,{s:2,bare:true,dpr:1,mode:'work'})}
+  loadThumbs(app);
+}
+function loadThumbs(root){root.querySelectorAll('img[data-yt]').forEach(im=>{im.addEventListener('error',()=>im.remove());im.src='https://i.ytimg.com/vi/'+im.dataset.yt+'/mqdefault.jpg'})}
+
+/* ---------- tutos vidéo ---------- */
+/* Un tuto garde ses étapes cochées (steps) une seule fois, et le texte en plusieurs versions (v) :
+   fr-full, fr-abbr, en-full, en-abbr. Les versions manquantes sont demandées à Gemini au besoin. */
+const GEM_MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash','gemini-2.5-flash'];
+let curT=null,tAbort=null,tConv=null;
+function ytId(u){
+  u=String(u||'').trim();
+  const m=u.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:null);
+}
+const ytUrl=(id,sec)=>'https://www.youtube.com/watch?v='+id+(sec?'&t='+Math.floor(sec)+'s':'');
+function parseTs(v){const p=String(v==null?'':v).trim().split(':');if(!p[0]||p.length>3||p.some(x=>!/^\d+$/.test(x)))return null;return p.reduce((a,b)=>a*60+(+b),0)}
+function fmtTs(v){if(v==null)return '';const h=Math.floor(v/3600),m=Math.floor(v%3600/60),c=Math.floor(v%60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')}
+const tNow=t=>{const i=t.steps.findIndex(x=>!x.d);return i<0?null:i};
+const tPct=t=>t.steps.length?Math.round(t.steps.filter(x=>x.d).length/t.steps.length*100):0;
+const TV=t=>t.v[t.mode];
+const defVar=()=>db.settings.tVar||(uiLang()==='en'?'en-full':'fr-full');
+const VKEYS=['fr-full','fr-abbr','en-full','en-abbr'];
+// anciens tutos : « Carapace - Tour 1 : … » → partie « Carapace » + texte « Tour 1 : … »
+function splitParts(texts){
+  const cand=texts.map(x=>{
+    const m=x.match(/^\s*([^:\-–—]{2,28}?)\s+[-–—:]\s+(.+)$/);if(!m)return null;
+    const p=m[1].trim();if(/^(tour|rang|rg|tr|round|rnd|row|étape|etape|step)\b/i.test(p)||/^\d/.test(p))return null;
+    return {p,t:m[2].trim()};
+  });
+  const n={};cand.forEach(c=>{if(c)n[c.p]=(n[c.p]||0)+1});
+  return {parts:cand.map(c=>c&&n[c.p]>=2?c.p:''),texts:texts.map((x,i)=>cand[i]&&n[cand[i].p]>=2?cand[i].t.charAt(0).toUpperCase()+cand[i].t.slice(1):x)};
+}
+function hydrateT(t){
+  t.hist=Array.isArray(t.hist)?t.hist:[];
+  t.vid=t.vid&&/^[A-Za-z0-9_-]{11}$/.test(t.vid)?t.vid:null;t.author=String(t.author||'');
+  t.time=t.time||{total:0,startedAt:null,last:null,sessions:[]};
+  if(!t.v||typeof t.v!=='object'){
+    const sp=splitParts((t.steps||[]).map(x=>String(x.t||'')));
+    t.v={'fr-full':{title:String(t.title||'Tuto'),materials:Array.isArray(t.materials)?t.materials:[],parts:sp.parts,texts:sp.texts}};
+    t.mode='fr-full';
+  }
+  delete t.title;delete t.materials;
+  t.steps=(t.steps||[]).map(x=>{const o={s:typeof x.s==='number'?x.s:null,d:x.d?1:0};if(x.c>0)o.c=Math.floor(x.c);if(x.n)o.n=String(x.n);return o});
+  const n=t.steps.length;
+  for(const k of Object.keys(t.v)){
+    const v=t.v[k];
+    if(!VKEYS.includes(k)||!v||!Array.isArray(v.texts)||v.texts.length!==n){delete t.v[k];continue}
+    v.texts=v.texts.map(String);v.parts=Array.isArray(v.parts)&&v.parts.length===n?v.parts.map(x=>String(x||'')):v.texts.map(()=>'');
+    v.title=String(v.title||'Tuto');v.materials=Array.isArray(v.materials)?v.materials.map(String):[];
+  }
+  if(!t.v[t.mode])t.mode=Object.keys(t.v)[0];
+  return t;
+}
+const validTuto=t=>t&&Array.isArray(t.steps)&&((t.v&&typeof t.v==='object')||typeof t.title==='string');
+const tutoName=t=>(t.v&&t.v[t.mode]&&t.v[t.mode].title)||t.title||'Sans nom';
+
+function mountTutos(){
+  view='tutos';cur=null;curT=null;wake(false);
+  app.innerHTML=`
+  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Tutos vidéo</h1><button class="btn" data-act="tprefs">Réglages</button></div>
+  <div class="list" id="tlist"></div>
+  <div class="bar" style="grid-template-columns:1fr"><p class="lbl" style="font-size:13px;line-height:1.35;text-align:center">Gemini gratuit permet un nombre limité d'analyses par jour. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain matin, le compteur repart vers 9 h.</p><button class="btn primary" data-act="tnew">Nouveau tuto</button></div>`;
+  renderTutoList();
+}
+function renderTutoList(){
+  const box=$('#tlist');if(!box)return;
+  box.innerHTML=db.tutos.map(t=>{
+    const k=tNow(t),pc=tPct(t);
+    return `<div class="pcard"><button class="popen" data-act="topen" data-id="${t.id}"><span class="tthumb" aria-hidden="true">▶${t.vid?`<img data-yt="${t.vid}" alt="">`:''}</span><div style="min-width:0;flex:1"><div class="pname notr">${esc(TV(t).title)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k===null?'Terminé':'Étape '+(k+1)+' sur '+t.steps.length} · ${pc} % · ${fmtHM(timeTotal(t))}</div></div></button><button class="btn icon" data-act="tmenu" data-id="${t.id}" aria-label="Actions pour ${esc(TV(t).title)}">⋯</button></div>`;
+  }).join('')||`<div class="card"><p style="font-weight:650;margin-bottom:6px">Aucun tuto pour l'instant</p><p class="lbl">Colle le lien d'une vidéo YouTube de crochet : l'appli la regarde et écrit les étapes, avec le moment de la vidéo pour chacune.</p><button class="btn" style="margin-top:12px" data-act="tdemo">Voir un exemple</button></div>`;
+  loadThumbs(box);
+}
+function demoTuto(){
+  const P=(a,b,c)=>[a,a,a,b,b,c];
+  return hydrateT({id:uid(),vid:null,author:'',created:Date.now(),mode:defVar(),
+    steps:[0,0,0,0,0,0].map(()=>({s:null,d:0})),
+    v:{
+      'fr-full':{title:'Exemple : granny square',materials:['Fil de coton','Crochet 3,5 mm','Aiguille à laine'],parts:P('Centre','Tours suivants','Finition'),texts:[
+        'Fais un cercle magique.',
+        "Tour 1 : 3 mailles en l'air (ml, elles comptent comme 1 bride), 2 brides (B) dans le cercle, 2 ml, puis 3 fois [3 B, 2 ml].",
+        'Serre le cercle et ferme le tour par une maille coulée (mc) dans la 3e ml du début.',
+        "Tour 2 : mc jusqu'au premier coin, puis dans chaque coin [3 B, 2 ml, 3 B], avec 1 ml entre les coins. Ferme d'une mc.",
+        'Tour 3 : même principe ; sur les côtés, 3 B dans chaque espace de 1 ml.',
+        "Coupe le fil et rentre les fils avec l'aiguille."]},
+      'fr-abbr':{title:'Exemple : granny square',materials:['Fil de coton','Crochet 3,5 mm','Aiguille à laine'],parts:P('Centre','Tours suivants','Finition'),texts:[
+        'Cercle magique',
+        'Tr 1 : 3 ml (= 1 B), 2 B, 2 ml, *3 B, 2 ml* x3',
+        'Serrer, 1 mc dans la 3e ml (12 B)',
+        'Tr 2 : mc jusqu\'au coin ; coins *3 B, 2 ml, 3 B*, 1 ml entre ; 1 mc (24 B)',
+        'Tr 3 : idem ; côtés 3 B dans chaque esp. 1 ml ; 1 mc (36 B)',
+        'Couper, rentrer les fils']},
+      'en-full':{title:'Example: granny square',materials:['Cotton yarn','3.5 mm hook','Yarn needle'],parts:P('Center','Next rounds','Finishing'),texts:[
+        'Make a magic ring.',
+        'Round 1: chain 3 (counts as 1 double crochet), 2 double crochet (dc) into the ring, chain 2, then [3 dc, ch 2] 3 times.',
+        'Pull the ring tight and join with a slip stitch (sl st) into the 3rd chain.',
+        'Round 2: sl st to the first corner, then in each corner [3 dc, ch 2, 3 dc], with ch 1 between corners. Join with a sl st.',
+        'Round 3: same idea; along the sides, 3 dc in each ch-1 space.',
+        'Fasten off and weave in the ends with the needle.']},
+      'en-abbr':{title:'Example: granny square',materials:['Cotton yarn','3.5 mm hook','Yarn needle'],parts:P('Center','Next rounds','Finishing'),texts:[
+        'MR',
+        'Rnd 1: ch 3 (= 1 dc), 2 dc, ch 2, [3 dc, ch 2] x3',
+        'Pull tight, sl st in 3rd ch (12 dc)',
+        'Rnd 2: sl st to corner; corners [3 dc, ch 2, 3 dc], ch 1 between; sl st (24 dc)',
+        'Rnd 3: rep; sides 3 dc in each ch-1 sp; sl st (36 dc)',
+        'Fasten off, weave in ends']}
+    }});
+}
+
+function openPrefs(){
+  const draw=root=>{
+    const k=defVar();
+    root.querySelector('#pvar').innerHTML=varSegs(k,'pset');
+    root.querySelectorAll('[data-act=pset]').forEach(b=>b.onclick=()=>{db.settings.tVar=nextKey(defVar(),b);scheduleSave();draw(root)});
+  };
+  openSheet(`<h2>Réglages des tutos</h2>
+   <p class="lbl">Comment écrire les étapes des nouveaux tutos. Gemini les écrit directement ainsi : c'est le plus rapide. Tu peux toujours changer ensuite sur un tuto.</p>
+   <div id="pvar"></div>
+   <span class="lbl">Clé Gemini</span>
+   <div class="rowflex"><span style="flex:1">${db.settings.gemKey?'Clé enregistrée ✓':'Aucune clé'}</span><button class="btn sm" data-p="key">${db.settings.gemKey?'Modifier':'Ajouter'}</button></div>
+   <span class="lbl">Sauvegarde</span>
+   <button class="btn" style="width:100%" data-p="bk">Sauvegarder ou restaurer mes projets et tutos</button>
+   <button class="btn primary" style="width:100%;margin-top:16px" data-p="close">Fermer</button>`,root=>{
+    draw(root);
+    root.querySelector('[data-p=bk]').onclick=openBackup;
+    root.querySelector('[data-p=close]').onclick=closeSheet;
+    root.querySelector('[data-p=key]').onclick=()=>openKeySheet(openPrefs);
+  });
+}
+function openKeySheet(then){
+  const k=db.settings.gemKey||'';
+  openSheet(`<h2>Clé Gemini</h2>
+   <p class="lbl">Pour regarder les vidéos, l'appli utilise Gemini, l'IA de Google. Il faut une clé personnelle, gratuite :</p>
+   <ol class="ol"><li>Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> avec ton compte Google</li><li>Touche « Create API key » (créer une clé)</li><li>Copie la clé et colle-la ici</li></ol>
+   <label class="lbl" for="gk">Ta clé</label>
+   <input id="gk" class="input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ta clé ici" value="${esc(k)}">
+   <p class="lbl" style="margin-top:8px">Elle reste sur cet appareil et sert seulement à parler à Gemini. Elle n'est jamais mise dans la sauvegarde.</p>
+   <div class="two"><button class="btn" data-k="close">${k?'Fermer':'Annuler'}</button><button class="btn primary" data-k="save">Enregistrer</button></div>
+   ${k?'<button class="btn danger" style="width:100%;margin-top:8px" data-k="del">Supprimer la clé</button>':''}`,root=>{
+    root.querySelector('[data-k=close]').onclick=closeSheet;
+    root.querySelector('[data-k=save]').onclick=()=>{
+      const v=root.querySelector('#gk').value.trim();
+      if(v.length<20){toast('Cette clé semble incomplète');return}
+      db.settings.gemKey=v;scheduleSave();closeSheet();toast('Clé enregistrée');if(then)then();
+    };
+    const d=root.querySelector('[data-k=del]');
+    if(d)d.onclick=()=>{delete db.settings.gemKey;delete db.settings.gemModel;delete db.settings.gemModelFast;scheduleSave();closeSheet();toast('Clé supprimée')};
+  });
+}
+
+// boutons FR/EN et Phrases/Abréviations
+function varSegs(key,act,busy){
+  const [l,s]=key.split('-'),b=(on,attr,txt)=>`<button class="btn sm${on?' on':''}" data-act="${act}" ${attr} aria-pressed="${on}"${busy?' disabled':''}>${txt}</button>`;
+  return `<div class="vrow"><div class="segr" role="group" aria-label="Langue des étapes">${b(l==='fr','data-lang="fr"','FR')}${b(l==='en','data-lang="en"','EN')}</div><div class="segr" role="group" aria-label="Façon d'écrire les étapes">${b(s==='full','data-style="full"','Phrases')}${b(s==='abbr','data-style="abbr"','Abréviations')}</div></div>`;
+}
+function nextKey(cur,btn){const [l,s]=cur.split('-');return (btn.dataset.lang||l)+'-'+(btn.dataset.style||s)}
+
+function mountTutoNew(){
+  view='tnew';
+  app.innerHTML=`
+  <div class="top"><button class="btn icon" data-act="tback" aria-label="Retour aux tutos">←</button><h1>Nouveau tuto</h1></div>
+  <div class="scroll">
+   <div class="card">
+     <label class="lbl" for="turl" style="display:block;margin-bottom:6px">Lien de la vidéo YouTube</label>
+     <input id="turl" class="input" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <p class="lbl" style="margin:12px 0 0">Écrire les étapes en</p>
+     <div id="tsetbox">${varSegs(defVar(),'tset')}</div>
+     <p class="lbl" style="margin-top:10px">Tu pourras changer ensuite sur le tuto. Seules les vidéos publiques marchent ; l'analyse prend en général 1 à 3 minutes.</p>
+     <button class="btn primary" id="tgo" style="width:100%;margin-top:12px" data-act="tgo">Écrire les étapes</button>
+   </div>
+   <div class="card" id="tstat" hidden></div>
+  </div>`;
+}
+
+const STYLE={
+  'fr-full':"Écris tout en français, en phrases courtes et claires. Pour les points, utilise les termes français (maille en l'air, maille serrée, demi-bride, bride, maille coulée, augmentation, diminution…) avec l'abréviation entre parenthèses la première fois (ml, ms, demi-B, B, mc, aug, dim).",
+  'fr-abbr':"Écris tout en français, et les étapes uniquement en notation abrégée de patron, sans phrases, par exemple « Tr 2 : 1 ml, 10 aug B, 1 mc (20) ». Abréviations françaises : ml, ms, mc, demi-B, B, DB, aug, dim, tr (tour), rg (rang), cercle magique ; *…* x N pour une répétition ; nombre total de mailles entre parenthèses à la fin quand il est connu.",
+  'en-full':"Write everything in English, in short clear sentences, using US crochet terms (chain, single crochet, half double crochet, double crochet, slip stitch, increase, decrease…) with the abbreviation in parentheses the first time (ch, sc, hdc, dc, sl st, inc, dec).",
+  'en-abbr':"Write everything in English, and the steps in abbreviated pattern notation only, no sentences, using US terms, for example \"Rnd 2: ch 1, 10 dc inc, sl st (20)\". Abbreviations: ch, sc, hdc, dc, tr, sl st, inc, dec, MR, Rnd, Row; [ … ] x N for repeats; total stitch count in parentheses at the end when known."
+};
+function promptVideo(key){return `Tu regardes un tutoriel vidéo de crochet (ou d'un autre travail du fil). Donne la liste des étapes à suivre pour reproduire l'ouvrage, dans l'ordre de la vidéo, en t'appuyant à la fois sur ce qui est dit et sur ce qui est montré à l'image.
+Langue et style : ${STYLE[key]}
+Règles :
+- Une étape = une action concrète et courte, que la personne coche une fois faite : un rang, un tour, un assemblage, une finition.
+- part : nom court de la partie de l'ouvrage à laquelle appartient l'étape (par ex. Carapace, Tête, Corps, Pattes, Assemblage), dans la langue demandée. Exactement le même nom pour toutes les étapes d'une même partie. Chaîne vide si l'ouvrage n'a qu'une seule partie. Ne répète pas ce nom dans text.
+- Donne les nombres de mailles, les points, les augmentations et diminutions et les changements de couleur quand ils sont dits ou visibles. Si la vidéo emploie une autre convention (termes britanniques, américains ou français), convertis correctement.
+- N'invente rien. Si un nombre ou un point n'est pas clair, ajoute « (à vérifier) », ou « (to check) » en anglais.
+- time : moment où l'étape commence dans la vidéo, au format MM:SS (ou H:MM:SS au-delà d'une heure).
+- title : nom court de ce qu'on fabrique. channel : nom de la chaîne si tu le connais avec certitude, sinon une chaîne vide.
+- materials : le matériel cité (fil, taille de crochet, accessoires), un élément par entrée ; liste vide si rien n'est dit.
+- is_craft : false si la vidéo n'est pas un tutoriel de crochet, de tricot ou de travail du fil.`}
+function promptConvert(key,v){return `Voici les étapes d'un tuto de crochet au format JSON. Réécris-les. ${STYLE[key]}
+Règles : garde exactement le même nombre d'étapes (${v.texts.length}), dans le même ordre, avec le même sens et les mêmes nombres : une entrée de steps par étape d'origine. Réécris aussi title, materials et part dans la même langue (même nom exact pour une même partie ; une partie vide reste vide). N'ajoute rien et n'enlève rien.
+${JSON.stringify({title:v.title,materials:v.materials,steps:v.texts.map((x,i)=>({part:v.parts[i],text:x}))})}`}
+const STEP_S={type:'OBJECT',properties:{part:{type:'STRING'},text:{type:'STRING'}},required:['part','text']};
+const SCHEMA_VID={type:'OBJECT',properties:{
+  title:{type:'STRING'},channel:{type:'STRING'},is_craft:{type:'BOOLEAN'},materials:{type:'ARRAY',items:{type:'STRING'}},
+  steps:{type:'ARRAY',items:{type:'OBJECT',properties:{time:{type:'STRING'},part:{type:'STRING'},text:{type:'STRING'}},required:['time','part','text']}}
+},required:['title','is_craft','materials','steps']};
+const SCHEMA_CONV={type:'OBJECT',properties:{title:{type:'STRING'},materials:{type:'ARRAY',items:{type:'STRING'}},steps:{type:'ARRAY',items:STEP_S}},required:['title','materials','steps']};
+
+// fast : réécriture de texte (langue, abréviations) → modèle léger et réflexion réduite, bien plus rapide
+const GEM_FAST=['gemini-3.5-flash-lite','gemini-3.1-flash-lite',...GEM_MODELS];
+async function gemini(parts,schema,signal,fast){
+  const key=db.settings.gemKey,mk=fast?'gemModelFast':'gemModel';
+  const models=[...new Set([db.settings[mk],...(fast?GEM_FAST:GEM_MODELS)].filter(Boolean))];
+  let last=null;
+  for(const m of models){
+    let think=!!fast,res,j;
+    for(;;){
+      const gc={responseMimeType:'application/json',responseSchema:schema};
+      if(think)gc.thinkingConfig={thinkingLevel:'low'};
+      try{
+        res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{
+          method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},
+          body:JSON.stringify({contents:[{parts}],generationConfig:gc})});
+      }catch(e){
+        if(e&&e.name==='AbortError')throw e;
+        throw {msg:"Impossible de joindre Gemini. Vérifie ta connexion internet. (Dans l'aperçu de Claude, c'est normal : cette page n'a pas le droit d'aller sur internet. Utilise le fichier de test.)",detail:String(e)};
+      }
+      j=null;try{j=await res.json()}catch(e){}
+      // ancien modèle qui ne connaît pas le réglage de réflexion : on réessaie sans
+      if(think&&res.status===400&&/think/i.test((j&&j.error&&j.error.message)||'')){think=false;continue}
+      break;
+    }
+    if(res.ok){
+      const c=((j&&j.candidates)||[])[0]||{},ps=(c.content&&c.content.parts)||[];
+      const txt=ps.filter(x=>!x.thought&&x.text).map(x=>x.text).join('');
+      if(!txt)throw {msg:"Gemini n'a rien renvoyé"+(c.finishReason?' ('+c.finishReason+')':'')+'. Réessaie.',detail:JSON.stringify(j||{}).slice(0,800)};
+      let o;try{o=JSON.parse(txt.trim().replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''))}catch(e){throw {msg:'Réponse de Gemini illisible. Réessaie.',detail:txt.slice(0,800)}}
+      if(db.settings[mk]!==m){db.settings[mk]=m;scheduleSave()}
+      o._model=m;return o;
+    }
+    const em=(j&&j.error&&j.error.message)||('HTTP '+res.status);
+    last={status:res.status,em};
+    // modèle inconnu ou retiré : on essaie le suivant de la liste
+    if(res.status===404||(res.status===400&&/model/i.test(em)&&/not found|not supported|unknown|invalid/i.test(em)))continue;
+    break;
+  }
+  const L=last||{status:0,em:'Aucun modèle Gemini disponible'};
+  if(/api key|api_key/i.test(L.em)||L.status===401)throw {msg:"La clé Gemini n'est pas acceptée. Vérifie-la.",detail:L.em,key:true};
+  if(L.status===429)throw {msg:'Limite gratuite de Gemini atteinte pour le moment. Réessaie un peu plus tard (le compteur du jour repart à 9 h, heure de Paris).',detail:L.em};
+  throw {msg:"Gemini n'a pas pu faire cette demande. Pour une vidéo, vérifie qu'elle est publique, puis réessaie.",detail:L.em};
+}
+const cleanList=a=>(Array.isArray(a)?a:[]).map(x=>String(x).trim()).filter(Boolean);
+
+async function tutoAnalyse(){
+  const inp=$('#turl');if(!inp)return;
+  const id=ytId(inp.value);
+  if(!id){toast('Ce lien ne ressemble pas à une vidéo YouTube');return}
+  if(!db.settings.gemKey){openKeySheet(tutoAnalyse);return}
+  const key=defVar(),st=$('#tstat'),btn=$('#tgo'),t0=Date.now();
+  btn.disabled=true;st.hidden=false;
+  st.innerHTML=`<div class="rowflex"><span class="spin"></span><div style="flex:1;min-width:0"><div style="font-weight:650">Gemini regarde la vidéo…</div><div class="lbl" id="tel">Garde l'appli ouverte</div></div></div><button class="btn" style="width:100%;margin-top:12px" data-act="tcancel">Arrêter</button>`;
+  const iv=setInterval(()=>{const e=$('#tel');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+" s · garde l'appli ouverte"},1000);
+  tAbort=new AbortController();
+  try{
+    const r=await gemini([{file_data:{file_uri:ytUrl(id)}},{text:promptVideo(key)}],SCHEMA_VID,tAbort.signal);
+    const raw=(Array.isArray(r.steps)?r.steps:[]).filter(x=>String(x.text||'').trim());
+    if(!raw.length)throw {msg:"Gemini n'a trouvé aucune étape dans cette vidéo."};
+    const t=hydrateT({id:uid(),vid:id,author:String(r.channel||'').trim().slice(0,60),created:Date.now(),model:r._model,mode:key,
+      steps:raw.map(x=>({s:parseTs(x.time),d:0})),
+      v:{[key]:{title:String(r.title||'Tuto').trim().slice(0,80)||'Tuto',materials:cleanList(r.materials),parts:raw.map(x=>String(x.part||'').trim()),texts:raw.map(x=>String(x.text).trim())}}});
+    db.tutos.unshift(t);await flush();
+    openTuto(t);
+    toast(r.is_craft===false?"Attention : ce n'est peut-être pas un tuto de crochet":'Étapes prêtes : vérifie-les en suivant la vidéo');
+  }catch(e){
+    if(e&&e.name==='AbortError'){if($('#tstat'))st.hidden=true}
+    else if($('#tstat')){
+      st.innerHTML=`<p style="font-weight:650;color:var(--danger)">${esc((e&&e.msg)||'Analyse impossible.')}</p>${e&&e.detail?`<details style="margin-top:8px"><summary class="lbl">Détail technique</summary><p class="lbl" style="margin-top:6px;overflow-wrap:anywhere">${esc(e.detail)}</p></details>`:''}${e&&e.key?'<button class="btn" style="width:100%;margin-top:12px" data-act="tkey">Changer la clé</button>':''}`;
+    }
+  }finally{
+    clearInterval(iv);tAbort=null;const b=$('#tgo');if(b)b.disabled=false;
+  }
+}
+async function convertTuto(t,key){
+  if(!db.settings.gemKey){openKeySheet(()=>convertTuto(t,key));return}
+  tConv={id:t.id,key};if(view==='tuto'&&curT===t)updateTuto(false);
+  try{
+    const v=TV(t),o=await gemini([{text:promptConvert(key,v)}],SCHEMA_CONV,null,true);
+    const st=Array.isArray(o.steps)?o.steps:[];
+    if(st.length!==t.steps.length)throw {msg:"Gemini n'a pas rendu le bon nombre d'étapes. Réessaie."};
+    t.v[key]={title:String(o.title||v.title).trim().slice(0,80)||v.title,materials:cleanList(o.materials),parts:st.map(x=>String(x.part||'').trim()),texts:st.map(x=>String(x.text||'').trim())};
+    t.mode=key;scheduleSave();
+  }catch(e){toast((e&&e.msg)||'Conversion impossible')}
+  finally{tConv=null;if(view==='tuto'&&curT===t)updateTuto(false)}
+}
+
+function openTuto(t){curT=t;t.used=Date.now();scheduleSave();view='tuto';mountTuto();wake(!!db.settings.wake)}
+function mountTuto(){
+  const t=curT;
+  app.innerHTML=`
+  <div class="top">
+    <button class="btn icon" data-act="tback" aria-label="Retour aux tutos">←</button>
+    <h1 id="ttitle" class="notr"></h1>
+    <div class="timer" id="wTimer"><button class="pp" id="wPP" data-act="timer"></button><span id="wTime">0:00:00</span></div>
+    <button class="btn icon" data-act="tmenu" data-id="${t.id}" aria-label="Actions du tuto">⋯</button>
+  </div>
+  <div class="scroll" id="tscroll">
+    <div id="tplay"></div>
+    <div class="card"><div id="thero"></div><div id="tvar"></div></div>
+    <div id="tmat"></div>
+    <div class="steps" id="tsteps"></div>
+    <p class="lbl" style="padding:0 16px">${t.vid?`Étapes écrites par une IA d'après <a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">la vidéo YouTube</a>${t.author?' de '+esc(t.author):''}. Elles peuvent contenir des erreurs : garde la vidéo à côté, et corrige-les avec ⋯ si besoin.`:'Exemple de démonstration, sans vidéo.'}</p>
+  </div>
+  <div class="bar" style="grid-template-columns:1fr 2fr"><button class="btn" data-act="tundo" data-en="Undo">Annuler</button><button class="btn primary" data-act="tdone">Étape faite</button></div>`;
+  renderPlayer();updateTuto(true);updateTimerUI();
+}
+// lecteur YouTube intégré (marche sur le site en ligne ; bloqué dans l'aperçu de Claude)
+let ytReady=false;
+function renderPlayer(){
+  const box=$('#tplay'),t=curT;if(!box||!t)return;
+  ytReady=false;
+  if(!t.vid||!db.settings.tPlayer){box.innerHTML='';return}
+  const k=tNow(t),st=k!==null&&t.steps[k].s?Math.floor(t.steps[k].s):0;
+  box.innerHTML=`<div class="player"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${t.vid}?enablejsapi=1&playsinline=1&rel=0&start=${st}" title="Vidéo du tuto" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="pbar"><a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a><button class="btn sm" data-act="tplayer">Masquer</button></div></div>`;
+  const f=$('#yt');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
+}
+window.addEventListener('message',e=>{if(/youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//,'')))ytReady=true});
+function seekTo(sec){
+  const f=$('#yt');if(!f)return false;
+  const cmd=(func,args)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*');
+  if(ytReady){cmd('seekTo',[sec,true]);cmd('playVideo')}
+  else f.src=`https://www.youtube-nocookie.com/embed/${curT.vid}?enablejsapi=1&playsinline=1&rel=0&autoplay=1&start=${Math.floor(sec)}`;
+  return true;
+}
+function openNote(t,i){
+  const x=t.steps[i];
+  openSheet(`<h2>Note pour l'étape ${i+1}</h2>
+   <textarea id="nt" class="plain" style="min-height:120px" placeholder="Par exemple : j'ai pris un crochet 3,5 à la place" maxlength="500">${esc(x.n||'')}</textarea>
+   <div class="two"><button class="btn" data-n="close">Annuler</button><button class="btn primary" data-n="save">Enregistrer</button></div>
+   ${x.n?'<button class="btn danger" style="width:100%;margin-top:8px" data-n="del">Supprimer la note</button>':''}`,root=>{
+    const ta=root.querySelector('#nt');setTimeout(()=>ta.focus(),50);
+    root.querySelector('[data-n=close]').onclick=closeSheet;
+    root.querySelector('[data-n=save]').onclick=()=>{const v=ta.value.trim();if(v)x.n=v;else delete x.n;scheduleSave();closeSheet();updateTuto(false)};
+    const d=root.querySelector('[data-n=del]');if(d)d.onclick=()=>{delete x.n;scheduleSave();closeSheet();updateTuto(false)};
+  });
+}
+function updateTuto(scroll){
+  const t=curT;if(!t||view!=='tuto')return;
+  const V=TV(t),k=tNow(t),n=t.steps.length,d=t.steps.filter(x=>x.d).length,pc=n?Math.round(d/n*100):0;
+  const busy=tConv&&tConv.id===t.id;
+  $('#ttitle').textContent=V.title;
+  $('#thero').innerHTML=`<div class="hero"><div class="big">${k===null?'✓':k+1}</div><div style="flex:1;min-width:0"><div style="font-weight:650">${k===null?'Tuto terminé !':(V.parts[k]?`<span class="notr">${esc(V.parts[k])}</span> · étape `:'Étape ')+(k+1)+' sur '+n}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${plural(d,'faite')} · ${plural(n-d,'restante')}</div></div>${t.vid?`<button class="btn sm" data-act="tplayer">${db.settings.tPlayer?'Masquer la vidéo':'▶ Vidéo'}</button>`:''}</div>`;
+  $('#tvar').innerHTML=varSegs(busy?tConv.key:t.mode,'tvar',busy)+(busy?`<div class="rowflex" style="margin-top:10px"><span class="spin" style="width:18px;height:18px"></span><span class="lbl">Gemini réécrit les étapes…</span></div>`:'');
+  $('#tmat').innerHTML=V.materials.length?`<div class="card"><details><summary style="font-weight:650;cursor:pointer">Matériel (${V.materials.length})</summary><ul class="mat notr">${V.materials.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details></div>`:'';
+  const cnt={};V.parts.forEach((p,i)=>{if(!p)return;cnt[p]=cnt[p]||[0,0];cnt[p][0]++;if(t.steps[i].d)cnt[p][1]++});
+  let lastP='';
+  $('#tsteps').innerHTML=t.steps.map((x,i)=>{
+    const p=V.parts[i];let h='';
+    if(p&&p!==lastP){h=`<h3 class="part"><b class="notr" style="font-weight:inherit">${esc(p)}</b><span>${cnt[p][1]}/${cnt[p][0]}</span></h3>`;lastP=p}
+    const R=rangeOf(V.texts[i]);let sx='';
+    if(R&&(!x.d||x.c)){const c=Math.min(x.c||0,R.n);sx+=`<div class="ctr"><button class="btn" data-act="tcm" data-i="${i}" aria-label="Un tour de moins">−</button><span>${c>=R.n?R.n+'/'+R.n+' ✓':(R.row?'Rang ':'Tour ')+(R.a+c)+' · '+c+'/'+R.n+' faits'}</span><button class="btn" data-act="tcp" data-i="${i}" aria-label="Un tour de plus">+</button></div>`}
+    if(x.n)sx+=`<button class="note notr" data-act="tnote" data-i="${i}" aria-label="Modifier la note">✎ ${esc(x.n)}</button>`;
+    return h+`<div class="step${x.d?' done':''}${i===k?' now':''}" data-i="${i}"><button class="stog" data-act="tstep" data-i="${i}" aria-pressed="${x.d?'true':'false'}"><span class="tick">${x.d?'✓':i+1}</span><span class="txt notr">${esc(V.texts[i])}</span></button><div class="sside">${t.vid&&x.s!=null?`<a class="ts" href="${ytUrl(t.vid,x.s)}" target="_blank" rel="noopener" data-act="tseek" data-s="${x.s}" aria-label="Voir ce moment de la vidéo">▶ ${fmtTs(x.s)}</a>`:''}${x.n?'':`<button class="nbtn" data-act="tnote" data-i="${i}" aria-label="Ajouter une note">✎</button>`}</div>${sx?`<div class="sx">${sx}</div>`:''}</div>`;
+  }).join('');
+  if(scroll&&k!==null&&k>0){const el=$(`.step[data-i="${k}"]`);if(el)el.scrollIntoView({block:'nearest'})}
+}
+// « Tours 5 à 12 », « Tr 5-12 », « Rnd 5–12 », « Rows 5 to 12 »… → compteur de tours
+function rangeOf(txt){
+  const m=String(txt).match(/\b(tours?|tr|rangs?|rgs?|rnds?|rounds?|rows?)\.?\s*(\d{1,3})\s*(?:à|a|au|-|–|—|to|through|thru)\s*(\d{1,3})\b/i);
+  if(!m)return null;const a=+m[2],b=+m[3];if(b<=a||b-a>199)return null;
+  return {a,b,n:b-a+1,row:/^(rang|rg|row)/i.test(m[1])};
+}
+function tMark(t,idx,v){
+  const ch=idx.filter(i=>t.steps[i].d!==v);if(!ch.length)return false;
+  ch.forEach(i=>{t.steps[i].d=v});t.hist.push([v,...ch]);if(t.hist.length>200)t.hist.shift();scheduleSave();return true;
+}
+function openTutoMenu(t){
+  openSheet(`<h2 class="notr">${esc(TV(t).title)}</h2><div class="stack">
+    <button class="btn" data-tm="edit">Corriger le titre et les étapes</button>
+    <button class="btn" data-tm="copy">Copier les étapes (texte à lire)</button>
+    <button class="btn" data-tm="bk">Sauvegarder ce tuto (texte)</button>
+    <button class="btn" data-tm="reset">Tout décocher</button>
+    <button class="btn danger" data-tm="del">Supprimer ce tuto</button>
+    <button class="btn primary" data-tm="close">Fermer</button></div>`,root=>{
+    root.querySelector('[data-tm=close]').onclick=closeSheet;
+    root.querySelector('[data-tm=edit]').onclick=()=>openTutoEdit(t);
+    root.querySelector('[data-tm=copy]').onclick=()=>openTutoText(t);
+    root.querySelector('[data-tm=bk]').onclick=()=>openTutoBackup(t);
+    root.querySelector('[data-tm=reset]').onclick=async()=>{
+      if(await confirmBox('Décocher toutes les étapes ? Tu pourras annuler.','Tout décocher')){
+        tMark(t,t.steps.map((x,i)=>i),0);if(view==='tuto')updateTuto(true);else renderTutoList();
+      }
+    };
+    root.querySelector('[data-tm=del]').onclick=async()=>{
+      if(await confirmBox(`Supprimer « ${TV(t).title} » ? Cette action est définitive.`,'Supprimer',true)){
+        if(t.time.startedAt)timerStop(t);
+        db.tutos=db.tutos.filter(x=>x!==t);scheduleSave();mountTutos();toast('Tuto supprimé');
+      }
+    };
+  });
+}
+function openTutoBackup(t){
+  const txt=serialize({v:1,projects:[],tutos:[Object.assign({},t,{hist:[],time:Object.assign({},t.time,{startedAt:null})})]});
+  openSheet(`<h2>Sauvegarder « ${esc(TV(t).title)} »</h2>
+   <span class="lbl">Ce texte contient ce tuto avec toutes ses versions et ta progression. Pour le restaurer : Sauvegarde, colle le texte, puis coche ce tuto.</span>
+   <textarea id="bkT" readonly>${esc(txt)}</textarea>
+   <div class="stack"><button class="btn primary" data-b="copy">Copier le texte</button><button class="btn" data-b="close">Fermer</button></div>`,root=>{
+    root.querySelector('[data-b=copy]').onclick=copyFrom(root,'#bkT');
+    root.querySelector('[data-b=close]').onclick=closeSheet;
+  });
+}
+// version lisible, à coller dans des notes ou à envoyer à une amie
+function openTutoText(t){
+  const V=TV(t),en=t.mode.startsWith('en'),L=[V.title];
+  if(t.vid)L.push((en?'From: ':'D\'après : ')+ytUrl(t.vid));
+  if(V.materials.length)L.push('',(en?'Materials: ':'Matériel : ')+V.materials.join(', '));
+  let lastP='';
+  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){L.push('',p.toUpperCase());lastP=p}else if(i===0)L.push('');L.push((i+1)+'. '+V.texts[i]+(x.s!=null?' ('+fmtTs(x.s)+')':''));if(x.n)L.push('   ✎ '+x.n)});
+  openSheet(`<h2>Les étapes en texte</h2>
+   <span class="lbl">À coller dans tes notes ou à envoyer. Ce texte ne se restaure pas dans l'appli : pour ça, utilise « Sauvegarder ce tuto ».</span>
+   <textarea id="txT" class="plain" readonly>${esc(L.join('\n'))}</textarea>
+   <div class="stack"><button class="btn primary" data-b="copy">Copier le texte</button><button class="btn" data-b="close">Fermer</button></div>`,root=>{
+    root.querySelector('[data-b=copy]').onclick=copyFrom(root,'#txT');
+    root.querySelector('[data-b=close]').onclick=closeSheet;
+  });
+}
+function openTutoEdit(t){
+  const V=TV(t),lines=[];let lastP='';
+  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){lines.push('# '+p);lastP=p}lines.push((x.s!=null?fmtTs(x.s)+'  ':'')+V.texts[i])});
+  openSheet(`<h2>Corriger le tuto</h2>
+   <label class="lbl" for="teT">Titre</label><input id="teT" class="input" value="${esc(V.title)}" maxlength="80">
+   <label class="lbl" for="teS">Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).</label>
+   <textarea id="teS" class="plain">${esc(lines.join('\n'))}</textarea>
+   <p class="lbl" style="margin-top:6px">Si tu modifies les étapes, les autres versions (langue, abréviations) seront refaites à partir de celle-ci.</p>
+   <div class="two"><button class="btn" data-te="close">Annuler</button><button class="btn primary" data-te="save">Enregistrer</button></div>`,root=>{
+    root.querySelector('[data-te=close]').onclick=closeSheet;
+    root.querySelector('[data-te=save]').onclick=()=>{
+      let part='';const out=[];
+      root.querySelector('#teS').value.split('\n').forEach(l=>{
+        l=l.trim();if(!l)return;
+        if(l[0]==='#'){part=l.replace(/^#+\s*/,'').trim();return}
+        const m=l.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.*)$/);
+        const tx=(m?m[2]:l).trim();if(tx)out.push({p:part,t:tx,s:m?parseTs(m[1]):null});
+      });
+      if(!out.length){toast('Il faut au moins une étape');return}
+      const same=out.length===t.steps.length,changed=!same||out.some((o,i)=>o.t!==V.texts[i]||o.p!==V.parts[i]);
+      if(same)out.forEach((o,i)=>{t.steps[i].s=o.s});
+      else{const old=new Map(V.texts.map((x,i)=>[x,t.steps[i]]));t.steps=out.map(o=>{const p=old.get(o.t),r={s:o.s,d:p&&p.d?1:0};if(p&&p.n)r.n=p.n;return r});t.hist=[]}
+      V.texts=out.map(o=>o.t);V.parts=out.map(o=>o.p);V.title=root.querySelector('#teT').value.trim()||V.title;
+      if(changed)Object.keys(t.v).forEach(k=>{if(k!==t.mode)delete t.v[k]});
+      scheduleSave();closeSheet();if(view==='tuto')updateTuto(false);toast('Tuto corrigé');
+    };
+  });
+}
+
 const A={
   home(){leaveProject();mountHome()},
   open(t){const p=db.projects.find(x=>x.id===t.dataset.id);if(p)openProject(p)},
   new(){mountImport()},
   backup(){openBackup()},
-  timer(){const t=cur.time;if(t.startedAt)timerStop(cur);else timerStart(cur);updateTimerUI()},
+  timer(){const it=act0();if(!it)return;if(it.time.startedAt)timerStop(it);else timerStart(it);updateTimerUI()},
   zin(){setZoom(zoom+2)},zout(){setZoom(zoom-2)},
   center(){ensureVisible(true)},
   pen(){pencil=!pencil;redrawEditor()},
@@ -788,7 +1507,33 @@ const A={
   edBack(){if(ed.proj)openProject(ed.proj);else mountHome()},
   edSave(){const n=$('#edName');ed.onSave(ed.g,n?n.value.trim():'')},
   impAll(){if(!imp)return;imp.rect={x:0,y:0,w:imp.work.width,h:imp.work.height};drawCrop()},
-  impRead(){impRead()}
+  impRead(){impRead()},
+  choice(){mountChoice()},
+  uilang(b){db.settings.ui=b.dataset.l;scheduleSave();document.documentElement.lang=b.dataset.l;mountChoice()},
+  resume(t){const x=(t.dataset.k==='p'?db.projects:db.tutos).find(y=>y.id===t.dataset.id);if(!x)return;if(t.dataset.k==='p')openProject(x);else openTuto(x)},
+  tset(b){const k=nextKey(defVar(),b);db.settings.tVar=k;scheduleSave();$('#tsetbox').innerHTML=varSegs(k,'tset')},
+  tvar(b){const t=curT;if(!t||tConv)return;const k=nextKey(t.mode,b);if(k===t.mode)return;if(t.v[k]){t.mode=k;scheduleSave();updateTuto(false)}else convertTuto(t,k)},
+  goTap(){mountHome()},
+  goTuto(){mountTutos()},
+  tnew(){mountTutoNew()},
+  tgo(){tutoAnalyse()},
+  tcancel(){if(tAbort)tAbort.abort()},
+  tback(){if(tAbort)tAbort.abort();leaveProject();mountTutos()},
+  tkey(){openKeySheet()},
+  tprefs(){openPrefs()},
+  tdemo(){const t=demoTuto();db.tutos.unshift(t);scheduleSave();openTuto(t)},
+  topen(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTuto(x)},
+  tmenu(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTutoMenu(x)},
+  tstep(t){const i=+t.dataset.i;if(tMark(curT,[i],curT.steps[i].d?0:1)){updateTuto(false);if(tNow(curT)===null)toast('Dernière étape faite !')}},
+  tdone(){const k=tNow(curT);if(k===null){toast('Toutes les étapes sont faites');return}tMark(curT,[k],1);updateTuto(true);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}if(tNow(curT)===null)toast('Dernière étape faite !')},
+  tplayer(){db.settings.tPlayer=!db.settings.tPlayer;scheduleSave();renderPlayer();updateTuto(false);if(db.settings.tPlayer)$('#tscroll').scrollTo({top:0})},
+  tseek(a,e){if(db.settings.tPlayer&&$('#yt')){e.preventDefault();seekTo(+a.dataset.s)}},
+  tnote(b){openNote(curT,+b.dataset.i)},
+  tcp(b){const i=+b.dataset.i,x=curT.steps[i],R=rangeOf(TV(curT).texts[i]);if(!R)return;x.c=Math.min(R.n,(x.c||0)+1);scheduleSave();
+    if(x.c>=R.n&&!x.d){tMark(curT,[i],1);toast((R.row?'Rangs ':'Tours ')+R.a+' à '+R.b+' terminés');updateTuto(true)}else updateTuto(false);
+    if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}},
+  tcm(b){const x=curT.steps[+b.dataset.i];if(!x.c)return;x.c--;if(!x.c)delete x.c;scheduleSave();updateTuto(false)},
+  tundo(){const h=curT.hist.pop();if(!h){toast('Rien à annuler');return}for(let n=1;n<h.length;n++)curT.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}
 };
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t||t.closest('#overlay'))return;
@@ -808,11 +1553,13 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 (async function init(){
   db=await Store.read();let fresh=false;
   if(!db||!Array.isArray(db.projects)){db={v:1,projects:[seedProject()],settings:{wake:true}};fresh=true}
-  db.settings=db.settings||{wake:true};mode=db.settings.mode||'view';
+  db.settings=db.settings||{wake:true};document.documentElement.lang=uiLang();mode=db.settings.mode||'view';
   db.projects.forEach(hydrate);
+  db.tutos=Array.isArray(db.tutos)?db.tutos.filter(validTuto).map(hydrateT).filter(t=>t.mode):[];
+  db.tutos.forEach(t=>{const x=t.time;if(x.startedAt)timerStop(t,x.last||x.startedAt)});
   db.projects.forEach(p=>{const t=p.time;if(t.startedAt)timerStop(p,t.last||t.startedAt)});
   await flush();
-  mountHome();
+  mountChoice();
   hideSplash();
 })();
 })();
