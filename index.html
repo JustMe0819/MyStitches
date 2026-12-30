@@ -58,7 +58,31 @@ a.btn{text-decoration:none;color:var(--forest)}
 .tools .btn{flex:none}
 .gbox{position:relative;flex:1;min-height:120px;margin:6px 12px;display:flex}
 #gwrap{flex:1;min-width:0;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);touch-action:pan-x pan-y}
-.fab{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}
+.phead{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.prep{font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--forest);color:var(--forest-ink);letter-spacing:0}
+.prep.add{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
+.tbig{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--field);color:var(--ink);font:15px/1.45 inherit;font-family:inherit;resize:vertical}
+.card .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card .seg.seg3{grid-template-columns:1fr 1fr 1fr}
+.seg3 .btn{font-size:13px;padding:0 4px;min-height:44px;line-height:1.1}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pic{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .btn{position:absolute;top:4px;right:4px;width:30px;min-height:30px;padding:0;font-size:18px;background:var(--card)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
+.gtile{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gimg{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg.gmiss span,.gbig.gmiss span{font-size:12px;color:var(--muted);padding:10px;text-align:center}
+.gcap{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px;min-width:0}
+.gcap b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gcap span{font-size:12px;color:var(--muted)}
+.gbig{border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;min-height:160px}
+.gbig img{width:100%;max-height:60vh;object-fit:contain;display:block}
+.acct .ai img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fab{position:absolute;right:8px;bottom:8px;display:grid;gap:6px;transition:right .25s ease,left .25s ease}
+.fab.left{right:auto;left:8px}
+.fab .btn{opacity:.6;transition:opacity .15s}
+.fab .btn:hover,.fab .btn:active,.fab .btn:focus-visible{opacity:1}
 .fab .btn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:var(--card);box-shadow:0 1px 5px rgba(0,0,0,.28)}
 .fab svg{width:22px;height:22px}
 .modes{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:6px;padding:2px 12px}
@@ -328,7 +352,7 @@ const EN={
 "Choisis une couleur, puis touche les cases à corriger.":"Pick a colour, then tap the squares to fix.",
 "Chrono mis en pause":"Timer paused","Chrono arrêté : 45 min sans activité":"Timer stopped: 45 min without activity",
 "Clé Gemini":"Gemini key","Clé enregistrée":"Key saved","Clé enregistrée ✓":"Key saved ✓","Clé supprimée":"Key deleted",
-"Colle le lien d'une vidéo YouTube de crochet : l'appli la regarde et écrit les étapes, avec le moment de la vidéo pour chacune.":"Paste the link to a crochet video on YouTube: the app watches it and writes the steps, with the time in the video for each one.",
+"Colle le lien d'une vidéo YouTube de crochet, ou un patron écrit (texte, lien d'un site, photo d'une page) : l'appli en fait des étapes à cocher.":"Paste the link to a crochet video on YouTube, or a written pattern (text, website link, photo of a page): the app turns it into steps to tick.",
 "Colonnes":"Columns",
 "Comment écrire les étapes des nouveaux tutos. Gemini les écrit directement ainsi : c'est le plus rapide. Tu peux toujours changer ensuite sur un tuto.":"How to write the steps of new tutorials. Gemini writes them this way right away, which is fastest. You can still switch later on a tutorial.",
 "Copie la clé et colle-la ici":"Copy the key and paste it here","Copier le texte":"Copy the text","Copier les étapes (texte à lire)":"Copy the steps (readable text)",
@@ -369,8 +393,8 @@ const EN={
 "Tout décocher":"Untick all","Toutes les étapes sont faites":"All steps are done",
 "Tu pourras changer ensuite sur le tuto. Seules les vidéos publiques marchent ; l'analyse prend en général 1 à 3 minutes.":"You can change this later on the tutorial. Only public videos work; the analysis usually takes 1 to 3 minutes.",
 "Tuto supprimé":"Tutorial deleted","Tuto corrigé":"Tutorial updated","Projet supprimé":"Project deleted","Progression remise à zéro":"Progress reset","Tuto terminé !":"Tutorial finished!",
-"Tuto vidéo":"Video tutorial","Tutos vidéo":"Video tutorials","Un lien YouTube devient des étapes à cocher":"A YouTube link becomes steps to tick",
-"Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).":"One step per line. A line \"# Name\" starts a part (e.g. # Head). The video time at the start of a step is optional (e.g. 2:35).",
+"Tuto vidéo":"Video tutorial","Tutos vidéo":"Video tutorials","Tutos":"Tutorials","Une vidéo YouTube ou un patron écrit devient des étapes à cocher":"A YouTube video or a written pattern becomes steps to tick","Un lien YouTube devient des étapes à cocher":"A YouTube link becomes steps to tick",
+"Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Pour une partie à faire plusieurs fois, ajoute le nombre : # Oreille ×2. Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).":"One step per line. A line \"# Name\" starts a part (e.g. # Head). For a part to make several times, add the number: # Ear ×2. The video time at the start of a step is optional (e.g. 2:35).",
 "Vers la droite":"To the right","Vers la gauche":"To the left","Voir":"View","Voir : rien ne se coche, tu peux faire glisser la grille.":"View: nothing gets ticked, you can drag the grid.",
 "Voir un exemple":"See an example","Vérifie le schéma":"Check the chart","avec ton compte Google":"with your Google account","déjà présent : sera remplacé par cette version":"already here: will be replaced by this version",
 "nouveau projet":"new project","nouveau tuto":"new tutorial",
@@ -393,11 +417,11 @@ const EN={
 "Façon d'écrire les étapes":"How to write the steps","Langue des étapes":"Steps language","Rechercher un projet":"Search projects","Rechercher un tuto":"Search tutorials","Retour":"Back","Retour aux projets":"Back to projects",
 "Retour aux tutos":"Back to tutorials","Retour à l'accueil":"Back to home","Revenir à ma maille":"Back to my stitch","Réduire la grille":"Zoom out","Réglages du projet":"Project settings",
 "Tout voir":"See all","Mon profil":"My profile","Ton prénom":"Your first name","Prénom":"First name","Il s'affiche sur l'accueil.":"It shows on the home screen.",
-"Avatar":"Avatar","Couleur de l'appli":"App colour","Langue de l'appli":"App language","Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos vidéo.":"This doesn't change the language of tutorial steps, which is set in Video tutorials.",
+"Avatar":"Avatar","Couleur de l'appli":"App colour","Langue de l'appli":"App language","Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos.":"This doesn't change the language of tutorial steps, which is set in Tutorials.",
 "Une copie en texte de tous tes projets et tutos, à garder où tu veux.":"A text copy of all your projects and tutorials, to keep wherever you like.","ou avec ton adresse e-mail":"or with your email address","Synchroniser":"Sync",
 "Tes projets, tes tutos et ton profil se synchronisent tout seuls dès que tu as du réseau. Sur un autre appareil, connecte-toi avec le même compte pour les retrouver.":"Your projects, tutorials and profile sync on their own whenever you're online. On another device, sign in with the same account to find them.",
 "Ton adresse e-mail, ton profil (prénom, avatar ou photo), tes projets et tes tutos (avec leur progression, tes notes et le chrono). Ta clé Gemini n'est jamais envoyée. Les données sont gardées chez Google (Firebase) et servent uniquement à synchroniser tes appareils : personne d'autre n'y a accès. Tu peux supprimer ton compte et toutes ses données à tout moment depuis cette page.":"Your email address, your profile (name, avatar or photo), your projects and your tutorials (with their progress, your notes and the timer). Your Gemini key is never sent. The data is kept by Google (Firebase) and only used to sync your devices: nobody else can access it. You can delete your account and all its data at any time from this page.",
-"Forêt":"Forest","Écris une note sur une étape":"Write a note on a step","Compte 20 tours avec le compteur des tutos":"Count 20 rounds with the tutorial counter","Crochète au moins 10 min, 3 jours différents":"Crochet at least 10 min on 3 different days","Dix minutes suffisent pour garder la main : c'est la régularité qui fait progresser, pas la durée.":"Ten minutes is enough to keep your hand in: it's regularity that makes you improve, not duration.","Crochète 4 h dans la semaine":"Crochet 4 hours this week","Une grosse semaine de crochet, c'est le moment de voir un ouvrage avancer pour de vrai.":"A big crochet week is the time to see a project really move forward.","Fais une séance d'1 h d'affilée":"Do a 1-hour session in one go","Une longue séance permet d'entrer dans une bulle : le geste devient fluide et on ne regarde plus le temps.":"A long session lets you get into a bubble: the movement becomes fluid and you stop watching the clock.","Termine 20 rangs de tapisserie":"Finish 20 tapestry rows","En tapisserie, ce sont les rangs qui font apparaître le motif : à 20 rangs, on voit vraiment la différence.":"In tapestry, rows are what make the pattern appear: after 20 rows, you really see the difference.","Coche 5 étapes de tuto":"Tick 5 tutorial steps","Suivre un tuto étape par étape, c'est le meilleur moyen d'apprendre sans se perdre.":"Following a tutorial step by step is the best way to learn without getting lost.","Coche 500 mailles de tapisserie":"Tick 500 tapestry stitches","500 mailles, c'est un vrai morceau de motif : de quoi voir ton dessin prendre forme.":"500 stitches is a real piece of the pattern: enough to see your design take shape.","Noter tes astuces (taille de crochet, fil changé, piège à éviter) t'aidera la prochaine fois, ou aidera une amie.":"Noting your tips (hook size, yarn swap, trap to avoid) will help you next time, or help a friend.","Atteins ton objectif perso":"Reach your personal goal","Un objectif atteint, même petit, donne envie de continuer. Pas d'objectif ? C'est le moment d'en choisir un dans ton Parcours.":"Reaching a goal, even a small one, makes you want to keep going. No goal yet? Now's the time to pick one in your Progress.","Crochète samedi et dimanche":"Crochet on Saturday and Sunday","Le week-end, on a souvent un peu plus de temps : parfait pour avancer tranquillement, sans se presser.":"At the weekend there's often a bit more time: perfect for moving forward calmly, without rushing.","Crochète 3 jours de suite":"Crochet 3 days in a row","Trois jours d'affilée, c'est le début d'une habitude : le crochet devient un petit rituel.":"Three days in a row is the start of a habit: crochet becomes a little ritual.","Fais une séance avant 10 h":"Do a session before 10 am","Le matin, l'esprit est frais : idéal pour compter les mailles et suivre un schéma sans erreur.":"In the morning your mind is fresh: ideal for counting stitches and following a chart without mistakes.","Reprends un ouvrage pas touché depuis 2 semaines":"Pick up a project you haven't touched in 2 weeks","Les ouvrages oubliés méritent une seconde chance : on est souvent plus près de la fin qu'on ne le croit.":"Forgotten projects deserve a second chance: you're often closer to the end than you think.","Commence une nouvelle tapisserie":"Start a new tapestry","Préparer le prochain ouvrage garde la motivation : tu sais déjà ce qui t'attend une fois l'actuel fini.":"Preparing your next project keeps you motivated: you already know what's waiting once the current one is done.","Compte 50 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »).":"Count 50 rounds with the tutorial counter (steps like \"Rounds 5 to 12\").","Mille tours comptés":"A thousand rounds counted","Compte 1 000 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »), par exemple pour des amigurumis.":"Count 1,000 rounds with the tutorial counter (steps like \"Rounds 5 to 12\"), for example for amigurumi.","Une nouvelle version de MyStitches est prête.":"A new version of MyStitches is ready.","Mettre à jour":"Update","Légendes":"Legends","Légende":"Legend","Pour celles et ceux qui crochètent sans compter, ou qui se lancent dans des projets géants.":"For those who crochet nonstop, or take on giant projects.","Maître du crochet":"Crochet master","Légende du crochet":"Crochet legend","Niveau suivant dans":"Next level in","points":"points","20 points par badge, 100 par Légende":"20 points per badge, 100 per Legend","Couronne":"Crown","Trophée":"Trophy","Flamme":"Flame","Diamant":"Diamond","Folie des grandeurs":"Delusions of grandeur","Commence une tapisserie de plus de 20 000 mailles.":"Start a tapestry with more than 20,000 stitches.","Tapisserie géante":"Giant tapestry","Termine une tapisserie de plus de 20 000 mailles.":"Finish a tapestry with more than 20,000 stitches.","Dix mille mailles":"Ten thousand stitches","Coche 10 000 mailles de tapisserie.":"Tick 10,000 tapestry stitches.","Cinquante mille mailles":"Fifty thousand stitches","Coche 50 000 mailles de tapisserie.":"Tick 50,000 tapestry stitches.","Un quart de million":"A quarter of a million","Coche 250 000 mailles de tapisserie.":"Tick 250,000 tapestry stitches.","Mille rangs":"A thousand rows","Termine 1 000 rangs de tapisserie.":"Finish 1,000 tapestry rows.","Cinq mille rangs":"Five thousand rows","Termine 5 000 rangs de tapisserie.":"Finish 5,000 tapestry rows.","Cent heures":"A hundred hours","Cumule 100 h de chrono.":"Reach 100 hours on the timer.","Cinq cents heures":"Five hundred hours","Cumule 500 h de chrono.":"Reach 500 hours on the timer.","Ultra-marathon":"Ultramarathon","Fais une séance de 3 h d'affilée.":"Do a 3-hour session in one go.","Cent jours de suite":"A hundred days in a row","Crochète 100 jours de suite.":"Crochet 100 days in a row.","Une année entière":"A whole year","Crochète 365 jours de suite.":"Crochet 365 days in a row.","Atelier en folie":"Crazy workshop","Termine 25 ouvrages.":"Finish 25 projects.","Mille tours":"A thousand rounds","Compte 1 000 tours avec le compteur.":"Count 1,000 rounds with the counter.","Six mois de défis":"Six months of challenges","Relève 26 défis de la semaine.":"Complete 26 challenges of the week.","Constance absolue":"Unstoppable","Atteins ton objectif 100 fois.":"Reach your goal 100 times.","Parcours":"Progress","Réglages":"Settings","Niveau maximum atteint !":"Maximum level reached!","Prochain niveau :":"Next level:","Comment gagner des points ?":"How do I earn points?","1 point par minute de crochet":"1 point per minute of crochet","3 points par rang de tapisserie":"3 points per tapestry row","2 points par étape de tuto":"2 points per tutorial step","50 points par ouvrage fini":"50 points per finished project","20 points par badge":"20 points per badge","Mon objectif":"My goal","Aucun":"None","Par jour":"Per day","Par semaine":"Per week","Temps de crochet visé":"Target crochet time","Fixe-toi un temps de crochet, par jour ou par semaine. Pas de pression : c'est juste un repère, qui se remplit tout seul avec le chrono.":"Set yourself a crochet time, per day or per week. No pressure: it's just a marker, and it fills up on its own with the timer.","Défi de la semaine":"Challenge of the week","Relevé ✓":"Done ✓","Pourquoi ce défi ?":"Why this challenge?","Un nouveau défi chaque lundi.":"A new challenge every Monday.","Objectif du jour":"Today's goal","Objectif de la semaine":"This week's goal","Fixe-toi un objectif ›":"Set yourself a goal ›","Obtenu":"Earned","Objectif atteint, bravo !":"Goal reached, well done!","Défi de la semaine relevé !":"Challenge of the week done!","Badges":"Badges","Pelote neuve":"New ball of yarn","Chaînette":"Chain stitch","Maille coulée":"Slip stitch","Maille serrée":"Single crochet","Demi-bride":"Half double crochet","Bride":"Double crochet","Double bride":"Treble crochet","Point popcorn":"Popcorn stitch","Granny square":"Granny square","Amigurumi":"Amigurumi","Chef-d'œuvre":"Masterpiece","Crochète 4 jours différents":"Crochet on 4 different days","Fais une séance de 30 min d'affilée":"Do a 30-minute session in one go","Avance de 10 rangs ou étapes":"Move forward 10 rows or steps","Crochète 2 h dans la semaine":"Crochet 2 hours this week","Termine un ouvrage commencé":"Finish a project you started","Compte 20 tours avec le compteur":"Count 20 rounds with the counter","Essaie un nouveau tuto vidéo":"Try a new video tutorial","Des petites séances régulières font plus progresser qu'une longue séance de temps en temps : les gestes deviennent automatiques.":"Short, regular sessions help you improve more than one long session now and then: the movements become automatic.","Il faut quelques minutes pour trouver son rythme. Après, la tension du fil devient plus régulière et l'ouvrage plus joli.":"It takes a few minutes to find your rhythm. After that, your yarn tension gets more even and your work looks nicer.","Avancer un peu chaque semaine évite que les ouvrages restent au fond du panier.":"Moving forward a little every week keeps projects from staying at the bottom of the basket.","Te réserver du temps rend le crochet plus présent dans ta semaine, sans pression : c'est un moment pour toi.":"Setting time aside makes crochet part of your week, without pressure: it's time for you.","Finir un ouvrage donne un vrai coup de motivation, et libère de la place pour le suivant.":"Finishing a project gives you a real motivation boost, and makes room for the next one.","Compter tes tours évite de recompter les mailles à la fin : moins d'erreurs, moins de rangs à défaire.":"Counting your rounds saves recounting stitches at the end: fewer mistakes, fewer rows to undo.","Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.":"A new tutorial often means a new stitch or technique to add to your collection.","Première maille":"First stitch","Coche ta première maille ou étape.":"Tick your first stitch or step.","Premier rang":"First row","Termine un rang de tapisserie.":"Finish a tapestry row.","Première leçon":"First lesson","Ajoute ton premier tuto vidéo.":"Add your first video tutorial.","Ouvrage fini":"Project finished","Termine un projet ou un tuto.":"Finish a project or a tutorial.","Belle collection":"Lovely collection","Termine 5 ouvrages.":"Finish 5 projects.","Une heure au crochet":"One hour of crochet","Cumule 1 h de chrono.":"Reach 1 hour on the timer.","Dix heures":"Ten hours","Cumule 10 h de chrono.":"Reach 10 hours on the timer.","Cinquante heures":"Fifty hours","Cumule 50 h de chrono.":"Reach 50 hours on the timer.","Trois jours de suite":"Three days in a row","Crochète 3 jours de suite.":"Crochet 3 days in a row.","Une semaine sans lâcher":"A whole week","Crochète 7 jours de suite.":"Crochet 7 days in a row.","Un mois de crochet":"A month of crochet","Crochète 30 jours de suite.":"Crochet 30 days in a row.","Marathon":"Marathon","Fais une séance d'1 h d'affilée.":"Do a 1-hour session in one go.","Cent rangs":"A hundred rows","Termine 100 rangs de tapisserie.":"Finish 100 tapestry rows.","Mille mailles":"A thousand stitches","Coche 1 000 mailles de tapisserie.":"Tick 1,000 tapestry stitches.","Compteur de tours":"Round counter","Compte 50 tours avec le compteur.":"Count 50 rounds with the counter.","Petites notes":"Little notes","Écris une note sur une étape.":"Write a note on a step.","Objectif atteint":"Goal reached","Atteins ton objectif perso.":"Reach your personal goal.","Régularité":"Consistency","Atteins ton objectif 10 fois.":"Reach your goal 10 times.","Défi relevé":"Challenge done","Relève un défi de la semaine.":"Complete a challenge of the week.","Cinq défis":"Five challenges","Relève 5 défis de la semaine.":"Complete 5 challenges of the week.","Touche perso":"Personal touch","Choisis ton prénom et ton avatar.":"Choose your first name and avatar.","Partout avec moi":"Everywhere with me","Crée un compte pour synchroniser tes appareils.":"Create an account to sync your devices.","Cœur en pixels":"Pixel heart","Mouton":"Sheep","Ourson amigurumi":"Amigurumi bear","Champignon":"Mushroom","Chat":"Cat","Ciseaux":"Scissors","Aiguille à laine":"Yarn needle","Bouton":"Button","Recadrer la photo":"Crop the photo","Fais glisser la photo et zoome pour choisir la partie à garder.":"Drag the photo and zoom to choose the part to keep.","Aperçu du recadrage":"Crop preview","Zoom":"Zoom","Valider":"Done","Ajouter une photo":"Add a photo","Changer la photo":"Change the photo","Retirer la photo":"Remove the photo","Touche ta photo pour la changer.":"Tap your photo to change it.","Touche + pour mettre ta propre photo.":"Tap + to use your own photo.","Photo enregistrée":"Photo saved","Photo retirée":"Photo removed","Apparence":"Appearance","Auto":"Auto","Clair":"Light","Sombre":"Dark","Auto suit le réglage clair ou sombre de ton téléphone.":"Auto follows your phone's light or dark setting.","Rose":"Rose","Lavande":"Lavender","Océan":"Ocean","Terracotta":"Terracotta","Prune":"Plum",
+"Forêt":"Forest","Ouvrage fini, bravo !":"Project finished, well done!","Ajouter une photo":"Add a photo","Prends-le en photo pour le garder dans ta galerie : «":"Take a photo of it to keep in your gallery: “","Une photo de «":"A photo of “","» pour ta galerie.":"” for your gallery.","»":"”","Choisir une photo":"Choose a photo","Plus tard":"Later","Photo gardée pour cette fois seulement : la mémoire de l'appareil est pleine":"Photo kept for now only: the device storage is full","Première photo dans ta galerie !":"First photo in your gallery!","Photo ajoutée à ta galerie":"Photo added to your gallery","Ma galerie":"My gallery","Ajouter":"Add","Ta galerie est vide pour l'instant":"Your gallery is empty for now","Quand tu finis un ouvrage, l'appli te propose de le prendre en photo. Tu peux aussi ajouter une photo avec « Ajouter », ou depuis le menu ⋯ d'un projet ou d'un tuto.":"When you finish a project, the app offers to take a photo of it. You can also add a photo with “Add”, or from the ⋯ menu of a project or tutorial.","Les photos sont sur cet appareil et sur ton compte.":"The photos are on this device and on your account.","Les photos restent sur cet appareil (elles ne sont pas dans la sauvegarde texte). Crée un compte pour les retrouver sur tes autres appareils.":"The photos stay on this device (they're not in the text backup). Create an account to find them on your other devices.","Photo pas encore arrivée sur cet appareil":"Photo not on this device yet","Commence d'abord un projet ou un tuto":"Start a project or a tutorial first","Photo de quel ouvrage ?":"A photo of which project?","Fini":"Finished","Tapisserie":"Tapestry","Partager":"Share","Ouvrir le projet":"Open the project","Ouvrir le tuto":"Open the tutorial","Supprimer la photo":"Delete the photo","Supprimer cette photo de ta galerie ? Cette action est définitive.":"Delete this photo from your gallery? This can't be undone.","Photo supprimée":"Photo deleted","Le partage n'est pas possible ici : la photo est téléchargée":"Sharing isn't available here: the photo is downloaded","Prends tes ouvrages finis en photo":"Take photos of your finished projects","Ma première expo":"My first exhibition","Prends un ouvrage en photo pour ta galerie.":"Take a photo of a project for your gallery.","Galerie d'art":"Art gallery","Mets 10 photos dans ta galerie.":"Put 10 photos in your gallery.","Musée du crochet":"Crochet museum","Mets 50 photos dans ta galerie.":"Put 50 photos in your gallery.","Appareil photo":"Camera","» ?":"”?","Vidéo YouTube":"YouTube video","Tuto écrit":"Written pattern","Coller le texte":"Paste the text","Lien d'un site":"Website link","Photo d'une page":"Photo of a page","Le patron (copie-colle le texte)":"The pattern (copy and paste the text)","Tête :\nTr 1 : 6 ms dans un cercle magique (6)\nTr 2 : 6 aug (12)\n…":"Head:\nRnd 1: 6 sc in a magic ring (6)\nRnd 2: 6 inc (12)\n…","Lien de la page du patron":"Link to the pattern page","Marche avec les patrons gratuits affichés sur une page web. Pas avec les pages qui demandent de se connecter, les patrons payants ou les PDF : dans ce cas, copie le texte et choisis « Coller le texte ».":"Works with free patterns shown on a web page. Not with pages that need you to sign in, paid patterns or PDFs: in that case, copy the text and choose “Paste the text”.","Photo d'une page de patron (livre, magazine, feuille). Jusqu'à 6 pages, dans l'ordre.":"Photo of a pattern page (book, magazine, sheet). Up to 6 pages, in order.","Prendre en photo":"Take a photo","Choisir une image":"Choose an image","Aucune photo pour l'instant.":"No photo yet.","Tu pourras changer ensuite sur le tuto. Gemini range le patron en étapes à cocher, avec les parties (Tête, Bras…) ; ça prend en général moins d'une minute.":"You can change this later on the tutorial. Gemini sorts the pattern into steps to tick, with the parts (Head, Arms…); it usually takes less than a minute.","Écrire les étapes avec Gemini":"Write the steps with Gemini","Découper sans Gemini (une ligne = une étape)":"Split without Gemini (one line = one step)","Colle d'abord le texte du patron":"Paste the pattern text first","Étapes prêtes : corrige le titre ou une ligne avec ⋯ si besoin":"Steps ready: fix the title or a line with ⋯ if needed","Ce lien ne ressemble pas à une adresse de site (https://…)":"This doesn't look like a website address (https://…)","Les PDF ne marchent pas par lien : copie le texte ou prends une photo de la page":"PDFs don't work as a link: copy the text or take a photo of the page","Ajoute d'abord une photo de la page":"Add a photo of the page first","Gemini lit la page…":"Gemini is reading the page…","Gemini lit la photo…":"Gemini is reading the photo…","Gemini range le patron…":"Gemini is sorting the pattern…","Gemini n'a pas pu lire cette page (connexion demandée, patron payant ou site qui bloque). Copie le texte du patron et choisis « Coller le texte ».":"Gemini couldn't read this page (sign-in needed, paid pattern or the site blocks it). Copy the pattern text and choose “Paste the text”.","Gemini n'a pas pu lire cette page. Copie le texte du patron et choisis « Coller le texte ».":"Gemini couldn't read this page. Copy the pattern text and choose “Paste the text”.","Gemini n'a trouvé aucune étape sur la photo. Essaie une photo plus nette, bien à plat et éclairée.":"Gemini found no steps in the photo. Try a sharper photo, flat and well lit.","Gemini n'a trouvé aucune étape dans ce patron.":"Gemini found no steps in this pattern.","Attention : ce n'est peut-être pas un patron de crochet":"Careful: this may not be a crochet pattern","Étapes prêtes : vérifie-les avec le patron à côté":"Steps ready: check them with the pattern beside you","6 pages au maximum":"6 pages at most","Cette image ne s'ouvre pas":"This image won't open","le patron en ligne":"the online pattern",". Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.":". They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.","Étapes écrites par une IA d'après ta photo du patron. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.":"Steps written by AI from your photo of the pattern. They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.","Étapes rangées par une IA d'après le texte que tu as collé. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.":"Steps sorted by AI from the text you pasted. They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.","Étapes tirées du texte que tu as collé. Corrige-les avec ⋯ si besoin.":"Steps taken from the text you pasted. Fix them with ⋯ if needed.","Retour à l'exemplaire d'avant":"Back to the previous one","Combien de fois faire «":"How many times to make “","Par exemple 2 pour deux oreilles. Quand la dernière étape d'un exemplaire est cochée, les étapes de cette partie se décochent pour le suivant (tes notes restent).":"For example 2 for two ears. When the last step of one is ticked, this part's steps are unticked for the next one (your notes stay).","Un de moins":"One less","Un de plus":"One more","Faire cette partie plusieurs fois":"Make this part several times","Refaire ce projet (nouvelle copie)":"Make this project again (new copy)","Refaire ce tuto (nouvelle copie)":"Make this tutorial again (new copy)","Nouvelle copie : tu repars de zéro, l'original est gardé.":"New copy: you start from scratch, the original is kept.","Nouvelle copie : tu repars de zéro, tes notes sont gardées.":"New copy: you start from scratch, your notes are kept.","Écris une note sur une étape":"Write a note on a step","Compte 20 tours avec le compteur des tutos":"Count 20 rounds with the tutorial counter","Crochète au moins 10 min, 3 jours différents":"Crochet at least 10 min on 3 different days","Dix minutes suffisent pour garder la main : c'est la régularité qui fait progresser, pas la durée.":"Ten minutes is enough to keep your hand in: it's regularity that makes you improve, not duration.","Crochète 4 h dans la semaine":"Crochet 4 hours this week","Une grosse semaine de crochet, c'est le moment de voir un ouvrage avancer pour de vrai.":"A big crochet week is the time to see a project really move forward.","Fais une séance d'1 h d'affilée":"Do a 1-hour session in one go","Une longue séance permet d'entrer dans une bulle : le geste devient fluide et on ne regarde plus le temps.":"A long session lets you get into a bubble: the movement becomes fluid and you stop watching the clock.","Termine 20 rangs de tapisserie":"Finish 20 tapestry rows","En tapisserie, ce sont les rangs qui font apparaître le motif : à 20 rangs, on voit vraiment la différence.":"In tapestry, rows are what make the pattern appear: after 20 rows, you really see the difference.","Coche 5 étapes de tuto":"Tick 5 tutorial steps","Suivre un tuto étape par étape, c'est le meilleur moyen d'apprendre sans se perdre.":"Following a tutorial step by step is the best way to learn without getting lost.","Coche 500 mailles de tapisserie":"Tick 500 tapestry stitches","500 mailles, c'est un vrai morceau de motif : de quoi voir ton dessin prendre forme.":"500 stitches is a real piece of the pattern: enough to see your design take shape.","Noter tes astuces (taille de crochet, fil changé, piège à éviter) t'aidera la prochaine fois, ou aidera une amie.":"Noting your tips (hook size, yarn swap, trap to avoid) will help you next time, or help a friend.","Atteins ton objectif perso":"Reach your personal goal","Un objectif atteint, même petit, donne envie de continuer. Pas d'objectif ? C'est le moment d'en choisir un dans ton Parcours.":"Reaching a goal, even a small one, makes you want to keep going. No goal yet? Now's the time to pick one in your Progress.","Crochète samedi et dimanche":"Crochet on Saturday and Sunday","Le week-end, on a souvent un peu plus de temps : parfait pour avancer tranquillement, sans se presser.":"At the weekend there's often a bit more time: perfect for moving forward calmly, without rushing.","Crochète 3 jours de suite":"Crochet 3 days in a row","Trois jours d'affilée, c'est le début d'une habitude : le crochet devient un petit rituel.":"Three days in a row is the start of a habit: crochet becomes a little ritual.","Fais une séance avant 10 h":"Do a session before 10 am","Le matin, l'esprit est frais : idéal pour compter les mailles et suivre un schéma sans erreur.":"In the morning your mind is fresh: ideal for counting stitches and following a chart without mistakes.","Reprends un ouvrage pas touché depuis 2 semaines":"Pick up a project you haven't touched in 2 weeks","Les ouvrages oubliés méritent une seconde chance : on est souvent plus près de la fin qu'on ne le croit.":"Forgotten projects deserve a second chance: you're often closer to the end than you think.","Commence une nouvelle tapisserie":"Start a new tapestry","Préparer le prochain ouvrage garde la motivation : tu sais déjà ce qui t'attend une fois l'actuel fini.":"Preparing your next project keeps you motivated: you already know what's waiting once the current one is done.","Compte 50 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »).":"Count 50 rounds with the tutorial counter (steps like \"Rounds 5 to 12\").","Mille tours comptés":"A thousand rounds counted","Compte 1 000 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »), par exemple pour des amigurumis.":"Count 1,000 rounds with the tutorial counter (steps like \"Rounds 5 to 12\"), for example for amigurumi.","Une nouvelle version de MyStitches est prête.":"A new version of MyStitches is ready.","Mettre à jour":"Update","Légendes":"Legends","Légende":"Legend","Pour celles et ceux qui crochètent sans compter, ou qui se lancent dans des projets géants.":"For those who crochet nonstop, or take on giant projects.","Maître du crochet":"Crochet master","Légende du crochet":"Crochet legend","Niveau suivant dans":"Next level in","points":"points","20 points par badge, 100 par Légende":"20 points per badge, 100 per Legend","Couronne":"Crown","Trophée":"Trophy","Flamme":"Flame","Diamant":"Diamond","Folie des grandeurs":"Delusions of grandeur","Commence une tapisserie de plus de 20 000 mailles.":"Start a tapestry with more than 20,000 stitches.","Tapisserie géante":"Giant tapestry","Termine une tapisserie de plus de 20 000 mailles.":"Finish a tapestry with more than 20,000 stitches.","Dix mille mailles":"Ten thousand stitches","Coche 10 000 mailles de tapisserie.":"Tick 10,000 tapestry stitches.","Cinquante mille mailles":"Fifty thousand stitches","Coche 50 000 mailles de tapisserie.":"Tick 50,000 tapestry stitches.","Un quart de million":"A quarter of a million","Coche 250 000 mailles de tapisserie.":"Tick 250,000 tapestry stitches.","Mille rangs":"A thousand rows","Termine 1 000 rangs de tapisserie.":"Finish 1,000 tapestry rows.","Cinq mille rangs":"Five thousand rows","Termine 5 000 rangs de tapisserie.":"Finish 5,000 tapestry rows.","Cent heures":"A hundred hours","Cumule 100 h de chrono.":"Reach 100 hours on the timer.","Cinq cents heures":"Five hundred hours","Cumule 500 h de chrono.":"Reach 500 hours on the timer.","Ultra-marathon":"Ultramarathon","Fais une séance de 3 h d'affilée.":"Do a 3-hour session in one go.","Cent jours de suite":"A hundred days in a row","Crochète 100 jours de suite.":"Crochet 100 days in a row.","Une année entière":"A whole year","Crochète 365 jours de suite.":"Crochet 365 days in a row.","Atelier en folie":"Crazy workshop","Termine 25 ouvrages.":"Finish 25 projects.","Mille tours":"A thousand rounds","Compte 1 000 tours avec le compteur.":"Count 1,000 rounds with the counter.","Six mois de défis":"Six months of challenges","Relève 26 défis de la semaine.":"Complete 26 challenges of the week.","Constance absolue":"Unstoppable","Atteins ton objectif 100 fois.":"Reach your goal 100 times.","Parcours":"Progress","Réglages":"Settings","Niveau maximum atteint !":"Maximum level reached!","Prochain niveau :":"Next level:","Comment gagner des points ?":"How do I earn points?","1 point par minute de crochet":"1 point per minute of crochet","3 points par rang de tapisserie":"3 points per tapestry row","2 points par étape de tuto":"2 points per tutorial step","50 points par ouvrage fini":"50 points per finished project","20 points par badge":"20 points per badge","Mon objectif":"My goal","Aucun":"None","Par jour":"Per day","Par semaine":"Per week","Temps de crochet visé":"Target crochet time","Fixe-toi un temps de crochet, par jour ou par semaine. Pas de pression : c'est juste un repère, qui se remplit tout seul avec le chrono.":"Set yourself a crochet time, per day or per week. No pressure: it's just a marker, and it fills up on its own with the timer.","Défi de la semaine":"Challenge of the week","Relevé ✓":"Done ✓","Pourquoi ce défi ?":"Why this challenge?","Un nouveau défi chaque lundi.":"A new challenge every Monday.","Objectif du jour":"Today's goal","Objectif de la semaine":"This week's goal","Fixe-toi un objectif ›":"Set yourself a goal ›","Obtenu":"Earned","Objectif atteint, bravo !":"Goal reached, well done!","Défi de la semaine relevé !":"Challenge of the week done!","Badges":"Badges","Pelote neuve":"New ball of yarn","Chaînette":"Chain stitch","Maille coulée":"Slip stitch","Maille serrée":"Single crochet","Demi-bride":"Half double crochet","Bride":"Double crochet","Double bride":"Treble crochet","Point popcorn":"Popcorn stitch","Granny square":"Granny square","Amigurumi":"Amigurumi","Chef-d'œuvre":"Masterpiece","Crochète 4 jours différents":"Crochet on 4 different days","Fais une séance de 30 min d'affilée":"Do a 30-minute session in one go","Avance de 10 rangs ou étapes":"Move forward 10 rows or steps","Crochète 2 h dans la semaine":"Crochet 2 hours this week","Termine un ouvrage commencé":"Finish a project you started","Compte 20 tours avec le compteur":"Count 20 rounds with the counter","Essaie un nouveau tuto":"Try a new tutorial","Des petites séances régulières font plus progresser qu'une longue séance de temps en temps : les gestes deviennent automatiques.":"Short, regular sessions help you improve more than one long session now and then: the movements become automatic.","Il faut quelques minutes pour trouver son rythme. Après, la tension du fil devient plus régulière et l'ouvrage plus joli.":"It takes a few minutes to find your rhythm. After that, your yarn tension gets more even and your work looks nicer.","Avancer un peu chaque semaine évite que les ouvrages restent au fond du panier.":"Moving forward a little every week keeps projects from staying at the bottom of the basket.","Te réserver du temps rend le crochet plus présent dans ta semaine, sans pression : c'est un moment pour toi.":"Setting time aside makes crochet part of your week, without pressure: it's time for you.","Finir un ouvrage donne un vrai coup de motivation, et libère de la place pour le suivant.":"Finishing a project gives you a real motivation boost, and makes room for the next one.","Compter tes tours évite de recompter les mailles à la fin : moins d'erreurs, moins de rangs à défaire.":"Counting your rounds saves recounting stitches at the end: fewer mistakes, fewer rows to undo.","Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.":"A new tutorial often means a new stitch or technique to add to your collection.","Première maille":"First stitch","Coche ta première maille ou étape.":"Tick your first stitch or step.","Premier rang":"First row","Termine un rang de tapisserie.":"Finish a tapestry row.","Première leçon":"First lesson","Ajoute ton premier tuto (vidéo ou écrit).":"Add your first tutorial (video or written).","Ouvrage fini":"Project finished","Termine un projet ou un tuto.":"Finish a project or a tutorial.","Belle collection":"Lovely collection","Termine 5 ouvrages.":"Finish 5 projects.","Une heure au crochet":"One hour of crochet","Cumule 1 h de chrono.":"Reach 1 hour on the timer.","Dix heures":"Ten hours","Cumule 10 h de chrono.":"Reach 10 hours on the timer.","Cinquante heures":"Fifty hours","Cumule 50 h de chrono.":"Reach 50 hours on the timer.","Trois jours de suite":"Three days in a row","Crochète 3 jours de suite.":"Crochet 3 days in a row.","Une semaine sans lâcher":"A whole week","Crochète 7 jours de suite.":"Crochet 7 days in a row.","Un mois de crochet":"A month of crochet","Crochète 30 jours de suite.":"Crochet 30 days in a row.","Marathon":"Marathon","Fais une séance d'1 h d'affilée.":"Do a 1-hour session in one go.","Cent rangs":"A hundred rows","Termine 100 rangs de tapisserie.":"Finish 100 tapestry rows.","Mille mailles":"A thousand stitches","Coche 1 000 mailles de tapisserie.":"Tick 1,000 tapestry stitches.","Compteur de tours":"Round counter","Compte 50 tours avec le compteur.":"Count 50 rounds with the counter.","Petites notes":"Little notes","Écris une note sur une étape.":"Write a note on a step.","Objectif atteint":"Goal reached","Atteins ton objectif perso.":"Reach your personal goal.","Régularité":"Consistency","Atteins ton objectif 10 fois.":"Reach your goal 10 times.","Défi relevé":"Challenge done","Relève un défi de la semaine.":"Complete a challenge of the week.","Cinq défis":"Five challenges","Relève 5 défis de la semaine.":"Complete 5 challenges of the week.","Touche perso":"Personal touch","Choisis ton prénom et ton avatar.":"Choose your first name and avatar.","Partout avec moi":"Everywhere with me","Crée un compte pour synchroniser tes appareils.":"Create an account to sync your devices.","Cœur en pixels":"Pixel heart","Mouton":"Sheep","Ourson amigurumi":"Amigurumi bear","Champignon":"Mushroom","Chat":"Cat","Ciseaux":"Scissors","Aiguille à laine":"Yarn needle","Bouton":"Button","Recadrer la photo":"Crop the photo","Fais glisser la photo et zoome pour choisir la partie à garder.":"Drag the photo and zoom to choose the part to keep.","Aperçu du recadrage":"Crop preview","Zoom":"Zoom","Valider":"Done","Ajouter une photo":"Add a photo","Changer la photo":"Change the photo","Retirer la photo":"Remove the photo","Touche ta photo pour la changer.":"Tap your photo to change it.","Touche + pour mettre ta propre photo.":"Tap + to use your own photo.","Photo enregistrée":"Photo saved","Photo retirée":"Photo removed","Apparence":"Appearance","Auto":"Auto","Clair":"Light","Sombre":"Dark","Auto suit le réglage clair ou sombre de ton téléphone.":"Auto follows your phone's light or dark setting.","Rose":"Rose","Lavande":"Lavender","Océan":"Ocean","Terracotta":"Terracotta","Prune":"Plum",
 "Initiale":"Initial","Pelote":"Yarn ball","Crochet":"Hook","Cœur":"Heart","Fleur":"Flower","Étoile":"Star","Papillon":"Butterfly","Lune":"Moon","Feuille":"Leaf","Mon compte":"My account","Compte synchronisé":"Account synced","Synchroniser avec un compte":"Sync with an account",
 "Retrouve tes projets sur tous tes appareils":"Get your projects on all your devices","Tes projets sont sur cet appareil et sur ton compte.":"Your projects are on this device and in your account.",
 "Synchronisation…":"Syncing…","Pas encore synchronisé":"Not synced yet","Synchronisé à l'instant":"Synced just now","Hors ligne : la synchro reprendra plus tard.":"Offline: sync will resume later.",
@@ -450,6 +474,16 @@ const EN_RX=[
 [/^· étape (\d+) sur (\d+)$/,'· step $1 of $2'],
 [/^Étape (\d+) sur (\d+)/,'Step $1 of $2'],
 [/^Terminé(?= |$)/,'Done'],
+[/^· (\d+)\/(\d+) · étape (\d+) sur (\d+)$/,'· $1/$2 · step $3 of $4'],
+[/^(\d+) photos? de tes ouvrages$/,(m,n)=>n+(n>1?' photos':' photo')+' of your projects'],
+[/^Photo du (.+?)( · (.+) de crochet)?$/,(m,d,x,t)=>'Photo from '+d+(t?' · '+t+' of crochet':'')],
+
+[/^de (.+)\. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin\.$/,'by $1. They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.'],
+[/^Étapes écrites par une IA d'après ta photo du patron de (.+)\. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin\.$/,'Steps written by AI from your photo of the pattern by $1. They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.'],
+[/^Étapes rangées par une IA d'après le texte que tu as collé \(patron de (.+)\)\. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin\.$/,'Steps sorted by AI from the text you pasted, pattern by $1. They may contain mistakes: keep the pattern handy, and fix them with ⋯ if needed.'],
+[/^Retirer la page (\d+)$/,'Remove page $1'],[/^Exemplaires de cette partie : (\d+)$/,'Copies of this part: $1'],
+[/^(.+) : (\d+)(?:er|e) sur (\d+) fini ! On passe au (\d+)e\. \(Annuler pour revenir\)$/,'$1: number $2 of $3 done! On to number $4. (Undo to go back)'],
+
 [/^Niveau (\d+)$/,'Level $1'],[/^\((\d+) points\)$/,'($1 points)'],[/^Nouveau badge : (.+)$/,(m,n)=>'New badge: '+(EN[n]||n)],[/^Nouvelle Légende : (.+)$/,(m,n)=>'New Legend: '+(EN[n]||n)],
 [/^(.+) sur (.+) aujourd'hui$/,'$1 of $2 today'],[/^(.+) sur (.+) cette semaine$/,'$1 of $2 this week'],[/^(\d.*) sur (\d.*)$/,'$1 of $2'],[/^Objectif atteint (\d+) fois$/,(m,n)=>'Goal reached '+n+(n==='1'?' time':' times')],[/^Obtenu le (.+)$/,'Earned on $1'],
 [/^Bonjour (.+) !$/,'Hello $1!'],[/^Bonsoir (.+) !$/,'Good evening $1!'],
@@ -697,7 +731,7 @@ function cellFromEvent(cv,p,e){
   return(c>=0&&c<p.cols&&rr>=0&&rr<p.rows)?rr*p.cols+c:-1;
 }
 function bindCanvas(getP,getMode,h){
-  const cv=$('#cv'),wrap=$('#gwrap');let st=null;
+  const cv=$('#cv'),wrap=$('#gwrap');let st=null;bindPinch();
   cv.addEventListener('pointerdown',e=>{
     const m=getMode(),i=cellFromEvent(cv,getP(),e);
     if(m==='pen'){if(i<0)return;cv.setPointerCapture(e.pointerId);st={pen:true};h.penStart(i)}
@@ -711,7 +745,7 @@ function bindCanvas(getP,getMode,h){
   const end=e=>{
     if(!st)return;const s=st;st=null;
     if(s.pen){h.penEnd();return}
-    if(e.type==='pointerup'&&!s.moved&&Date.now()-s.t<500&&s.i>=0&&Math.abs(wrap.scrollLeft-s.sl)<3&&Math.abs(wrap.scrollTop-s.stp)<3){
+    if(e.type==='pointerup'&&!s.moved&&Date.now()-pinchT>400&&Date.now()-s.t<500&&s.i>=0&&Math.abs(wrap.scrollLeft-s.sl)<3&&Math.abs(wrap.scrollTop-s.stp)<3){
       if(s.m==='view'){if(h.viewTap)h.viewTap()}else h.tap(s.i);
     }
   };
@@ -723,6 +757,25 @@ const IC={
 };
 function fabHTML(withCenter){
   return `<div class="fab"><button class="btn" data-act="zin" aria-label="Agrandir la grille">+</button><button class="btn" data-act="zout" aria-label="Réduire la grille">−</button><button class="btn" data-act="fit" aria-label="Tout voir">${IC.fit}</button>${withCenter?`<button class="btn" data-act="center" aria-label="Revenir à ma maille">${IC.center}</button>`:''}</div>`;
+}
+// « Refaire ce projet » : une copie toute neuve (progression, chrono et compteurs à zéro), l'original reste intact
+function copyName(name,taken){
+  const base=String(name).replace(/\s*\((\d+)\)$/,'');let n=1;
+  taken.forEach(x=>{if(x===base)n=Math.max(n,1);const m=String(x).match(/^(.*)\s\((\d+)\)$/);if(m&&m[1]===base)n=Math.max(n,+m[2])});
+  return base+' ('+(n+1)+')';
+}
+function duplicateProject(p){
+  const c=JSON.parse(JSON.stringify(Object.assign({},p,{grid:Array.from(p._g,v=>v.toString(36)).join(''),done:'0'.repeat(p.cols*p.rows)}),replacer));
+  Object.assign(c,{id:uid(),name:copyName(p.name,db.projects.map(x=>x.name)),hist:[],created:Date.now(),used:Date.now(),time:newTime()});
+  delete c.photos;hydrate(c);
+  db.projects.unshift(c);scheduleSave();return c;
+}
+function duplicateTuto(t){
+  const c=JSON.parse(JSON.stringify(t));
+  Object.assign(c,{id:uid(),hist:[],created:Date.now(),used:Date.now(),time:newTime()});
+  const taken=db.tutos.map(x=>TV(x).title);Object.values(c.v).forEach(v=>{v.title=copyName(v.title,taken.concat(Object.values(t.v).map(x=>x.title)))});
+  c.steps.forEach(x=>{x.d=0;delete x.c});if(c.reps)Object.values(c.reps).forEach(r=>{r.k=0});delete c.photos;
+  hydrateT(c);db.tutos.unshift(c);scheduleSave();return c;
 }
 function exportCopy(p){return Object.assign({},p,{hist:[],time:Object.assign({},p.time,{startedAt:null})})}
 const validProject=p=>p&&typeof p.grid==='string'&&typeof p.done==='string'&&p.cols>0&&p.rows>0&&Array.isArray(p.palette)&&p.grid.length===p.cols*p.rows&&p.done.length===p.grid.length;
@@ -752,11 +805,15 @@ function mountHome(){
 }
 function openProjectMenuHome(p){
   openSheet(`<h2 class="notr">${esc(p.name)}</h2><div class="stack">
+    <button class="btn" data-pm="photo">Ajouter une photo</button>
+    <button class="btn" data-pm="dup">Refaire ce projet (nouvelle copie)</button>
     <button class="btn" data-pm="bk">Sauvegarder ce projet (texte)</button>
     <button class="btn danger" data-pm="del">Supprimer ce projet</button>
     <button class="btn primary" data-pm="close">Fermer</button></div>`,root=>{
     root.querySelector('[data-pm=close]').onclick=closeSheet;
     root.querySelector('[data-pm=bk]').onclick=()=>openProjectBackup(p);
+    root.querySelector('[data-pm=photo]').onclick=()=>openAddPhoto('p',p,false);
+    root.querySelector('[data-pm=dup]').onclick=()=>{closeSheet();const c=duplicateProject(p);openProject(c);toast('Nouvelle copie : tu repars de zéro, l\'original est gardé.')};
     root.querySelector('[data-pm=del]').onclick=async()=>{
       if(await confirmBox(`Supprimer « ${p.name} » ? Cette action est définitive.`,'Supprimer',true)){
         db.projects=db.projects.filter(x=>x!==p);scheduleSave();mountHome();toast('Projet supprimé');
@@ -819,7 +876,7 @@ function penPaint(s,i){if(cur._d[i]!==s.v){cur._d[i]=s.v;s.list.push(i);if(!rafT
 function rowToast(before){
   const after=currentRow(cur);
   if(before!==null&&(after===null||after>before)){
-    toast(after===null?'Projet terminé, bravo !':`Rang ${before} terminé. Tourne l'ouvrage : rang ${after}.`);if(after===null)confetti();
+    toast(after===null?'Projet terminé, bravo !':`Rang ${before} terminé. Tourne l'ouvrage : rang ${after}.`);if(after===null){confetti();offerPhoto('p',cur)}
     if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
   }
 }
@@ -853,6 +910,7 @@ function updateWork(center){
   document.querySelectorAll('.modes [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#gwrap').classList.toggle('pencil',mode==='pen');
   if(center)ensureVisible(true);
+  placeFab();
 }
 function ensureVisible(force){
   const p=cur,w=$('#gwrap');if(!p||!w)return;
@@ -864,6 +922,39 @@ function ensureVisible(force){
   if(force||y<T+zoom*2||y>T+h-zoom*2)nt=Math.max(0,y-h*.5);
   if(force||x<L+zoom*2||x>L+wd-zoom*2)nl=Math.max(0,x-wd*.5);
   if(nt!==T||nl!==L)w.scrollTo({top:nt,left:nl,behavior:force?'auto':'smooth'});
+}
+// les boutons + / − / tout voir / ma maille passent à gauche quand la maille en cours est dessous
+function placeFab(){
+  const f=$('.fab'),w=$('#gwrap'),p=cur;if(!f||!w||view!=='work'||!p)return;
+  const k=currentRow(p);if(k===null){f.classList.remove('left');return}
+  const idx=rowCells(p,k),col=idx[Math.min(posInRow(p,k),idx.length-1)]%p.cols;
+  const x=ML+col*zoom-w.scrollLeft,y=MT+(p.rows-k)*zoom-w.scrollTop,pad=Math.max(12,zoom);
+  const fw=f.offsetWidth,fh=f.offsetHeight,W=w.clientWidth,H=w.clientHeight;
+  const hit=(x0)=>x+zoom>x0-pad&&x<x0+fw+pad&&y+zoom>H-8-fh-pad&&y<H-8+pad;
+  const onRight=hit(W-8-fw);f.classList.toggle('left',onRight&&!hit(8));
+}
+// zoom en pinçant (deux doigts) ou ctrl + molette, centré sur les doigts
+let pinchT=0;
+function zoomAround(nz,cx,cy){
+  nz=clamp(Math.round(nz),3,40);if(nz===zoom)return;
+  const w=$('#gwrap');if(!w)return;const r=w.getBoundingClientRect(),px=cx-r.left,py=cy-r.top;
+  const gx=(w.scrollLeft+px-ML)/zoom,gy=(w.scrollTop+py-MT)/zoom;
+  zoom=nz;if(view==='work')updateWork();else if(view==='editor')redrawEditor();else return;
+  w.scrollLeft=ML+gx*zoom-px;w.scrollTop=MT+gy*zoom-py;placeFab();
+}
+function bindPinch(){
+  const w=$('#gwrap');if(!w)return;let P=null,raf=0;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  w.addEventListener('touchstart',e=>{if(e.touches.length===2&&!w.classList.contains('pencil')){P={d:dist(e.touches),z:zoom};pinchT=Date.now();if(e.cancelable)e.preventDefault()}},{passive:false});
+  w.addEventListener('touchmove',e=>{
+    if(!P||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();pinchT=Date.now();
+    const t=e.touches,nz=P.z*dist(t)/P.d,mx=(t[0].clientX+t[1].clientX)/2,my=(t[0].clientY+t[1].clientY)/2;
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>zoomAround(nz,mx,my));
+  },{passive:false});
+  const end=e=>{if(e.touches.length<2&&P){P=null;pinchT=Date.now()}};
+  w.addEventListener('touchend',end);w.addEventListener('touchcancel',end);
+  w.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomAround(zoom*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY)},{passive:false});
+  let sr=0;w.addEventListener('scroll',()=>{cancelAnimationFrame(sr);sr=requestAnimationFrame(placeFab)},{passive:true});
 }
 function setZoom(z){
   zoom=clamp(z,3,40);
@@ -890,6 +981,8 @@ function openProjectMenu(){
     ${p.palette.map((c,i)=>`<tr><td>Reste en ${esc(c.label)}${c.name?' · '+esc(c.name):''}</td><td>${s.per[i].tot-s.per[i].done} sur ${s.per[i].tot}</td></tr>`).join('')}
    </table>
    <div class="stack">
+    <button class="btn" data-m="photo">Ajouter une photo</button>
+    <button class="btn" data-m="dup">Refaire ce projet (nouvelle copie)</button>
     <button class="btn" data-m="bk">Sauvegarder ce projet (texte)</button>
     <button class="btn" data-m="edit">Corriger les couleurs du schéma</button>
     <button class="btn danger" data-m="reset">Remettre la progression à zéro</button>
@@ -908,6 +1001,8 @@ function openProjectMenu(){
     root.querySelector('#mWake').onchange=e=>{db.settings.wake=e.target.checked;scheduleSave();wake(e.target.checked)};
     root.querySelector('[data-m=close]').onclick=()=>{closeHook=null;closeSheet();updateWork()};
     root.querySelector('[data-m=bk]').onclick=()=>{closeHook=null;openProjectBackup(p)};
+    root.querySelector('[data-m=photo]').onclick=()=>{closeHook=null;openAddPhoto('p',p,false)};
+    root.querySelector('[data-m=dup]').onclick=()=>{closeHook=null;closeSheet();leaveProject();const c=duplicateProject(p);openProject(c);toast('Nouvelle copie : tu repars de zéro, l\'original est gardé.')};
     root.querySelector('[data-m=edit]').onclick=()=>{
       closeHook=null;closeSheet();
       openEditor({title:'Corriger le schéma',cols:p.cols,rows:p.rows,g:Uint8Array.from(p._g),palette:p.palette,saveLabel:'Enregistrer',proj:p,
@@ -929,7 +1024,7 @@ function openProjectMenu(){
 
 /* ---------- sauvegarde manuelle ---------- */
 function openBackup(){
-  const txt=serialize({v:1,projects:db.projects.map(exportCopy),tutos:db.tutos.map(t=>Object.assign({},t,{hist:[],time:Object.assign({},t.time,{startedAt:null})})),settings:Object.assign({},db.settings,{gemKey:undefined,gemModel:undefined,gemModelFast:undefined})});
+  const txt=serialize({v:1,projects:db.projects.map(exportCopy),photos:undefined,tutos:db.tutos.map(t=>Object.assign({},t,{hist:[],time:Object.assign({},t.time,{startedAt:null})})),settings:Object.assign({},db.settings,{gemKey:undefined,gemModel:undefined,gemModelFast:undefined})});
   openSheet(`<h2>Sauvegarde</h2>
    <span class="lbl">Tous tes projets et tutos : copie ce texte et garde-le (notes, mail à toi-même).</span>
    <textarea id="bkOut" readonly>${esc(txt)}</textarea>
@@ -1151,6 +1246,10 @@ function lastUsed(){
   all.sort((a,b)=>(a.f-b.f)||(b.t-a.t));
   return all[0];
 }
+function galleryRow(){
+  const L=db.photos.slice().sort((a,b)=>b.at-a.at),n=L.length;
+  return `<button class="acct" data-act="gallery"><span class="ai" aria-hidden="true">${n?`<img data-pic="${L[0].id}" alt="">`:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${AV.camera.d}</svg>`}</span><span class="at"><b>Ma galerie</b><span class="lbl">${n?plural(n,'photo')+' de tes ouvrages':'Prends tes ouvrages finis en photo'}</span></span><span aria-hidden="true" style="color:var(--muted)">›</span></button>`;
+}
 function mountChoice(){
   view='choice';cur=null;curT=null;wake(false);
   const r=lastUsed();let rc='';
@@ -1158,11 +1257,11 @@ function mountChoice(){
     let name,det,pc;
     if(r.k==='p'){const st=stats(r.o),k=currentRow(r.o);name=r.o.name;pc=Math.round(st.d/st.n*100);det=k?'Rang '+k+' sur '+r.o.rows:'Terminé'}
     else{const k=tNow(r.o);name=TV(r.o).title;pc=tPct(r.o);det=k===null?'Terminé':'Étape '+(k+1)+' sur '+r.o.steps.length}
-    rc=`<button class="rcard" data-act="resume" data-k="${r.k}" data-id="${r.o.id}">${r.k==='p'?'<canvas id="rcv"></canvas>':`<span class="tthumb" aria-hidden="true">▶${r.o.vid?`<img data-yt="${r.o.vid}" alt="">`:''}</span>`}<span class="rinfo"><span class="rk">Reprendre</span><span class="rn notr">${esc(name)}</span><span class="prog"><i style="width:${pc}%"></i></span><span class="lbl">${det} · ${pc} % · ${fmtHM(timeTotal(r.o))}</span></span><span class="rgo" aria-hidden="true">→</span></button>`;
+    rc=`<button class="rcard" data-act="resume" data-k="${r.k}" data-id="${r.o.id}">${r.k==='p'?'<canvas id="rcv"></canvas>':`<span class="tthumb" aria-hidden="true">${r.o.src&&!r.o.vid?'✎':'▶'}${r.o.vid?`<img data-yt="${r.o.vid}" alt="">`:''}</span>`}<span class="rinfo"><span class="rk">Reprendre</span><span class="rn notr">${esc(name)}</span><span class="prog"><i style="width:${pc}%"></i></span><span class="lbl">${det} · ${pc} % · ${fmtHM(timeTotal(r.o))}</span></span><span class="rgo" aria-hidden="true">→</span></button>`;
   }
   // petit bilan : temps passé, rangs et étapes faits, ouvrages finis
   const all=db.projects.concat(db.tutos),tot=all.reduce((a,x)=>a+timeTotal(x),0);
-  const nDone=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0)+db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0);
+  const nDone=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0)+db.tutos.reduce((a,t)=>a+tCount(t).d,0);
   const nFin=db.projects.filter(p=>currentRow(p)===null).length+db.tutos.filter(t=>tNow(t)===null).length;
   const hs=`<button class="hstats" data-act="stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><b>${fmtHM(tot)}</b><span>de crochet</span></div><div><b>${nDone}</b><span>rangs et étapes faits</span></div><div><b>${nFin}</b><span>${nFin>1?'ouvrages finis':'ouvrage fini'}</span></div></button><button class="hmore" data-act="stats">Voir toutes les stats ›</button>`;
   app.innerHTML=`
@@ -1174,14 +1273,15 @@ function mountChoice(){
       ${weekCardHTML()}
       <div class="cgrid">
         <button class="ccard" data-act="goTap"><span class="ci">${IC2.grid}</span><span><span class="ct">Tapisserie</span><span class="cd">Suivre un schéma en grille, rang par rang</span><span class="cn">${plural(db.projects.length,'projet')}</span></span></button>
-        <button class="ccard" data-act="goTuto"><span class="ci">${IC2.play}</span><span><span class="ct">Tuto vidéo</span><span class="cd">Un lien YouTube devient des étapes à cocher</span><span class="cn">${plural(db.tutos.length,'tuto')}</span></span></button>
+        <button class="ccard" data-act="goTuto"><span class="ci">${IC2.play}</span><span><span class="ct">Tutos</span><span class="cd">Une vidéo YouTube ou un patron écrit devient des étapes à cocher</span><span class="cn">${plural(db.tutos.length,'tuto')}</span></span></button>
       </div>
+      ${galleryRow()}
       ${acctRow()}
     </div>
     <p class="hfoot">${FB_CONFIG&&sy.uid?'Tes projets sont sur cet appareil et sur ton compte.':'Tes projets restent sur cet appareil.'}</p>
   </div></div>`;
   if(r&&r.k==='p'){const cv=$('#rcv');if(cv)drawGrid(cv,r.o,{s:2,bare:true,dpr:1,mode:'work'})}
-  loadThumbs(app);
+  loadThumbs(app);loadPics(app);
 }
 /* ---------- carnet : statistiques de toute l'appli ---------- */
 function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
@@ -1201,9 +1301,9 @@ function mountStats(){
   const dm=new Map();sess.forEach(([b,e])=>{let t=b;while(t<e){const d0=dayStart(t),d1=new Date(d0);d1.setDate(d1.getDate()+1);const end=Math.min(e,d1.getTime());dm.set(d0,(dm.get(d0)||0)+end-t);t=end}});
   let best=0,run=0,prev=null;[...dm.keys()].filter(k=>dm.get(k)>=1000).sort((a,b)=>a-b).forEach(k=>{const p=prev&&new Date(prev);if(p)p.setDate(p.getDate()+1);run=p&&p.getTime()===k?run+1:1;best=Math.max(best,run);prev=k});
   const rows=db.projects.reduce((a,p)=>a+stats(p).rowsDone,0),stitches=db.projects.reduce((a,p)=>a+stats(p).d,0);
-  const steps=db.tutos.reduce((a,t)=>a+t.steps.filter(x=>x.d).length,0),rounds=db.tutos.reduce((a,t)=>a+t.steps.reduce((b,x)=>b+(x.c||0),0),0);
+  const steps=db.tutos.reduce((a,t)=>a+tCount(t).d,0),rounds=db.tutos.reduce((a,t)=>a+tCount(t).c+t.steps.reduce((b,x)=>b+(x.c||0),0),0);
   const fin=items.filter(({k,o})=>k==='p'?currentRow(o)===null:tNow(o)===null).length;
-  const going=items.filter(({k,o})=>{const pc=k==='p'?stats(o).d:o.steps.filter(x=>x.d).length;return pc>0&&(k==='p'?currentRow(o)!==null:tNow(o)!==null)}).length;
+  const going=items.filter(({k,o})=>{const pc=k==='p'?stats(o).d:tCount(o).d;return pc>0&&(k==='p'?currentRow(o)!==null:tNow(o)!==null)}).length;
   const fmtD=t=>new Date(t).toLocaleDateString(uiLang()==='en'?'en-GB':'fr-FR',{weekday:'short'}).replace('.','');
   const byItem=items.map(({k,o})=>({k,o,ms:timeTotal(o),name:k==='p'?o.name:TV(o).title,pc:k==='p'?Math.round(stats(o).d/stats(o).n*100):tPct(o)})).sort((a,b)=>b.ms-a.ms||b.pc-a.pc);
   app.innerHTML=`
@@ -1249,7 +1349,62 @@ const ytUrl=(id,sec)=>'https://www.youtube.com/watch?v='+id+(sec?'&t='+Math.floo
 function parseTs(v){const p=String(v==null?'':v).trim().split(':');if(!p[0]||p.length>3||p.some(x=>!/^\d+$/.test(x)))return null;return p.reduce((a,b)=>a*60+(+b),0)}
 function fmtTs(v){if(v==null)return '';const h=Math.floor(v/3600),m=Math.floor(v%3600/60),c=Math.floor(v%60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')}
 const tNow=t=>{const i=t.steps.findIndex(x=>!x.d);return i<0?null:i};
-const tPct=t=>t.steps.length?Math.round(t.steps.filter(x=>x.d).length/t.steps.length*100):0;
+/* parties à faire plusieurs fois (2 oreilles, 4 nageoires…) : t.reps={indice de la 1re étape de la partie:{n:exemplaires,k:exemplaires finis,c:tours comptés}} */
+function tRuns(t){const P=TV(t).parts,R=[];P.forEach((p,i)=>{if(!p)return;const l=R[R.length-1];if(l&&l.p===p&&l.b===i)l.b=i+1;else R.push({p,a:i,b:i+1})});return R}
+const tRep=(t,a)=>{const r=t.reps&&t.reps[a];return r&&r.n>1?r:null};
+function tCount(t){
+  let d=0,n=t.steps.length,c=0;t.steps.forEach(x=>{if(x.d)d++});
+  if(t.reps)tRuns(t).forEach(R=>{const r=tRep(t,R.a);if(r){const L=R.b-R.a;n+=(r.n-1)*L;d+=Math.min(r.k,r.n-1)*L;c+=r.c||0}});
+  return {d,n,c};
+}
+const tPct=t=>{const C=tCount(t);return C.n?Math.round(C.d/C.n*100):0};
+// dernier exemplaire pas encore atteint et toutes les étapes de la partie cochées → on passe au suivant
+function tRepCheck(t){
+  if(!t.reps)return null;
+  for(const R of tRuns(t)){
+    const r=tRep(t,R.a);if(!r||r.k>=r.n-1)continue;
+    let all=true;for(let i=R.a;i<R.b;i++)if(!t.steps[i].d){all=false;break}
+    if(!all)continue;
+    const cs={};let sum=0;
+    for(let i=R.a;i<R.b;i++){const x=t.steps[i];if(x.c){cs[i]=x.c;sum+=x.c;delete x.c}x.d=0}
+    r.k++;if(sum)r.c=(r.c||0)+sum;t.hist.push(['r',R.a,cs]);if(t.hist.length>200)t.hist.shift();scheduleSave();
+    return {p:R.p,k:r.k,n:r.n};
+  }
+  return null;
+}
+const ordFr=k=>k===1?'1er':k+'e';
+function tAfterDone(t){
+  const sw=tRepCheck(t);
+  if(sw){updateTuto(true);toast(uiLang()==='en'?`${sw.p} ${sw.k} of ${sw.n} done! On to number ${sw.k+1}. (Undo to go back)`:`${sw.p} : ${ordFr(sw.k)} sur ${sw.n} fini ! On passe au ${ordFr(sw.k+1)}. (Annuler pour revenir)`);return true}
+  if(tNow(t)===null){tFinished();return true}
+  return false;
+}
+function openRepSheet(t,a){
+  const R=tRuns(t).find(x=>x.a===a);if(!R)return;
+  const cur0=(t.reps&&t.reps[a])||{n:1,k:0};let n=Math.max(1,cur0.n||1);
+  openSheet(`<h2>Combien de fois faire « <span class="notr">${esc(R.p)}</span> » ?</h2>
+   <span class="lbl">Par exemple 2 pour deux oreilles. Quand la dernière étape d'un exemplaire est cochée, les étapes de cette partie se décochent pour le suivant (tes notes restent).</span>
+   <div class="ctr" style="justify-content:center;margin:14px 0"><button class="btn" data-r="m" aria-label="Un de moins">−</button><span id="rN" style="font-size:22px;font-weight:700;min-width:60px;text-align:center">×${n}</span><button class="btn" data-r="p" aria-label="Un de plus">+</button></div>
+   <div class="two"><button class="btn" data-r="close">Annuler</button><button class="btn primary" data-r="save">Enregistrer</button></div>`,root=>{
+    const show=()=>{root.querySelector('#rN').textContent='×'+n};
+    root.querySelector('[data-r=m]').onclick=()=>{n=Math.max(1,n-1);show()};
+    root.querySelector('[data-r=p]').onclick=()=>{n=Math.min(20,n+1);show()};
+    root.querySelector('[data-r=close]').onclick=closeSheet;
+    root.querySelector('[data-r=save]').onclick=()=>{
+      t.reps=t.reps||{};
+      if(n<2)delete t.reps[a];else{const r=t.reps[a]||{n,k:0};r.n=n;r.k=Math.min(r.k||0,n-1);t.reps[a]=r}
+      if(!Object.keys(t.reps).length)delete t.reps;
+      scheduleSave();closeSheet();updateTuto(false);if(tRepCheck(t))updateTuto(true);
+    };
+  });
+}
+function cleanReps(t){
+  if(!t.reps||typeof t.reps!=='object'){delete t.reps;return}
+  const o={};Object.keys(t.reps).forEach(a=>{const r=t.reps[a],i=+a;if(r&&Number.isInteger(i)&&i>=0&&i<t.steps.length&&r.n>1){const n=Math.min(20,Math.floor(r.n));o[i]={n,k:Math.max(0,Math.min(n-1,Math.floor(r.k)||0))};if(r.c>0)o[i].c=Math.floor(r.c)}});
+  if(Object.keys(o).length)t.reps=o;else delete t.reps;
+}
+// « Bras ×2 », « Bras x2 », « Bras (x 2) » → nom + nombre
+function partCount(p){const m=String(p).match(/^(.*?)\s*\(?\s*[×x]\s*(\d{1,2})\s*\)?\s*$/i);return m&&m[1].trim()&&+m[2]>=1?{p:m[1].trim(),n:+m[2]}:{p:String(p).trim(),n:1}}
 const TV=t=>t.v[t.mode];
 const defVar=()=>db.settings.tVar||(uiLang()==='en'?'en-full':'fr-full');
 const VKEYS=['fr-full','fr-abbr','en-full','en-abbr'];
@@ -1266,6 +1421,7 @@ function splitParts(texts){
 function hydrateT(t){
   t.hist=Array.isArray(t.hist)?t.hist:[];
   t.vid=t.vid&&/^[A-Za-z0-9_-]{11}$/.test(t.vid)?t.vid:null;t.author=String(t.author||'');
+  if(t.src&&typeof t.src==='object'&&['text','url','photo'].includes(t.src.k)){const u=String(t.src.url||'');t.src=/^https?:\/\//i.test(u)?{k:t.src.k,url:u.slice(0,600)}:{k:t.src.k}}else delete t.src;
   t.time=t.time||{total:0,startedAt:null,last:null,sessions:[]};
   if(!t.v||typeof t.v!=='object'){
     const sp=splitParts((t.steps||[]).map(x=>String(x.t||'')));
@@ -1282,6 +1438,7 @@ function hydrateT(t){
     v.title=String(v.title||'Tuto');v.materials=Array.isArray(v.materials)?v.materials.map(String):[];
   }
   if(!t.v[t.mode])t.mode=Object.keys(t.v)[0];
+  cleanReps(t);
   return t;
 }
 const validTuto=t=>t&&Array.isArray(t.steps)&&((t.v&&typeof t.v==='object')||typeof t.title==='string');
@@ -1290,7 +1447,7 @@ const tutoName=t=>(t.v&&t.v[t.mode]&&t.v[t.mode].title)||t.title||'Sans nom';
 function mountTutos(){
   view='tutos';cur=null;curT=null;wake(false);
   app.innerHTML=`
-  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Tutos vidéo</h1><button class="btn" data-act="tprefs">Réglages</button></div>
+  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Tutos</h1><button class="btn" data-act="tprefs">Réglages</button></div>
   <div class="search"><input id="tq" class="input" type="search" placeholder="Rechercher un tuto" aria-label="Rechercher un tuto" autocomplete="off" enterkeyhint="search"></div>
   <div class="list" id="tlist"></div>
   <div class="bar" style="grid-template-columns:1fr"><p class="lbl" style="font-size:13px;line-height:1.35;text-align:center">Gemini gratuit permet un nombre limité d'analyses par jour. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain matin, le compteur repart vers 9 h.</p><button class="btn primary" data-act="tnew">Nouveau tuto</button></div>`;
@@ -1306,8 +1463,8 @@ function renderTutoList(q){
   if(nq&&!list.length){box.innerHTML=`<p class="lbl" style="padding:16px">Aucun tuto ne correspond à « ${esc(q.trim())} ».</p>`;return}
   box.innerHTML=list.map(t=>{
     const k=tNow(t),pc=tPct(t);
-    return `<div class="pcard"><button class="popen" data-act="topen" data-id="${t.id}"><span class="tthumb" aria-hidden="true">▶${t.vid?`<img data-yt="${t.vid}" alt="">`:''}</span><div style="min-width:0;flex:1"><div class="pname notr">${esc(TV(t).title)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k===null?'Terminé':'Étape '+(k+1)+' sur '+t.steps.length} · ${pc} % · ${fmtHM(timeTotal(t))}</div></div></button><button class="btn icon" data-act="tmenu" data-id="${t.id}" aria-label="Actions pour ${esc(TV(t).title)}">⋯</button></div>`;
-  }).join('')||`<div class="card"><p style="font-weight:650;margin-bottom:6px">Aucun tuto pour l'instant</p><p class="lbl">Colle le lien d'une vidéo YouTube de crochet : l'appli la regarde et écrit les étapes, avec le moment de la vidéo pour chacune.</p><button class="btn" style="margin-top:12px" data-act="tdemo">Voir un exemple</button></div>`;
+    return `<div class="pcard"><button class="popen" data-act="topen" data-id="${t.id}"><span class="tthumb" aria-hidden="true">${t.src&&!t.vid?'✎':'▶'}${t.vid?`<img data-yt="${t.vid}" alt="">`:''}</span><div style="min-width:0;flex:1"><div class="pname notr">${esc(TV(t).title)}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${k===null?'Terminé':'Étape '+(k+1)+' sur '+t.steps.length} · ${pc} % · ${fmtHM(timeTotal(t))}</div></div></button><button class="btn icon" data-act="tmenu" data-id="${t.id}" aria-label="Actions pour ${esc(TV(t).title)}">⋯</button></div>`;
+  }).join('')||`<div class="card"><p style="font-weight:650;margin-bottom:6px">Aucun tuto pour l'instant</p><p class="lbl">Colle le lien d'une vidéo YouTube de crochet, ou un patron écrit (texte, lien d'un site, photo d'une page) : l'appli en fait des étapes à cocher.</p><button class="btn" style="margin-top:12px" data-act="tdemo">Voir un exemple</button></div>`;
   loadThumbs(box);
 }
 function demoTuto(){
@@ -1394,21 +1551,96 @@ function varSegs(key,act,busy){
 }
 function nextKey(cur,btn){const [l,s]=cur.split('-');return (btn.dataset.lang||l)+'-'+(btn.dataset.style||s)}
 
+// source du nouveau tuto : vidéo YouTube, ou tuto écrit (texte collé, lien d'un site, photo d'une page)
+let tPics=[];
 function mountTutoNew(){
   view='tnew';
+  const src=db.settings.tSrc==='txt'?'txt':'vid',w=['text','url','photo'].includes(db.settings.tWr)?db.settings.tWr:'text';
+  const seg=(act,k,on,txt)=>`<button class="btn${on?' on':''}" data-act="${act}" data-k="${k}" aria-pressed="${on}">${txt}</button>`;
+  let body;
+  if(src==='vid')body=`
+     <label class="lbl" for="turl" style="display:block;margin-bottom:6px">Lien de la vidéo YouTube</label>
+     <input id="turl" class="input" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  else body=`
+     <div class="seg seg3" style="margin-bottom:10px">${seg('twr','text',w==='text','Coller le texte')}${seg('twr','url',w==='url','Lien d\'un site')}${seg('twr','photo',w==='photo','Photo d\'une page')}</div>
+     ${w==='text'?`<label class="lbl" for="ttxt" style="display:block;margin-bottom:6px">Le patron (copie-colle le texte)</label>
+     <textarea id="ttxt" class="plain tbig" placeholder="${uiLang()==='en'?'Head:&#10;Rnd 1: 6 sc in a magic ring (6)&#10;Rnd 2: 6 inc (12)&#10;…':'Tête :&#10;Tr 1 : 6 ms dans un cercle magique (6)&#10;Tr 2 : 6 aug (12)&#10;…'}">${esc(db.settings.tDraft||'')}</textarea>`
+     :w==='url'?`<label class="lbl" for="tsite" style="display:block;margin-bottom:6px">Lien de la page du patron</label>
+     <input id="tsite" class="input" type="url" inputmode="url" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <p class="lbl" style="margin-top:8px">Marche avec les patrons gratuits affichés sur une page web. Pas avec les pages qui demandent de se connecter, les patrons payants ou les PDF : dans ce cas, copie le texte et choisis « Coller le texte ».</p>`
+     :`<span class="lbl" style="display:block;margin-bottom:6px">Photo d'une page de patron (livre, magazine, feuille). Jusqu'à 6 pages, dans l'ordre.</span>
+     <div class="pics" id="tpics"></div>
+     <div class="two"><button class="btn" data-act="tpic" data-k="cam">Prendre en photo</button><button class="btn" data-act="tpic" data-k="lib">Choisir une image</button></div>`}`;
   app.innerHTML=`
   <div class="top"><button class="btn icon" data-act="tback" aria-label="Retour aux tutos">←</button><h1>Nouveau tuto</h1></div>
   <div class="scroll">
    <div class="card">
-     <label class="lbl" for="turl" style="display:block;margin-bottom:6px">Lien de la vidéo YouTube</label>
-     <input id="turl" class="input" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <div class="seg" style="margin-bottom:12px">${seg('tsrc','vid',src==='vid','Vidéo YouTube')}${seg('tsrc','txt',src==='txt','Tuto écrit')}</div>
+     ${body}
      <p class="lbl" style="margin:12px 0 0">Écrire les étapes en</p>
      <div id="tsetbox">${varSegs(defVar(),'tset')}</div>
-     <p class="lbl" style="margin-top:10px">Tu pourras changer ensuite sur le tuto. Seules les vidéos publiques marchent ; l'analyse prend en général 1 à 3 minutes.</p>
-     <button class="btn primary" id="tgo" style="width:100%;margin-top:12px" data-act="tgo">Écrire les étapes</button>
+     <p class="lbl" style="margin-top:10px">${src==='vid'?"Tu pourras changer ensuite sur le tuto. Seules les vidéos publiques marchent ; l'analyse prend en général 1 à 3 minutes.":"Tu pourras changer ensuite sur le tuto. Gemini range le patron en étapes à cocher, avec les parties (Tête, Bras…) ; ça prend en général moins d'une minute."}</p>
+     <button class="btn primary" id="tgo" style="width:100%;margin-top:12px" data-act="tgo">Écrire les étapes${src==='txt'?' avec Gemini':''}</button>
+     ${src==='txt'&&w==='text'?'<button class="btn" style="width:100%;margin-top:8px" data-act="tsplit">Découper sans Gemini (une ligne = une étape)</button>':''}
    </div>
    <div class="card" id="tstat" hidden></div>
   </div>`;
+  const ta=$('#ttxt');if(ta)ta.addEventListener('input',()=>{db.settings.tDraft=ta.value.slice(0,40000);scheduleSave()});
+  renderPics();
+}
+function renderPics(){
+  const b=$('#tpics');if(!b)return;
+  b.innerHTML=tPics.map((u,i)=>`<div class="pic"><img src="${u}" alt="Page ${i+1}"><button class="btn icon sm" data-act="tpicdel" data-i="${i}" aria-label="Retirer la page ${i+1}">×</button></div>`).join('')||'<p class="lbl" style="margin:0 0 8px">Aucune photo pour l\'instant.</p>';
+}
+// photo → JPEG réduit (Gemini lit bien un patron à 1600 px, et ça reste rapide à envoyer)
+function shrinkImage(file,max,q){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||.85))};
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};im.src=u;
+  });
+}
+function pickImage(capture,multi){
+  return new Promise(res=>{
+    const i=document.createElement('input');i.type='file';i.accept='image/*';if(capture)i.setAttribute('capture','environment');if(multi)i.multiple=true;
+    i.style.display='none';document.body.appendChild(i);
+    i.onchange=()=>{const f=[...(i.files||[])];i.remove();res(f)};
+    i.addEventListener('cancel',()=>{i.remove();res([])});
+    i.click();
+  });
+}
+// « Tête : », « TÊTE », « # Tête », « Bras (x2) : » → début d'une partie ; les autres lignes → une étape chacune
+function splitWritten(txt){
+  const steps=[],cnts={};let part='';
+  String(txt).split(/\r?\n/).forEach(l=>{
+    l=l.replace(/\s+/g,' ').trim();if(!l)return;
+    l=l.replace(/^(?:[-•●▪◦·–]\s+|\*\s+)/,'');if(!l)return;
+    const hd=l.match(/^#+\s*(.+)$/)||l.match(/^([^\d:]{2,40}?(?:\s*\(?\s*[×x]\s*\d{1,2}\s*\)?)?)\s*:\s*$/i)||(/^[^a-zà-ÿ\d]{2,30}$/.test(l)&&/[A-ZÀ-Ý]{2}/.test(l)?[l,l]:null);
+    if(hd){const pc=partCount(hd[1].replace(/\s*:\s*$/,''));part=pc.p.charAt(0).toUpperCase()+pc.p.slice(1).toLowerCase();if(pc.n>1)cnts[steps.length]=pc.n;return}
+    steps.push({p:part,t:l});
+  });
+  return {steps,cnts};
+}
+function guessKey(txt){
+  const en=(String(txt).match(/\b(sc|ch|rnd|round|row|sl st|inc|dec|the|and|stitch|repeat|magic ring)\b/gi)||[]).length;
+  const fr=(String(txt).match(/\b(ms|ml|mc|tour|tr|rang|rg|maille|aug|dim|et|le|la|cercle magique|répéter)\b/gi)||[]).length;
+  return en>fr?'en-full':'fr-full';
+}
+function tutoSplit(){
+  const ta=$('#ttxt');if(!ta)return;
+  const r=splitWritten(ta.value);
+  if(!r.steps.length){toast('Colle d\'abord le texte du patron');return}
+  const key=guessKey(ta.value),first=r.steps[0].p?'':r.steps.shift().t;
+  if(!r.steps.length){r.steps.push({p:'',t:first})}
+  const shift=first&&r.steps.length?1:0,reps={};Object.keys(r.cnts).forEach(i=>{const j=+i-shift;if(j>=0&&j<r.steps.length)reps[j]={n:r.cnts[i],k:0}});
+  const parts=r.steps.map(x=>x.p),one=new Set(parts.filter(Boolean)).size===0;
+  const t=hydrateT({id:uid(),vid:null,src:{k:'text'},author:'',created:Date.now(),mode:key,reps,
+    steps:r.steps.map(()=>({s:null,d:0})),
+    v:{[key]:{title:(first||(uiLang()==='en'?'Written pattern':'Tuto écrit')).slice(0,80),materials:[],parts:one?parts.map(()=>''):parts,texts:r.steps.map(x=>x.t)}}});
+  db.tutos.unshift(t);db.settings.tDraft='';scheduleSave();openTuto(t);
+  toast('Étapes prêtes : corrige le titre ou une ligne avec ⋯ si besoin');
 }
 
 const STYLE={
@@ -1417,6 +1649,15 @@ const STYLE={
   'en-full':"Write everything in English, in short clear sentences, using US crochet terms (chain, single crochet, half double crochet, double crochet, slip stitch, increase, decrease…) with the abbreviation in parentheses the first time (ch, sc, hdc, dc, sl st, inc, dec).",
   'en-abbr':"Write everything in English, and the steps in abbreviated pattern notation only, no sentences, using US terms, for example \"Rnd 2: ch 1, 10 dc inc, sl st (20)\". Abbreviations: ch, sc, hdc, dc, tr, sl st, inc, dec, MR, Rnd, Row; [ … ] x N for repeats; total stitch count in parentheses at the end when known."
 };
+const REP_RULE=`
+- Parties identiques à faire plusieurs fois (par ex. « fais 2 bras », « répète pour la deuxième oreille », « 4 nageoires ») : décris leurs étapes une seule fois, sous un seul nom de partie au singulier, et indique dans repeats le nom exact de cette partie (comme dans part) et le nombre d'exemplaires. repeats reste vide s'il n'y en a pas.`;
+const REPEATS_S={type:'ARRAY',items:{type:'OBJECT',properties:{part:{type:'STRING'},count:{type:'INTEGER'}},required:['part','count']}};
+// repeats de Gemini → t.reps (indice de la 1re étape de chaque partie)
+function repsFrom(parts,repeats){
+  const o={},want={};(Array.isArray(repeats)?repeats:[]).forEach(r=>{const n=Math.floor(+r.count);if(r&&r.part&&n>1&&n<=20)want[String(r.part).trim().toLowerCase()]=n});
+  let last=null;parts.forEach((p,i)=>{const k=String(p||'').trim().toLowerCase();if(k&&k!==last&&want[k])o[i]={n:want[k],k:0};last=k||null});
+  return Object.keys(o).length?o:undefined;
+}
 function promptVideo(key){return `Tu regardes un tutoriel vidéo de crochet (ou d'un autre travail du fil). Donne la liste des étapes à suivre pour reproduire l'ouvrage, dans l'ordre de la vidéo, en t'appuyant à la fois sur ce qui est dit et sur ce qui est montré à l'image.
 Langue et style : ${STYLE[key]}
 Règles :
@@ -1427,32 +1668,48 @@ Règles :
 - time : moment où l'étape commence dans la vidéo, au format MM:SS (ou H:MM:SS au-delà d'une heure).
 - title : nom court de ce qu'on fabrique. channel : nom de la chaîne si tu le connais avec certitude, sinon une chaîne vide.
 - materials : le matériel cité (fil, taille de crochet, accessoires), un élément par entrée ; liste vide si rien n'est dit.
-- is_craft : false si la vidéo n'est pas un tutoriel de crochet, de tricot ou de travail du fil.`}
+- is_craft : false si la vidéo n'est pas un tutoriel de crochet, de tricot ou de travail du fil.${REP_RULE}`}
+function promptWritten(key,kind,url){return `Voici un patron de crochet (ou d'un autre travail du fil) écrit${kind==='url'?', sur cette page web : '+url:kind==='photo'?', en photo (une ou plusieurs pages, dans l\'ordre)':', copié ci-dessous'}. Transforme-le en une liste d'étapes à cocher, dans l'ordre du patron.
+Langue et style : ${STYLE[key]}
+Règles :
+- Une étape = une action concrète et courte, que la personne coche une fois faite : un rang, un tour, un assemblage, une finition. Si le patron regroupe plusieurs tours sur une ligne (par ex. « Tours 5 à 12 : 36 ms »), garde-les en une seule étape.
+- part : nom court de la partie de l'ouvrage à laquelle appartient l'étape (par ex. Carapace, Tête, Corps, Pattes, Assemblage), dans la langue demandée. Exactement le même nom pour toutes les étapes d'une même partie. Chaîne vide si l'ouvrage n'a qu'une seule partie. Ne répète pas ce nom dans text.
+- Garde exactement les nombres de mailles, les points, les augmentations et diminutions et les changements de couleur du patron. S'il emploie une autre convention (termes britanniques, américains ou français), convertis correctement.
+- N'invente rien et ne complète pas un patron coupé. Si un nombre est illisible ou pas clair, ajoute « (à vérifier) », ou « (to check) » en anglais.
+- Ignore ce qui n'est pas le patron : publicités, menus du site, commentaires, récit personnel.
+- title : nom court de ce qu'on fabrique. author : nom de la créatrice ou du créateur du patron s'il est écrit, sinon une chaîne vide.
+- materials : le matériel cité (fil, taille de crochet, accessoires), un élément par entrée ; liste vide si rien n'est dit.
+- is_craft : false si ce n'est pas un patron de crochet, de tricot ou de travail du fil.${REP_RULE}${kind==='url'?`
+Réponds uniquement avec un objet JSON, sans aucun texte autour, de cette forme : {"title":"…","author":"…","is_craft":true,"materials":["…"],"steps":[{"part":"…","text":"…"}],"repeats":[{"part":"…","count":2}]}
+Si tu n'arrives pas à lire la page ou qu'elle ne contient pas de patron, réponds {"error":"raison courte"}.`:''}`}
 function promptConvert(key,v){return `Voici les étapes d'un tuto de crochet au format JSON. Réécris-les. ${STYLE[key]}
 Règles : garde exactement le même nombre d'étapes (${v.texts.length}), dans le même ordre, avec le même sens et les mêmes nombres : une entrée de steps par étape d'origine. Réécris aussi title, materials et part dans la même langue (même nom exact pour une même partie ; une partie vide reste vide). N'ajoute rien et n'enlève rien.
 ${JSON.stringify({title:v.title,materials:v.materials,steps:v.texts.map((x,i)=>({part:v.parts[i],text:x}))})}`}
 const STEP_S={type:'OBJECT',properties:{part:{type:'STRING'},text:{type:'STRING'}},required:['part','text']};
 const SCHEMA_VID={type:'OBJECT',properties:{
   title:{type:'STRING'},channel:{type:'STRING'},is_craft:{type:'BOOLEAN'},materials:{type:'ARRAY',items:{type:'STRING'}},
-  steps:{type:'ARRAY',items:{type:'OBJECT',properties:{time:{type:'STRING'},part:{type:'STRING'},text:{type:'STRING'}},required:['time','part','text']}}
+  steps:{type:'ARRAY',items:{type:'OBJECT',properties:{time:{type:'STRING'},part:{type:'STRING'},text:{type:'STRING'}},required:['time','part','text']}},repeats:REPEATS_S
+},required:['title','is_craft','materials','steps']};
+const SCHEMA_TXT={type:'OBJECT',properties:{
+  title:{type:'STRING'},author:{type:'STRING'},is_craft:{type:'BOOLEAN'},materials:{type:'ARRAY',items:{type:'STRING'}},steps:{type:'ARRAY',items:STEP_S},repeats:REPEATS_S
 },required:['title','is_craft','materials','steps']};
 const SCHEMA_CONV={type:'OBJECT',properties:{title:{type:'STRING'},materials:{type:'ARRAY',items:{type:'STRING'}},steps:{type:'ARRAY',items:STEP_S}},required:['title','materials','steps']};
 
 // fast : réécriture de texte (langue, abréviations) → modèle léger et réflexion réduite, bien plus rapide
 const GEM_FAST=['gemini-3.5-flash-lite','gemini-3.1-flash-lite',...GEM_MODELS];
-async function gemini(parts,schema,signal,fast){
+async function gemini(parts,schema,signal,fast,tools){
   const key=db.settings.gemKey,mk=fast?'gemModelFast':'gemModel';
   const models=[...new Set([db.settings[mk],...(fast?GEM_FAST:GEM_MODELS)].filter(Boolean))];
   let last=null;
   for(const m of models){
     let think=!!fast,res,j;
     for(;;){
-      const gc={responseMimeType:'application/json',responseSchema:schema};
+      const gc=tools?{}:{responseMimeType:'application/json',responseSchema:schema};
       if(think)gc.thinkingConfig={thinkingLevel:'low'};
       try{
         res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{
           method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},
-          body:JSON.stringify({contents:[{parts}],generationConfig:gc})});
+          body:JSON.stringify(Object.assign({contents:[{parts}],generationConfig:gc},tools?{tools}:{}))});
       }catch(e){
         if(e&&e.name==='AbortError')throw e;
         throw {msg:"Impossible de joindre Gemini. Vérifie ta connexion internet. (Dans l'aperçu de Claude, c'est normal : cette page n'a pas le droit d'aller sur internet. Utilise le fichier de test.)",detail:String(e)};
@@ -1466,7 +1723,8 @@ async function gemini(parts,schema,signal,fast){
       const c=((j&&j.candidates)||[])[0]||{},ps=(c.content&&c.content.parts)||[];
       const txt=ps.filter(x=>!x.thought&&x.text).map(x=>x.text).join('');
       if(!txt)throw {msg:"Gemini n'a rien renvoyé"+(c.finishReason?' ('+c.finishReason+')':'')+'. Réessaie.',detail:JSON.stringify(j||{}).slice(0,800)};
-      let o;try{o=JSON.parse(txt.trim().replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''))}catch(e){throw {msg:'Réponse de Gemini illisible. Réessaie.',detail:txt.slice(0,800)}}
+      let o;try{o=JSON.parse(txt.trim().replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''))}catch(e){const a=txt.indexOf('{'),b=txt.lastIndexOf('}');try{o=JSON.parse(txt.slice(a,b+1))}catch(e2){throw {msg:'Réponse de Gemini illisible. Réessaie.',detail:txt.slice(0,800)}}}
+      const um=(c.urlContextMetadata||c.url_context_metadata||{}),ul=um.urlMetadata||um.url_metadata||[];if(ul.length)o._url=ul.map(x=>String(x.urlRetrievalStatus||x.url_retrieval_status||''));
       if(db.settings[mk]!==m){db.settings[mk]=m;scheduleSave()}
       o._model=m;return o;
     }
@@ -1479,7 +1737,7 @@ async function gemini(parts,schema,signal,fast){
   const L=last||{status:0,em:'Aucun modèle Gemini disponible'};
   if(/api key|api_key/i.test(L.em)||L.status===401)throw {msg:"La clé Gemini n'est pas acceptée. Vérifie-la.",detail:L.em,key:true};
   if(L.status===429)throw {msg:'Limite gratuite de Gemini atteinte pour le moment. Réessaie un peu plus tard (le compteur du jour repart à 9 h, heure de Paris).',detail:L.em};
-  throw {msg:"Gemini n'a pas pu faire cette demande. Pour une vidéo, vérifie qu'elle est publique, puis réessaie.",detail:L.em};
+  throw {msg:tools?"Gemini n'a pas pu lire cette page. Copie le texte du patron et choisis « Coller le texte ».":"Gemini n'a pas pu faire cette demande. Pour une vidéo, vérifie qu'elle est publique, puis réessaie.",detail:L.em};
 }
 const cleanList=a=>(Array.isArray(a)?a:[]).map(x=>String(x).trim()).filter(Boolean);
 
@@ -1499,6 +1757,7 @@ async function tutoAnalyse(){
     if(!raw.length)throw {msg:"Gemini n'a trouvé aucune étape dans cette vidéo."};
     const t=hydrateT({id:uid(),vid:id,author:String(r.channel||'').trim().slice(0,60),created:Date.now(),model:r._model,mode:key,
       steps:raw.map(x=>({s:parseTs(x.time),d:0})),
+      reps:repsFrom(raw.map(x=>x.part),r.repeats),
       v:{[key]:{title:String(r.title||'Tuto').trim().slice(0,80)||'Tuto',materials:cleanList(r.materials),parts:raw.map(x=>String(x.part||'').trim()),texts:raw.map(x=>String(x.text).trim())}}});
     db.tutos.unshift(t);await flush();
     openTuto(t);
@@ -1511,6 +1770,42 @@ async function tutoAnalyse(){
   }finally{
     clearInterval(iv);tAbort=null;const b=$('#tgo');if(b)b.disabled=false;
   }
+}
+async function tutoWritten(){
+  const w=['text','url','photo'].includes(db.settings.tWr)?db.settings.tWr:'text';
+  let parts,url='',txt='';
+  if(w==='text'){txt=($('#ttxt')||{}).value||'';if(txt.trim().length<10){toast('Colle d\'abord le texte du patron');return}parts=null}
+  else if(w==='url'){url=(($('#tsite')||{}).value||'').trim();if(!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)){toast('Ce lien ne ressemble pas à une adresse de site (https://…)');return}
+    if(/\.pdf(\?|#|$)/i.test(url)){toast('Les PDF ne marchent pas par lien : copie le texte ou prends une photo de la page');return}}
+  else if(!tPics.length){toast('Ajoute d\'abord une photo de la page');return}
+  if(!db.settings.gemKey){openKeySheet(tutoWritten);return}
+  const key=defVar(),st=$('#tstat'),btn=$('#tgo'),t0=Date.now();
+  btn.disabled=true;st.hidden=false;
+  st.innerHTML=`<div class="rowflex"><span class="spin"></span><div style="flex:1;min-width:0"><div style="font-weight:650">${w==='url'?'Gemini lit la page…':w==='photo'?'Gemini lit la photo…':'Gemini range le patron…'}</div><div class="lbl" id="tel">Garde l'appli ouverte</div></div></div><button class="btn" style="width:100%;margin-top:12px" data-act="tcancel">Arrêter</button>`;
+  const iv=setInterval(()=>{const e=$('#tel');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+" s · garde l'appli ouverte"},1000);
+  tAbort=new AbortController();
+  try{
+    let r;
+    if(w==='text')r=await gemini([{text:promptWritten(key,'text')+'\n\n---\n'+txt.slice(0,40000)}],SCHEMA_TXT,tAbort.signal);
+    else if(w==='photo')r=await gemini([...tPics.map(u=>({inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}})),{text:promptWritten(key,'photo')}],SCHEMA_TXT,tAbort.signal);
+    else{
+      r=await gemini([{text:promptWritten(key,'url',url)}],null,tAbort.signal,false,[{url_context:{}}]);
+      if(r.error||(r._url&&r._url.length&&!r._url.some(x=>/SUCCESS/.test(x))))throw {msg:"Gemini n'a pas pu lire cette page (connexion demandée, patron payant ou site qui bloque). Copie le texte du patron et choisis « Coller le texte ».",detail:String(r.error||r._url.join(', '))};
+    }
+    const raw=(Array.isArray(r.steps)?r.steps:[]).filter(x=>x&&String(x.text||'').trim());
+    if(!raw.length)throw {msg:w==='photo'?"Gemini n'a trouvé aucune étape sur la photo. Essaie une photo plus nette, bien à plat et éclairée.":"Gemini n'a trouvé aucune étape dans ce patron."};
+    const t=hydrateT({id:uid(),vid:null,src:w==='url'?{k:'url',url}:{k:w},author:String(r.author||'').trim().slice(0,60),created:Date.now(),model:r._model,mode:key,
+      steps:raw.map(()=>({s:null,d:0})),reps:repsFrom(raw.map(x=>x.part),r.repeats),
+      v:{[key]:{title:String(r.title||'Tuto').trim().slice(0,80)||'Tuto',materials:cleanList(r.materials),parts:raw.map(x=>String(x.part||'').trim()),texts:raw.map(x=>String(x.text).trim())}}});
+    db.tutos.unshift(t);if(w==='text')db.settings.tDraft='';if(w==='photo')tPics=[];await flush();
+    openTuto(t);
+    toast(r.is_craft===false?"Attention : ce n'est peut-être pas un patron de crochet":'Étapes prêtes : vérifie-les avec le patron à côté');
+  }catch(e){
+    if(e&&e.name==='AbortError'){if($('#tstat'))st.hidden=true}
+    else if($('#tstat')){
+      st.innerHTML=`<p style="font-weight:650;color:var(--danger)">${esc((e&&e.msg)||'Analyse impossible.')}</p>${e&&e.detail?`<details style="margin-top:8px"><summary class="lbl">Détail technique</summary><p class="lbl" style="margin-top:6px;overflow-wrap:anywhere">${esc(e.detail)}</p></details>`:''}${e&&e.key?'<button class="btn" style="width:100%;margin-top:12px" data-act="tkey">Changer la clé</button>':''}`;
+    }
+  }finally{clearInterval(iv);tAbort=null;const b=$('#tgo');if(b)b.disabled=false}
 }
 async function convertTuto(t,key){
   if(!db.settings.gemKey){openKeySheet(()=>convertTuto(t,key));return}
@@ -1525,6 +1820,12 @@ async function convertTuto(t,key){
   finally{tConv=null;if(view==='tuto'&&curT===t)updateTuto(false)}
 }
 
+function srcNote(t){
+  const by=t.author?' de '+esc(t.author):'',S=t.src||{};
+  if(S.k==='url'&&S.url)return `Étapes écrites par une IA d'après <a href="${esc(S.url)}" target="_blank" rel="noopener">le patron en ligne</a>${by}. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.`;
+  if(S.k==='photo')return `Étapes écrites par une IA d'après ta photo du patron${by}. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.`;
+  return t.model?`Étapes rangées par une IA d'après le texte que tu as collé${t.author?' (patron de '+esc(t.author)+')':''}. Elles peuvent contenir des erreurs : garde le patron à côté, et corrige-les avec ⋯ si besoin.`:`Étapes tirées du texte que tu as collé${by}. Corrige-les avec ⋯ si besoin.`;
+}
 function openTuto(t){curT=t;t.used=Date.now();scheduleSave();view='tuto';mountTuto();wake(!!db.settings.wake)}
 function mountTuto(){
   const t=curT;
@@ -1540,7 +1841,7 @@ function mountTuto(){
     <div class="card"><div id="thero"></div><div id="tvar"></div></div>
     <div id="tmat"></div>
     <div class="steps" id="tsteps"></div>
-    <p class="lbl" style="padding:0 16px">${t.vid?`Étapes écrites par une IA d'après <a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">la vidéo YouTube</a>${t.author?' de '+esc(t.author):''}. Elles peuvent contenir des erreurs : garde la vidéo à côté, et corrige-les avec ⋯ si besoin.`:'Exemple de démonstration, sans vidéo.'}</p>
+    <p class="lbl" style="padding:0 16px">${t.src&&!t.vid?srcNote(t):t.vid?`Étapes écrites par une IA d'après <a href="${ytUrl(t.vid)}" target="_blank" rel="noopener">la vidéo YouTube</a>${t.author?' de '+esc(t.author):''}. Elles peuvent contenir des erreurs : garde la vidéo à côté, et corrige-les avec ⋯ si besoin.`:'Exemple de démonstration, sans vidéo.'}</p>
   </div>
   <div class="bar" style="grid-template-columns:1fr 2fr"><button class="btn" data-act="tundo" data-en="Undo">Annuler</button><button class="btn primary" data-act="tdone">Étape faite</button></div>`;
   renderPlayer();updateTuto(true);updateTimerUI();
@@ -1577,17 +1878,18 @@ function openNote(t,i){
 }
 function updateTuto(scroll){
   const t=curT;if(!t||view!=='tuto')return;
-  const V=TV(t),k=tNow(t),n=t.steps.length,d=t.steps.filter(x=>x.d).length,pc=n?Math.round(d/n*100):0;
+  const V=TV(t),k=tNow(t),n=t.steps.length,C=tCount(t),d=C.d,pc=C.n?Math.round(C.d/C.n*100):0;
+  const runs=tRuns(t),runAt=i=>runs.find(R=>i>=R.a&&i<R.b),repTxt=R=>{const r=R&&tRep(t,R.a);return r?' · '+(r.k+1)+'/'+r.n:''};
   const busy=tConv&&tConv.id===t.id;
   $('#ttitle').textContent=V.title;
-  $('#thero').innerHTML=`<div class="hero"><div class="big">${k===null?'✓':k+1}</div><div style="flex:1;min-width:0"><div style="font-weight:650">${k===null?'Tuto terminé !':(V.parts[k]?`<span class="notr">${esc(V.parts[k])}</span> · étape `:'Étape ')+(k+1)+' sur '+n}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${plural(d,'faite')} · ${plural(n-d,'restante')}</div></div>${t.vid?`<button class="btn sm" data-act="tplayer">${db.settings.tPlayer?'Masquer la vidéo':'▶ Vidéo'}</button>`:''}</div>`;
+  $('#thero').innerHTML=`<div class="hero"><div class="big">${k===null?'✓':k+1}</div><div style="flex:1;min-width:0"><div style="font-weight:650">${k===null?'Tuto terminé !':(V.parts[k]?`<span class="notr">${esc(V.parts[k])}</span>${repTxt(runAt(k))} · étape `:'Étape ')+(k+1)+' sur '+n}</div><div class="prog"><i style="width:${pc}%"></i></div><div class="lbl">${plural(d,'faite')} · ${plural(C.n-d,'restante')}</div></div>${t.vid?`<button class="btn sm" data-act="tplayer">${db.settings.tPlayer?'Masquer la vidéo':'▶ Vidéo'}</button>`:''}</div>`;
   $('#tvar').innerHTML=varSegs(busy?tConv.key:t.mode,'tvar',busy)+(busy?`<div class="rowflex" style="margin-top:10px"><span class="spin" style="width:18px;height:18px"></span><span class="lbl">Gemini réécrit les étapes…</span></div>`:'');
   $('#tmat').innerHTML=V.materials.length?`<div class="card"><details><summary style="font-weight:650;cursor:pointer">Matériel (${V.materials.length})</summary><ul class="mat notr">${V.materials.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details></div>`:'';
   const cnt={};V.parts.forEach((p,i)=>{if(!p)return;cnt[p]=cnt[p]||[0,0];cnt[p][0]++;if(t.steps[i].d)cnt[p][1]++});
   let lastP='';
   $('#tsteps').innerHTML=t.steps.map((x,i)=>{
     const p=V.parts[i];let h='';
-    if(p&&p!==lastP){h=`<h3 class="part"><b class="notr" style="font-weight:inherit">${esc(p)}</b><span>${cnt[p][1]}/${cnt[p][0]}</span></h3>`;lastP=p}
+    if(p&&p!==lastP){const R=runAt(i),r=R&&tRep(t,R.a);h=`<h3 class="part"><button class="phead" data-act="trep" data-a="${R?R.a:i}" aria-label="${r?'Exemplaires de cette partie : '+r.n:'Faire cette partie plusieurs fois'}"><b class="notr" style="font-weight:inherit">${esc(p)}</b>${r?`<em class="prep">${r.k+1}/${r.n}</em>`:'<em class="prep add">×1</em>'}</button><span>${cnt[p][1]}/${cnt[p][0]}</span></h3>`;lastP=p}
     const R=rangeOf(V.texts[i]);let sx='';
     if(R&&(!x.d||x.c)){const c=Math.min(x.c||0,R.n);sx+=`<div class="ctr"><button class="btn" data-act="tcm" data-i="${i}" aria-label="Un tour de moins">−</button><span>${c>=R.n?R.n+'/'+R.n+' ✓':(R.row?'Rang ':'Tour ')+(R.a+c)+' · '+c+'/'+R.n+' faits'}</span><button class="btn" data-act="tcp" data-i="${i}" aria-label="Un tour de plus">+</button></div>`}
     if(x.n)sx+=`<button class="note notr" data-act="tnote" data-i="${i}" aria-label="Modifier la note">✎ ${esc(x.n)}</button>`;
@@ -1601,7 +1903,7 @@ function rangeOf(txt){
   if(!m)return null;const a=+m[2],b=+m[3];if(b<=a||b-a>199)return null;
   return {a,b,n:b-a+1,row:/^(rang|rg|row)/i.test(m[1])};
 }
-function tFinished(){toast('Tuto terminé, bravo !');confetti()}
+function tFinished(){toast('Tuto terminé, bravo !');confetti();offerPhoto('t',curT)}
 function tMark(t,idx,v){
   const ch=idx.filter(i=>t.steps[i].d!==v);if(!ch.length)return false;
   ch.forEach(i=>{t.steps[i].d=v});t.hist.push([v,...ch]);if(t.hist.length>200)t.hist.shift();scheduleSave();return true;
@@ -1609,6 +1911,8 @@ function tMark(t,idx,v){
 function openTutoMenu(t){
   openSheet(`<h2 class="notr">${esc(TV(t).title)}</h2><div class="stack">
     <button class="btn" data-tm="edit">Corriger le titre et les étapes</button>
+    <button class="btn" data-tm="photo">Ajouter une photo</button>
+    <button class="btn" data-tm="dup">Refaire ce tuto (nouvelle copie)</button>
     <button class="btn" data-tm="copy">Copier les étapes (texte à lire)</button>
     <button class="btn" data-tm="bk">Sauvegarder ce tuto (texte)</button>
     <button class="btn danger" data-tm="reset">Remettre la progression à zéro</button>
@@ -1617,6 +1921,8 @@ function openTutoMenu(t){
     root.querySelector('[data-tm=close]').onclick=closeSheet;
     root.querySelector('[data-tm=edit]').onclick=()=>openTutoEdit(t);
     root.querySelector('[data-tm=copy]').onclick=()=>openTutoText(t);
+    root.querySelector('[data-tm=photo]').onclick=()=>openAddPhoto('t',t,false);
+    root.querySelector('[data-tm=dup]').onclick=()=>{closeSheet();if(view==='tuto')leaveProject();const c=duplicateTuto(t);openTuto(c);toast('Nouvelle copie : tu repars de zéro, tes notes sont gardées.')};
     root.querySelector('[data-tm=bk]').onclick=()=>openTutoBackup(t);
     root.querySelector('[data-tm=reset]').onclick=async()=>{
       if(await confirmBox('Décocher toutes les étapes et remettre les compteurs de tours et le chrono à zéro ? Tes notes sont gardées. Cette action est définitive.','Remettre à zéro',true)){
@@ -1645,10 +1951,10 @@ function openTutoBackup(t){
 // version lisible, à coller dans des notes ou à envoyer à une amie
 function openTutoText(t){
   const V=TV(t),en=t.mode.startsWith('en'),L=[V.title];
-  if(t.vid)L.push((en?'From: ':'D\'après : ')+ytUrl(t.vid));
+  if(t.vid)L.push((en?'From: ':'D\'après : ')+ytUrl(t.vid));else if(t.src&&t.src.url)L.push((en?'From: ':'D\'après : ')+t.src.url);
   if(V.materials.length)L.push('',(en?'Materials: ':'Matériel : ')+V.materials.join(', '));
   let lastP='';
-  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){L.push('',p.toUpperCase());lastP=p}else if(i===0)L.push('');L.push((i+1)+'. '+V.texts[i]+(x.s!=null?' ('+fmtTs(x.s)+')':''));if(x.n)L.push('   ✎ '+x.n)});
+  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){const r=tRep(t,i);L.push('',p.toUpperCase()+(r?' ×'+r.n:''));lastP=p}else if(i===0)L.push('');L.push((i+1)+'. '+V.texts[i]+(x.s!=null?' ('+fmtTs(x.s)+')':''));if(x.n)L.push('   ✎ '+x.n)});
   openSheet(`<h2>Les étapes en texte</h2>
    <span class="lbl">À coller dans tes notes ou à envoyer. Ce texte ne se restaure pas dans l'appli : pour ça, utilise « Sauvegarder ce tuto ».</span>
    <textarea id="txT" class="plain" readonly>${esc(L.join('\n'))}</textarea>
@@ -1659,19 +1965,19 @@ function openTutoText(t){
 }
 function openTutoEdit(t){
   const V=TV(t),lines=[];let lastP='';
-  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){lines.push('# '+p);lastP=p}lines.push((x.s!=null?fmtTs(x.s)+'  ':'')+V.texts[i])});
+  t.steps.forEach((x,i)=>{const p=V.parts[i];if(p&&p!==lastP){const r=tRep(t,i);lines.push('# '+p+(r?' ×'+r.n:''));lastP=p}lines.push((x.s!=null?fmtTs(x.s)+'  ':'')+V.texts[i])});
   openSheet(`<h2>Corriger le tuto</h2>
    <label class="lbl" for="teT">Titre</label><input id="teT" class="input" value="${esc(V.title)}" maxlength="80">
-   <label class="lbl" for="teS">Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).</label>
+   <label class="lbl" for="teS">Une étape par ligne. Une ligne « # Nom » commence une partie (par ex. # Tête). Pour une partie à faire plusieurs fois, ajoute le nombre : # Oreille ×2. Le moment de la vidéo au début d'une étape est facultatif (par ex. 2:35).</label>
    <textarea id="teS" class="plain">${esc(lines.join('\n'))}</textarea>
    <p class="lbl" style="margin-top:6px">Si tu modifies les étapes, les autres versions (langue, abréviations) seront refaites à partir de celle-ci.</p>
    <div class="two"><button class="btn" data-te="close">Annuler</button><button class="btn primary" data-te="save">Enregistrer</button></div>`,root=>{
     root.querySelector('[data-te=close]').onclick=closeSheet;
     root.querySelector('[data-te=save]').onclick=()=>{
-      let part='';const out=[];
+      let part='',pn=1;const out=[],cnts=[];
       root.querySelector('#teS').value.split('\n').forEach(l=>{
         l=l.trim();if(!l)return;
-        if(l[0]==='#'){part=l.replace(/^#+\s*/,'').trim();return}
+        if(l[0]==='#'){const pc=partCount(l.replace(/^#+\s*/,''));part=pc.p;pn=pc.n;cnts.push({at:out.length,n:pn});return}
         const m=l.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.*)$/);
         const tx=(m?m[2]:l).trim();if(tx)out.push({p:part,t:tx,s:m?parseTs(m[1]):null});
       });
@@ -1681,12 +1987,125 @@ function openTutoEdit(t){
       else{const old=new Map(V.texts.map((x,i)=>[x,t.steps[i]]));t.steps=out.map(o=>{const p=old.get(o.t),r={s:o.s,d:p&&p.d?1:0};if(p&&p.n)r.n=p.n;return r});t.hist=[]}
       V.texts=out.map(o=>o.t);V.parts=out.map(o=>o.p);V.title=root.querySelector('#teT').value.trim()||V.title;
       if(changed)Object.keys(t.v).forEach(k=>{if(k!==t.mode)delete t.v[k]});
+      const oldR=t.reps||{},nr={};cnts.forEach(c=>{if(c.n>1&&c.at<out.length){const o=same&&oldR[c.at];nr[c.at]={n:c.n,k:o?Math.min(o.k||0,c.n-1):0};if(o&&o.c)nr[c.at].c=o.c}});
+      t.reps=nr;cleanReps(t);
       scheduleSave();closeSheet();if(view==='tuto')updateTuto(false);toast('Tuto corrigé');
     };
   });
 }
 
+/* ---------- photos des ouvrages finis et galerie ----------
+   Les images sont gardées sur l'appareil (IndexedDB, bien plus de place que le stockage normal), pas dans la sauvegarde texte.
+   db.photos ne garde que la fiche de chaque photo : {id, ref (projet ou tuto), k ('p'|'t'), name, at (date), ms (temps passé), w, h}.
+   Avec un compte, la fiche et l'image vont dans Firestore (gratuit) : l'image dans un document à part, « i_<id> ». */
+const validPhoto=x=>x&&typeof x.id==='string'&&typeof x.at==='number'&&(x.k==='p'||x.k==='t');
+const PicDB={
+  d:null,
+  open(){if(!this.d)this.d=new Promise((res,rej)=>{try{const r=indexedDB.open('mystitches-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return this.d},
+  async tx(mode,f){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('pics',mode),q=f(t.objectStore('pics'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  async get(id){if(picMem.has(id))return picMem.get(id);try{const v=await this.tx('readonly',o=>o.get(id));if(v)picMem.set(id,v);return v||null}catch(e){return picMem.get(id)||null}},
+  async put(id,v){picMem.set(id,v);try{await this.tx('readwrite',o=>o.put(v,id));return true}catch(e){return false}},
+  async del(id){picMem.delete(id);try{await this.tx('readwrite',o=>o.delete(id))}catch(e){}}
+};
+const picMem=new Map();
+async function photoData(file){
+  // ≤ 1280 px et assez léger pour la synchro (un document Firestore fait 1 Mo au plus)
+  let q=.82,max=1280,v=await shrinkImage(file,max,q);
+  while(v.length>700000&&q>.45){q-=.12;if(q<.6)max=1024;v=await shrinkImage(file,max,q)}
+  return v;
+}
+const fmtDay=t=>new Date(t).toLocaleDateString(uiLang()==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const photoItem=ph=>ph.k==='p'?db.projects.find(x=>x.id===ph.ref):db.tutos.find(x=>x.id===ph.ref);
+const itemName=(k,o)=>k==='p'?o.name:TV(o).title;
+function openAddPhoto(k,o,intro){
+  openSheet(`<h2>${intro?'Ouvrage fini, bravo !':'Ajouter une photo'}</h2>
+   <p class="lbl" style="margin-bottom:12px">${intro?'Prends-le en photo pour le garder dans ta galerie : ':'Une photo de '}« <span class="notr">${esc(itemName(k,o))}</span> »${intro?'':' pour ta galerie.'}</p>
+   <div class="stack"><button class="btn primary" data-ph="cam">Prendre en photo</button><button class="btn" data-ph="lib">Choisir une photo</button><button class="btn" data-ph="close">${intro?'Plus tard':'Annuler'}</button></div>`,root=>{
+    root.querySelector('[data-ph=close]').onclick=closeSheet;
+    root.querySelectorAll('[data-ph=cam],[data-ph=lib]').forEach(b=>b.onclick=async()=>{
+      const fs=await pickImage(b.dataset.ph==='cam',false);if(!fs.length)return;
+      closeSheet();await addPhoto(k,o,fs[0]);
+    });
+  });
+}
+async function addPhoto(k,o,file){
+  let data;try{data=await photoData(file)}catch(e){toast('Cette image ne s\'ouvre pas');return}
+  const id=uid(),im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=data});
+  if(!await PicDB.put(id,data))toast('Photo gardée pour cette fois seulement : la mémoire de l\'appareil est pleine');
+  db.photos.push({id,ref:o.id,k,name:itemName(k,o),at:Date.now(),ms:timeTotal(o),w:im?im.naturalWidth:0,h:im?im.naturalHeight:0});
+  scheduleSave();
+  if(view==='gallery')mountGallery();
+  toast(db.photos.length===1?'Première photo dans ta galerie !':'Photo ajoutée à ta galerie');
+}
+// proposé juste après les confettis, une fois les fenêtres de badge passées
+function offerPhoto(k,o,tries){
+  tries=tries||0;if(tries>12)return;
+  setTimeout(()=>{
+    if((k==='p'?cur:curT)!==o)return;
+    if(sheetOpen()){offerPhoto(k,o,tries+1);return}
+    if(db.photos.some(ph=>ph.ref===o.id))return;
+    openAddPhoto(k,o,true);
+  },tries?1000:2200);
+}
+function mountGallery(){
+  view='gallery';cur=null;curT=null;
+  const L=db.photos.slice().sort((a,b)=>b.at-a.at);
+  app.innerHTML=`
+  <div class="top"><button class="btn icon" data-act="choice" aria-label="Retour à l'accueil">←</button><h1>Ma galerie</h1><button class="btn" data-act="gadd">Ajouter</button></div>
+  <div class="scroll">
+   ${L.length?`<div class="gal">${L.map(ph=>`<button class="gtile" data-act="gview" data-id="${ph.id}" aria-label="${esc(ph.name)}"><span class="gimg"><img data-pic="${ph.id}" alt=""></span><span class="gcap"><b class="notr">${esc(ph.name)}</b><span>${fmtDay(ph.at)}${ph.ms>=1000?' · '+fmtHM(ph.ms):''}</span></span></button>`).join('')}</div>`
+   :`<div class="card"><p style="font-weight:650;margin-bottom:6px">Ta galerie est vide pour l'instant</p><p class="lbl">Quand tu finis un ouvrage, l'appli te propose de le prendre en photo. Tu peux aussi ajouter une photo avec « Ajouter », ou depuis le menu ⋯ d'un projet ou d'un tuto.</p></div>`}
+   ${L.length?`<p class="lbl" style="padding:4px 16px 16px">${sy.uid?'Les photos sont sur cet appareil et sur ton compte.':'Les photos restent sur cet appareil (elles ne sont pas dans la sauvegarde texte). Crée un compte pour les retrouver sur tes autres appareils.'}</p>`:''}
+  </div>`;
+  loadPics(app);
+}
+function loadPics(root){
+  root.querySelectorAll('img[data-pic]').forEach(async img=>{
+    const v=await PicDB.get(img.dataset.pic);
+    if(v)img.src=v;else{const b=img.parentNode;b.classList.add('gmiss');b.innerHTML='<span>Photo pas encore arrivée sur cet appareil</span>'}
+  });
+}
+function openPickForPhoto(){
+  const L=db.projects.map(o=>({k:'p',o})).concat(db.tutos.map(o=>({k:'t',o}))).sort((a,b)=>{const fa=a.k==='p'?currentRow(a.o)===null:tNow(a.o)===null,fb=b.k==='p'?currentRow(b.o)===null:tNow(b.o)===null;return (fb-fa)||((b.o.used||0)-(a.o.used||0))});
+  if(!L.length){toast('Commence d\'abord un projet ou un tuto');return}
+  openSheet(`<h2>Photo de quel ouvrage ?</h2><div class="stack">${L.slice(0,30).map((x,i)=>`<button class="btn" data-i="${i}" style="justify-content:space-between;text-align:left"><span class="notr" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(itemName(x.k,x.o))}</span><span class="lbl">${(x.k==='p'?currentRow(x.o)===null:tNow(x.o)===null)?'Fini':x.k==='p'?'Tapisserie':'Tuto'}</span></button>`).join('')}<button class="btn primary" data-i="x">Annuler</button></div>`,root=>{
+    root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(b.dataset.i==='x'){closeSheet();return}const x=L[+b.dataset.i];openAddPhoto(x.k,x.o,false)});
+  });
+}
+function openPhoto(ph){
+  const it=photoItem(ph);
+  openSheet(`<div class="gbig"><img data-pic="${ph.id}" alt=""></div>
+   <h2 class="notr" style="margin-top:10px">${esc(ph.name)}</h2>
+   <p class="lbl">Photo du ${fmtDay(ph.at)}${ph.ms>=1000?' · '+fmtHM(ph.ms)+' de crochet':''}</p>
+   <div class="stack" style="margin-top:12px">
+    <button class="btn primary" data-g="share">Partager</button>
+    ${it?`<button class="btn" data-g="open">${ph.k==='p'?'Ouvrir le projet':'Ouvrir le tuto'}</button>`:''}
+    <button class="btn danger" data-g="del">Supprimer la photo</button>
+    <button class="btn" data-g="close">Fermer</button></div>`,root=>{
+    loadPics(root);
+    root.querySelector('[data-g=close]').onclick=closeSheet;
+    root.querySelector('[data-g=share]').onclick=()=>sharePhoto(ph);
+    const o=root.querySelector('[data-g=open]');if(o)o.onclick=()=>{closeSheet();if(ph.k==='p')openProject(it);else openTuto(it)};
+    root.querySelector('[data-g=del]').onclick=async()=>{
+      if(await confirmBox('Supprimer cette photo de ta galerie ? Cette action est définitive.','Supprimer',true)){
+        db.photos=db.photos.filter(x=>x!==ph);PicDB.del(ph.id);scheduleSave();if(view==='gallery')mountGallery();toast('Photo supprimée');
+      }else openPhoto(ph);
+    };
+  });
+}
+async function sharePhoto(ph){
+  const v=await PicDB.get(ph.id);if(!v){toast('Photo pas encore arrivée sur cet appareil');return}
+  const bin=atob(v.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const nm=(String(ph.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _-]+/g,'').trim()||'ouvrage').slice(0,40)+'.jpg';
+  const file=new File([u8],nm,{type:'image/jpeg'}),text=(uiLang()==='en'?'My crochet project: ':'Mon ouvrage au crochet : ')+ph.name;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:ph.name,text})}catch(e){}return}
+  const a=document.createElement('a'),url=URL.createObjectURL(file);a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast('Le partage n\'est pas possible ici : la photo est téléchargée');
+}
 const A={
+  gallery(){mountGallery()},
+  gadd(){openPickForPhoto()},
+  gview(b){const ph=db.photos.find(x=>x.id===b.dataset.id);if(ph)openPhoto(ph)},
   home(){leaveProject();mountHome()},
   open(t){const p=db.projects.find(x=>x.id===t.dataset.id);if(p)openProject(p)},
   new(){mountImport()},
@@ -1747,7 +2166,16 @@ const A={
   goTap(){mountHome()},
   goTuto(){mountTutos()},
   tnew(){mountTutoNew()},
-  tgo(){tutoAnalyse()},
+  tgo(){if(db.settings.tSrc==='txt')tutoWritten();else tutoAnalyse()},
+  tsrc(b){if(tAbort)return;db.settings.tSrc=b.dataset.k;scheduleSave();mountTutoNew()},
+  twr(b){if(tAbort)return;db.settings.tWr=b.dataset.k;scheduleSave();mountTutoNew()},
+  tsplit(){tutoSplit()},
+  async tpic(b){
+    const fs=await pickImage(b.dataset.k==='cam',b.dataset.k!=='cam');if(!fs.length)return;
+    for(const f of fs){if(tPics.length>=6){toast('6 pages au maximum');break}try{tPics.push(await shrinkImage(f,1600,.85))}catch(e){toast('Cette image ne s\'ouvre pas')}}
+    renderPics();
+  },
+  tpicdel(b){tPics.splice(+b.dataset.i,1);renderPics()},
   tcancel(){if(tAbort)tAbort.abort()},
   tback(){if(tAbort)tAbort.abort();leaveProject();mountTutos()},
   tkey(){openKeySheet()},
@@ -1755,16 +2183,23 @@ const A={
   tdemo(){const t=demoTuto();db.tutos.unshift(t);scheduleSave();openTuto(t)},
   topen(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTuto(x)},
   tmenu(t){const x=db.tutos.find(y=>y.id===t.dataset.id);if(x)openTutoMenu(x)},
-  tstep(t){const i=+t.dataset.i;if(tMark(curT,[i],curT.steps[i].d?0:1)){updateTuto(false);if(tNow(curT)===null)tFinished()}},
-  tdone(){const k=tNow(curT);if(k===null){toast('Toutes les étapes sont faites');return}tMark(curT,[k],1);updateTuto(true);if(tNow(curT)===null)tFinished();else if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},
+  tstep(t){const i=+t.dataset.i,v=curT.steps[i].d?0:1;if(tMark(curT,[i],v)){updateTuto(false);if(v)tAfterDone(curT)}},
+  trep(b){openRepSheet(curT,+b.dataset.a)},
+  tdone(){const k=tNow(curT);if(k===null){toast('Toutes les étapes sont faites');return}tMark(curT,[k],1);updateTuto(true);if(!tAfterDone(curT)&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},
   tplayer(){db.settings.tPlayer=!db.settings.tPlayer;scheduleSave();renderPlayer();updateTuto(false);if(db.settings.tPlayer)$('#tscroll').scrollTo({top:0})},
   tseek(a,e){if(db.settings.tPlayer&&$('#yt')){e.preventDefault();seekTo(+a.dataset.s)}},
   tnote(b){openNote(curT,+b.dataset.i)},
   tcp(b){const i=+b.dataset.i,x=curT.steps[i],R=rangeOf(TV(curT).texts[i]);if(!R)return;x.c=Math.min(R.n,(x.c||0)+1);scheduleSave();
-    if(x.c>=R.n&&!x.d){tMark(curT,[i],1);updateTuto(true);if(tNow(curT)===null)tFinished();else toast((R.row?'Rangs ':'Tours ')+R.a+' à '+R.b+' terminés')}else updateTuto(false);
+    if(x.c>=R.n&&!x.d){tMark(curT,[i],1);updateTuto(true);if(!tAfterDone(curT))toast((R.row?'Rangs ':'Tours ')+R.a+' à '+R.b+' terminés')}else updateTuto(false);
     if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}},
   tcm(b){const x=curT.steps[+b.dataset.i];if(!x.c)return;x.c--;if(!x.c)delete x.c;scheduleSave();updateTuto(false)},
-  tundo(){const h=curT.hist.pop();if(!h){toast('Rien à annuler');return}for(let n=1;n<h.length;n++)curT.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}
+  tundo(){const t=curT,h=t.hist.pop();if(!h){toast('Rien à annuler');return}
+    if(h[0]==='r'){const R=tRuns(t).find(x=>x.a===h[1]),r=tRep(t,h[1]);
+      if(R&&r&&r.k>0){r.k--;let s=0;for(let i=R.a;i<R.b;i++){t.steps[i].d=1;const c=h[2]&&h[2][i];if(c){t.steps[i].c=c;s+=c}}r.c=Math.max(0,(r.c||0)-s);if(!r.c)delete r.c;
+        const g=t.hist[t.hist.length-1];if(g&&g[0]===1){t.hist.pop();for(let n=1;n<g.length;n++)t.steps[g[n]].d=0}
+        toast(uiLang()==='en'?'Back to the previous one':'Retour à l\'exemplaire d\'avant')}
+      scheduleSave();updateTuto(true);return}
+    for(let n=1;n<h.length;n++)t.steps[h[n]].d=1-h[0];scheduleSave();updateTuto(true)}
 };
 /* ---------- profil : prénom, avatar, couleur de l'appli ---------- */
 const THEMES={
@@ -1847,7 +2282,7 @@ const isFinished=(k,o)=>k==='p'?currentRow(o)===null:tNow(o)===null;
 function progressTotals(){
   let rows=0,stitches=0,steps=0,rounds=0,notes=0;
   db.projects.forEach(p=>{const s=stats(p);rows+=s.rowsDone;stitches+=s.d});
-  db.tutos.forEach(t=>t.steps.forEach(x=>{if(x.d)steps++;rounds+=x.c||0;if(x.n)notes++}));
+  db.tutos.forEach(t=>{const C=tCount(t);steps+=C.d;rounds+=C.c;t.steps.forEach(x=>{rounds+=x.c||0;if(x.n)notes++})});
   return {rows,stitches,steps,rounds,notes};
 }
 // rangs, étapes et tours gagnés depuis la dernière fois → comptés pour aujourd'hui
@@ -1878,7 +2313,7 @@ const CHALLENGES=[
   {id:'time2h',n:'Crochète 2 h dans la semaine',why:"Te réserver du temps rend le crochet plus présent dans ta semaine, sans pression : c'est un moment pour toi.",v:W=>[Math.min(120,Math.floor(W.ms/60000)),120],u:'min'},
   {id:'fin1',n:'Termine un ouvrage commencé',why:"Finir un ouvrage donne un vrai coup de motivation, et libère de la place pour le suivant.",v:W=>[W.fin,1]},
   {id:'rounds20',n:'Compte 20 tours avec le compteur des tutos',why:"Compter tes tours évite de recompter les mailles à la fin : moins d'erreurs, moins de rangs à défaire.",v:W=>[W.rounds,20]},
-  {id:'newtuto',n:'Essaie un nouveau tuto vidéo',why:"Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.",v:W=>[W.tutos,1]},
+  {id:'newtuto',n:'Essaie un nouveau tuto',why:"Un nouveau tuto, c'est souvent un nouveau point ou une nouvelle technique à ajouter à ta collection.",v:W=>[W.tutos,1]},
   {id:'ten3',n:'Crochète au moins 10 min, 3 jours différents',why:"Dix minutes suffisent pour garder la main : c'est la régularité qui fait progresser, pas la durée.",v:W=>[W.days10,3]},
   {id:'time4h',n:'Crochète 4 h dans la semaine',why:"Une grosse semaine de crochet, c'est le moment de voir un ouvrage avancer pour de vrai.",v:W=>[Math.min(240,Math.floor(W.ms/60000)),240],u:'min'},
   {id:'sess60',n:"Fais une séance d'1 h d'affilée",why:"Une longue séance permet d'entrer dans une bulle : le geste devient fluide et on ne regarde plus le temps.",v:W=>[Math.min(60,Math.floor(W.longest/60000)),60],u:'min'},
@@ -1905,7 +2340,7 @@ function weekCtx(S){
   Q.early=S.filter(([b,e])=>e>w0&&new Date(Math.max(b,w0)).getHours()<10&&e-b>=60000).length?1:0;
   Q.ms=msBetween(S,w0,now);
   Q.fin=Object.values(p.fin||{}).filter(t=>t>=w0).length;
-  Q.tutos=db.tutos.filter(t=>t.vid&&t.created>=w0).length;
+  Q.tutos=db.tutos.filter(t=>(t.vid||t.src)&&t.created>=w0).length;
   Q.newProj=db.projects.filter(o=>o.created>=w0).length;
   Q.goals=Object.values(p.gr||{}).filter(t=>t>=w0).length;
   Q.revived=db.projects.concat(db.tutos).filter(o=>{const ss=o.time.sessions||[],before=ss.filter(x=>x[1]<=w0),after=ss.some(x=>x[1]>w0)||o.time.startedAt;return after&&before.length&&Math.max(...before.map(x=>x[1]))<w0-14*864e5}).length?1:0;
@@ -1923,7 +2358,7 @@ function weekChallenge(S){
 const BADGES=[
   {id:'first',ic:'hook',n:'Première maille',d:'Coche ta première maille ou étape.',m:T=>[T.stitches+T.steps,1]},
   {id:'row',ic:'pixel',n:'Premier rang',d:'Termine un rang de tapisserie.',m:T=>[T.rows,1]},
-  {id:'tuto',ic:'chain',n:'Première leçon',d:'Ajoute ton premier tuto vidéo.',m:T=>[T.tutos,1]},
+  {id:'tuto',ic:'chain',n:'Première leçon',d:'Ajoute ton premier tuto (vidéo ou écrit).',m:T=>[T.tutos,1]},
   {id:'fin1',ic:'star',n:'Ouvrage fini',d:'Termine un projet ou un tuto.',m:T=>[T.fin,1]},
   {id:'fin5',ic:'granny',n:'Belle collection',d:'Termine 5 ouvrages.',m:T=>[T.fin,5]},
   {id:'h1',ic:'yarn',n:'Une heure au crochet',d:'Cumule 1 h de chrono.',m:T=>[T.min,60],u:'min'},
@@ -1942,6 +2377,8 @@ const BADGES=[
   {id:'ch1',ic:'butterfly',n:'Défi relevé',d:'Relève un défi de la semaine.',m:T=>[T.chal,1]},
   {id:'ch5',ic:'cat',n:'Cinq défis',d:'Relève 5 défis de la semaine.',m:T=>[T.chal,5]},
   {id:'me',ic:'scissors',n:'Touche perso',d:'Choisis ton prénom et ton avatar.',m:T=>[T.me,1]},
+  {id:'photo1',ic:'camera',n:'Ma première expo',d:'Prends un ouvrage en photo pour ta galerie.',m:T=>[T.photos,1]},
+  {id:'photo10',ic:'camera',n:'Galerie d\'art',d:'Mets 10 photos dans ta galerie.',m:T=>[T.photos,10]},
   {id:'sync',ic:'sheep',n:'Partout avec moi',d:'Crée un compte pour synchroniser tes appareils.',m:T=>[T.acct,1],need:()=>!!FB_CONFIG},
   // Légendes : pour les mordu·es et les projets géants
   {id:'l_big',leg:1,ic:'granny',n:'Folie des grandeurs',d:'Commence une tapisserie de plus de 20 000 mailles.',m:T=>[T.bigStart,20000]},
@@ -1956,6 +2393,7 @@ const BADGES=[
   {id:'l_long3',leg:1,ic:'bear',n:'Ultra-marathon',d:"Fais une séance de 3 h d'affilée.",m:T=>[T.longest,180],u:'min'},
   {id:'l_s100',leg:1,ic:'flame',n:'Cent jours de suite',d:'Crochète 100 jours de suite.',m:T=>[T.best,100]},
   {id:'l_s365',leg:1,ic:'crown',n:'Une année entière',d:'Crochète 365 jours de suite.',m:T=>[T.best,365]},
+  {id:'l_photo50',leg:1,ic:'camera',n:'Musée du crochet',d:'Mets 50 photos dans ta galerie.',m:T=>[T.photos,50]},
   {id:'l_fin25',leg:1,ic:'star',n:'Atelier en folie',d:'Termine 25 ouvrages.',m:T=>[T.fin,25]},
   {id:'l_t1000',leg:1,ic:'chain',n:'Mille tours comptés',d:'Compte 1 000 tours avec le compteur des tutos (les étapes « Tours 5 à 12 »), par exemple pour des amigurumis.',m:T=>[T.rounds,1000]},
   {id:'l_ch26',leg:1,ic:'butterfly',n:'Six mois de défis',d:'Relève 26 défis de la semaine.',m:T=>[T.chal,26]},
@@ -1966,7 +2404,7 @@ function allTotals(S){
   const p=prof(),P=progressTotals(),dm=dayTotals(S),st=streaks(dm);
   const min=Math.floor(db.projects.concat(db.tutos).reduce((a,o)=>a+timeTotal(o),0)/60000);
   return Object.assign(P,{min,best:st.best,cur:st.cur,longest:Math.floor(S.reduce((m,[b,e])=>Math.max(m,e-b),0)/60000),
-    fin:Object.keys(p.fin||{}).length,tutos:db.tutos.filter(t=>t.vid).length,goals:Object.keys(p.gr||{}).length,chal:Object.keys(p.ch||{}).length,
+    fin:Object.keys(p.fin||{}).length,tutos:db.tutos.filter(t=>t.vid||t.src).length,photos:(db.photos||[]).length,goals:Object.keys(p.gr||{}).length,chal:Object.keys(p.ch||{}).length,
     me:p.name&&p.avatar?1:0,acct:sy.uid?1:0,
     bigStart:db.projects.reduce((m,o)=>o._d.some(Boolean)?Math.max(m,o.cols*o.rows):m,0),
     bigFin:db.projects.reduce((m,o)=>currentRow(o)===null?Math.max(m,o.cols*o.rows):m,0)});
@@ -1994,6 +2432,7 @@ function checkProgress(quiet){
 
 // nouvelles icônes en rapport avec le crochet (avatars et badges)
 Object.assign(AV,{
+  camera:{n:'Appareil photo',d:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>'},
   granny:{n:'Granny square',d:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7"/><path d="M4 12h4.5M15.5 12H20M12 4v4.5M12 15.5V20"/>'},
   chain:{n:'Chaînette',d:'<ellipse cx="6.5" cy="12" rx="3.6" ry="2.4"/><ellipse cx="12" cy="12" rx="3.6" ry="2.4"/><ellipse cx="17.5" cy="12" rx="3.6" ry="2.4"/>'},
   pixel:{n:'Cœur en pixels',d:'<path d="M5 8h3V5h3v3h2V5h3v3h3v4h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5z"/>'},
@@ -2090,25 +2529,28 @@ const SY_KEY='mystitches-sync-v1';
 let fb=null,fbUser=null,syncing=false,syncAgain=false,syncT=null,syncErr='';
 let sy=(()=>{try{return JSON.parse(localStorage.getItem(SY_KEY))||{}}catch(e){return {}}})();
 function saveSy(){try{localStorage.setItem(SY_KEY,JSON.stringify(sy))}catch(e){}}
-function resetSy(u){sy={uid:u?u.uid:null,email:u?(u.email||''):'',h:{},u:{},lh:{},m:{},last:0};saveSy()}
-['h','u','lh','m'].forEach(k=>{sy[k]=sy[k]||{}});
+function resetSy(u){sy={uid:u?u.uid:null,email:u?(u.email||''):'',h:{},u:{},lh:{},m:{},img:{},last:0};saveSy()}
+['h','u','lh','m','img'].forEach(k=>{sy[k]=sy[k]||{}});
 const SEEDSTR=SEED.join('');
 const isPristineSeed=p=>Array.from(p._g).join('')===SEEDSTR&&!p._d.some(Boolean)&&timeTotal(p)===0;
 
 // ce qui est synchronisé : tout sauf l'historique d'annulation, le chrono en cours et l'heure du dernier toucher
 function itemPayload(k,o){
+  if(k==='f')return JSON.stringify(o,replacer);
   const c=Object.assign({},o,{hist:[],time:{total:o.time.total,startedAt:null,last:null,sessions:o.time.sessions}});
   if(k==='p'){c.done=Array.from(o._d).join('');c.grid=Array.from(o._g,v=>v.toString(36)).join('')}
   return JSON.stringify(c,replacer);
 }
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length}
 const localItems=()=>db.projects.map(o=>({k:'p',o})).concat(db.tutos.map(o=>({k:'t',o})));
+// ce qui part sur le compte : projets, tutos et fiches des photos (les images vont à part)
+const syncItems=()=>localItems().concat((db.photos||[]).map(o=>({k:'f',o})));
 
 // appelé après chaque sauvegarde : repère ce qui a changé ici, puis lance une synchro
 function syncTouch(){
   if(!FB_CONFIG||!sy.uid)return;
   const now=Date.now();
-  localItems().forEach(({k,o})=>{const h=hashStr(itemPayload(k,o));if(sy.lh[o.id]!==h){sy.lh[o.id]=h;sy.m[o.id]=now}});
+  syncItems().forEach(({k,o})=>{const h=hashStr(itemPayload(k,o));if(sy.lh[o.id]!==h){sy.lh[o.id]=h;sy.m[o.id]=now}});
   const ph=hashStr(prefPayload());if(sy.plh!==ph){sy.plh=ph;sy.pm=now}
   saveSy();
   if(fbUser){clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),2500)}
@@ -2144,12 +2586,13 @@ async function syncNow(){
   try{
     await flushLocalOnly();
     const {Fs,store}=fb,uid=fbUser.uid,col=Fs.collection(store,'users',uid,'items');
-    const snap=await Fs.getDocs(col),R=new Map();snap.forEach(d=>R.set(d.id,d.data()));
-    const L=new Map(localItems().map(x=>[x.o.id,x]));
+    const snap=await Fs.getDocs(Fs.query(col,Fs.where('k','in',['p','t','f']))),R=new Map();snap.forEach(d=>R.set(d.id,d.data()));
+    const L=new Map(syncItems().map(x=>[x.o.id,x]));
     const busy=o=>o===cur||o===curT,now=Date.now(),puts=[],dels=[];let changed=false;
     const remoteSeed=[...R.values()].some(r=>r.k==='p'&&r.seed);
     const applyRemote=(id,r)=>{
       let o;try{o=JSON.parse(r.data)}catch(e){return false}
+      if(r.k==='f'){if(!validPhoto(o)||o.id!==id)return false;const i=db.photos.findIndex(x=>x.id===id);if(i>=0)db.photos[i]=o;else db.photos.push(o);sy.h[id]=sy.lh[id]=hashStr(itemPayload('f',o));sy.u[id]=r.upd;changed=true;return true}
       const arr=r.k==='p'?db.projects:db.tutos;
       if(r.k==='p'?!validProject(o):!validTuto(o))return false;
       if(r.k==='p')hydrate(o);else hydrateT(o);
@@ -2166,7 +2609,7 @@ async function syncNow(){
         else if(rDirty&&!busy(l.o))applyRemote(id,r);
       }else if(l){
         if(known&&!lDirty&&!busy(l.o)){ // supprimé sur un autre appareil
-          if(l.k==='p')db.projects=db.projects.filter(x=>x!==l.o);else db.tutos=db.tutos.filter(x=>x!==l.o);forget(id);changed=true;
+          if(l.k==='p')db.projects=db.projects.filter(x=>x!==l.o);else if(l.k==='f'){db.photos=db.photos.filter(x=>x!==l.o);PicDB.del(id);delete sy.img[id]}else db.tutos=db.tutos.filter(x=>x!==l.o);forget(id);changed=true;
         }else if(!known&&l.k==='p'&&remoteSeed&&isPristineSeed(l.o)){ // papillon d'exemple déjà présent sur le compte
           db.projects=db.projects.filter(x=>x!==l.o);changed=true;
         }else puts.push(l);
@@ -2175,13 +2618,23 @@ async function syncNow(){
         else applyRemote(id,r);
       }
     }
+    // images des photos : envoyées avant leur fiche, pour qu'un autre appareil les trouve
+    for(const ph of db.photos){
+      if(sy.img[ph.id])continue;const v=await PicDB.get(ph.id);if(!v)continue;
+      await Fs.setDoc(Fs.doc(col,'i_'+ph.id),{k:'i',upd:now,data:v});sy.img[ph.id]=1;saveSy();
+    }
     for(const l of puts){
       const data=itemPayload(l.k,l.o),doc={k:l.k,upd:now,data};
       if(l.k==='p'&&isPristineSeed(l.o))doc.seed=true;
       await Fs.setDoc(Fs.doc(col,l.o.id),doc);
       sy.h[l.o.id]=sy.lh[l.o.id]=hashStr(data);sy.u[l.o.id]=now;
     }
-    for(const id of dels){await Fs.deleteDoc(Fs.doc(col,id));forget(id)}
+    for(const id of dels){const r=R.get(id);await Fs.deleteDoc(Fs.doc(col,id));if(r&&r.k==='f'){await Fs.deleteDoc(Fs.doc(col,'i_'+id));delete sy.img[id]}forget(id)}
+    // images arrivées d'un autre appareil : téléchargées une seule fois, puis gardées ici
+    for(const ph of db.photos){
+      if(await PicDB.get(ph.id))continue;
+      const d=await Fs.getDoc(Fs.doc(col,'i_'+ph.id));if(d.exists()&&d.data()&&d.data().data){await PicDB.put(ph.id,d.data().data);sy.img[ph.id]=1;changed=true}
+    }
     // profil et préférences : document users/{uid} (à la 1re synchro d'un appareil, le compte l'emporte)
     const sref=Fs.doc(store,'users',uid),rs=await Fs.getDoc(sref),rp=rs.exists()?rs.data():null;
     const pp=prefPayload(),ph=hashStr(pp),pDirty=ph!==sy.ph,first=sy.pu==null;
@@ -2202,7 +2655,7 @@ function rerenderAfterSync(){
   checkProgress(true);
   if(sheetOpen())return;
   if(view==='choice')mountChoice();else if(view==='home')renderProjectList($('#pq')?$('#pq').value:'');
-  else if(view==='tutos')renderTutoList();else if(view==='stats')mountStats();else if(view==='account')remountProfile();
+  else if(view==='tutos')renderTutoList();else if(view==='stats')mountStats();else if(view==='account')remountProfile();else if(view==='gallery')mountGallery();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fbUser)syncNow()});
 window.addEventListener('online',()=>{if(fbUser)syncNow();else if(FB_CONFIG&&sy.uid)loadFb().catch(()=>{})});
@@ -2282,7 +2735,7 @@ function mountAccount(){
       <p class="lbl" style="margin-top:8px">Auto suit le réglage clair ou sombre de ton téléphone.</p></div>
     <div class="card"><h2>Couleur de l'appli</h2><div class="thgrid">${Object.keys(THEMES).map(k=>`<button class="thopt${k===th?' on':''}" data-act="pth" data-k="${k}" aria-pressed="${k===th}"><span style="background:${THEMES[k].p}"></span>${THEMES[k].n}</button>`).join('')}</div></div>
     <div class="card"><h2>Langue de l'appli</h2><div class="vrow" style="margin-top:0"><div class="segr notr" role="group" aria-label="Langue / Language">${['fr','en'].map(l=>`<button class="btn sm${uiLang()===l?' on':''}" data-act="plang" data-l="${l}" aria-pressed="${uiLang()===l}">${l==='fr'?'Français':'English'}</button>`).join('')}</div></div>
-      <p class="lbl" style="margin-top:8px">Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos vidéo.</p></div>
+      <p class="lbl" style="margin-top:8px">Ça ne change pas la langue des étapes des tutos, qui se règle dans Tutos.</p></div>
     <div id="acctSec">${acctSection()}</div>
     <div class="card"><h2>Sauvegarde</h2><p class="lbl">Une copie en texte de tous tes projets et tutos, à garder où tu veux.</p>
       <button class="btn" style="width:100%;margin-top:10px" data-act="backup">Sauvegarder ou restaurer mes projets et tutos</button></div>`;
@@ -2372,7 +2825,7 @@ function syncHistory(){
 }
 function goBack(){
   if(sheetOpen()){const f=closeHook;closeHook=null;closeSheet();if(f)f();return true}
-  const to={account:'choice',work:'home',home:'choice',import:'home',editor:'edBack',tutos:'choice',tnew:'tback',tuto:'tback',stats:'choice'}[view];
+  const to={account:'choice',work:'home',home:'choice',import:'home',editor:'edBack',tutos:'choice',tnew:'tback',tuto:'tback',stats:'choice',gallery:'choice'}[view];
   if(!to)return false;
   A[to]();return true;
 }
@@ -2414,6 +2867,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
   db.settings=db.settings||{wake:true};document.documentElement.lang=uiLang();applyTheme();mode=db.settings.mode||'view';
   db.projects.forEach(hydrate);
   db.tutos=Array.isArray(db.tutos)?db.tutos.filter(validTuto).map(hydrateT).filter(t=>t.mode):[];
+  db.photos=Array.isArray(db.photos)?db.photos.filter(validPhoto):[];
   db.tutos.forEach(t=>{const x=t.time;if(x.startedAt)timerStop(t,x.last||x.startedAt)});
   db.projects.forEach(p=>{const t=p.time;if(t.startedAt)timerStop(p,t.last||t.startedAt)});
   checkProgress(true); // au démarrage : on met à jour sans fêter ce qui était déjà mérité

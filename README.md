@@ -3,7 +3,9 @@
 Une petite appli gratuite, ton carnet de crochet, en deux parties :
 
 - **Tapisserie** : tu importes l'image d'un schéma en grille, et l'appli te dit où tu en es, rang par rang.
-- **Tuto vidéo** : tu colles le lien d'un tuto YouTube de crochet, et l'appli le transforme en étapes écrites à cocher, avec le moment de la vidéo pour chacune.
+- **Tutos** : tu colles le lien d'un tuto YouTube de crochet, ou un patron écrit (texte, lien d'un site, photo d'une page), et l'appli le transforme en étapes à cocher.
+
+Et une **galerie** pour garder en photo tes ouvrages finis.
 
 **Utiliser l'appli :** https://justme0819.github.io/MyStitches/
 
@@ -18,9 +20,13 @@ Sur l'accueil, un petit bilan (temps de crochet, rangs et étapes faits, ouvrage
 - Des croix pour suivre ta progression : tu coches une case, une série ou un rang entier, avec un bouton pour annuler.
 - Un chrono optionnel, qui se cumule par projet.
 - Plusieurs projets, une recherche par nom, et la sauvegarde d'un projet en texte.
+- Zoom avec les boutons + et −, ou en **pinçant** la grille avec deux doigts. Les boutons sont transparents et passent de l'autre côté quand ta maille est dessous.
+- **Refaire ce projet** (menu ⋯) : une copie toute neuve du même schéma, l'original reste intact.
 - Elle marche **sans réseau** une fois installée.
 
-## Partie Tuto vidéo
+## Partie Tutos
+
+### Tuto vidéo
 
 - Colle le lien d'une vidéo YouTube **publique** : l'IA Gemini de Google la regarde et écrit les étapes (en 1 à 3 minutes en général).
 - Les étapes sont rangées par partie (Carapace, Tête, Corps…), avec pour chacune un bouton ▶ qui fait avancer la vidéo au bon moment.
@@ -31,15 +37,36 @@ Sur l'accueil, un petit bilan (temps de crochet, rangs et étapes faits, ouvrage
 - Sauvegarde d'un tuto en texte, et copie des étapes en texte lisible pour tes notes.
 - Une fois écrit, un tuto se consulte **sans réseau**. Il faut du réseau seulement pour analyser une vidéo ou changer de langue.
 
+### Tuto écrit
+
+Dans « Nouveau tuto », choisis **Tuto écrit**, puis :
+
+- **Coller le texte** d'un patron : Gemini le range en étapes et en parties. Ou bien « Découper sans Gemini » : une ligne devient une étape, et une ligne comme « Tête : » commence une partie.
+- **Lien d'un site** : Gemini lit la page du patron. Ça marche avec les patrons gratuits affichés sur une page web, pas avec les pages qui demandent de se connecter, les patrons payants ni les PDF (dans ce cas, copie le texte).
+- **Photo d'une page** (livre, magazine, feuille), jusqu'à 6 pages.
+
+Le lien du site et le nom de la créatrice ou du créateur restent affichés en bas du tuto.
+
+### Pour tous les tutos
+
+- **Parties en plusieurs exemplaires** (2 oreilles, 4 nageoires…) : touche le titre d'une partie pour choisir ×2, ×3… L'en-tête affiche « Oreille 1/2 ». Quand tu coches la dernière étape du premier exemplaire, les étapes de la partie se décochent pour le suivant (tes notes restent), et « Annuler » revient en arrière. Gemini repère tout seul les « fais 2 bras ».
+- **Refaire ce tuto** (menu ⋯) : une copie à zéro, avec tes notes, sans repasser par Gemini.
+
 ### La clé Gemini (gratuite)
 
-Pour analyser les vidéos, chaque personne utilise **sa propre clé Gemini**, gratuite :
+Pour analyser les vidéos et les patrons écrits, chaque personne utilise **sa propre clé Gemini**, gratuite :
 
 1. Ouvre https://aistudio.google.com/apikey avec ton compte Google.
 2. Crée une clé (« Create API key »).
-3. Colle-la dans l'appli (Tuto vidéo, puis Réglages).
+3. Colle-la dans l'appli (Tutos, puis Réglages).
 
 La clé reste sur ton appareil et n'est jamais incluse dans la sauvegarde. La version gratuite de Gemini permet **un nombre limité d'analyses par jour**. Si la limite est atteinte, rien n'est perdu : réessaie le lendemain (le compteur repart vers 9 h, heure de Paris). Tes limites exactes sont visibles dans AI Studio. Avec la version gratuite, Google peut utiliser les demandes pour améliorer ses produits.
+
+## Ta galerie
+
+Quand tu finis un ouvrage, après les confettis, l'appli te propose de le **prendre en photo**. Tu peux aussi ajouter une photo depuis le menu ⋯ d'un projet ou d'un tuto, ou avec « Ajouter » dans **Ma galerie** (sur l'accueil). La galerie montre tes photos avec la date et le temps passé, et un bouton **Partager**. Des badges récompensent ta première photo et les suivantes.
+
+Les photos sont gardées sur ton appareil. Elles ne sont pas dans la sauvegarde texte, mais avec un compte elles se synchronisent avec tes autres appareils.
 
 ## Ton profil
 
@@ -59,7 +86,7 @@ Dans Mon profil, l'onglet **Parcours** rend le crochet un peu plus motivant :
 
 Dans Mon profil (ou « Synchroniser avec un compte » sur l'accueil), tu peux de te connecter avec **Google** ou avec un **e-mail et un mot de passe**. Tes projets, tes tutos et ton profil se synchronisent alors tout seuls entre tes appareils dès que tu as du réseau. Sans compte, l'appli marche exactement pareil, tout reste sur ton appareil.
 
-- **Ce qui est enregistré** : ton adresse e-mail, tes projets et tes tutos (progression, notes, chrono). Ta clé Gemini n'est jamais envoyée.
+- **Ce qui est enregistré** : ton adresse e-mail, tes projets et tes tutos (progression, notes, chrono), et les photos de ta galerie. Ta clé Gemini n'est jamais envoyée.
 - **Où** : chez Google (Firebase, base de données en Europe). Chaque personne ne peut lire que ses propres données (règles Firestore).
 - **Supprimer** : la page « Mon profil » permet de supprimer ton compte et toutes ses données à tout moment. Tes projets restent alors sur ton appareil.
 
@@ -72,7 +99,7 @@ Ouvre-la une première fois avec du réseau pour que tout soit mis en mémoire.
 
 ## Tes projets restent chez toi
 
-Sans compte, il n'y a ni serveur ni inscription : tes projets et tes tutos sont enregistrés **uniquement sur ton appareil**, dans le navigateur. Personne d'autre ne les voit, et les projets de la personne qui a mis l'appli en ligne ne sont pas dans ce dépôt : chaque personne démarre avec sa propre appli vide. Seule exception : pour analyser une vidéo, son lien est envoyé à Gemini (Google).
+Sans compte, il n'y a ni serveur ni inscription : tes projets et tes tutos sont enregistrés **uniquement sur ton appareil**, dans le navigateur. Personne d'autre ne les voit, et les projets de la personne qui a mis l'appli en ligne ne sont pas dans ce dépôt : chaque personne démarre avec sa propre appli vide. Seule exception : pour analyser une vidéo ou un patron écrit, son lien, son texte ou sa photo est envoyé à Gemini (Google).
 
 Conséquence, sans compte : si tu changes de téléphone ou si tu effaces les données du navigateur, tes projets disparaissent. Utilise le bouton **Sauvegarde** pour copier ton texte de sauvegarde (projets et tutos) et le garder ailleurs.
 
@@ -98,4 +125,4 @@ Pas besoin de la désinstaller : quand une nouvelle version est en ligne, ouvre 
 
 ## Pour mettre à jour l'appli (mainteneuse)
 
-Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v26`, puis `v27`…) à chaque mise à jour : c'est ce qui déclenche le bandeau de mise à jour sur les téléphones.
+Remplace les fichiers modifiés dans le dépôt (en général `index.html` et `sw.js`). Change le numéro de version dans `sw.js` (`tapisserie-v27`, puis `v28`…) à chaque mise à jour : c'est ce qui déclenche le bandeau de mise à jour sur les téléphones.
